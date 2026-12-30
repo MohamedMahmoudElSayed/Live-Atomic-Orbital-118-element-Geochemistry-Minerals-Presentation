@@ -65,6 +65,7 @@ The animated electron-capture trail, sparks, nucleus pulse, and shell rings are 
 - Confirmed that the application includes an on-screen statement that the radial distances are illustrative and are not a normalized electron probability-density distribution.
 - Confirmed the renderer source explicitly calls its sampler simplified and not a normalized quantum probability-density model.
 - Corrected README language that previously described the display as a probability cloud / calibrated empirical-covalent radius scale.
+- Corrected the in-app subtitle and Hydrogen narrative to remove residual spherical-harmonic/probability-cloud overclaims and identify the 53 pm value as a calculated SCF radius.
 - Described the renderer as an illustrative angular-orbital shape engine and clarified the radius provenance.
 
 ## 6. Required follow-up before scientific sign-off
