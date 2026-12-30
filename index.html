@@ -2423,7 +2423,7 @@
       ["Rg","Roentgenium","[282]",7,11,"d",121,true,"Unknown (Transition)","Solid","~28.7 g/cm³","—","—","—","+3, +1","[Rn] 5f14 6d9 7s2"],
       ["Cn","Copernicium","[285]",7,12,"d",122,true,"Group 12 metal","Gas (pred.)","~14.0 g/cm³","283 K","340 K","—","+2, +4","[Rn] 5f14 6d10 7s2"],
       ["Nh","Nihonium","[286]",7,13,"p",136,true,"Unknown (Post-trans.)","Solid","~16 g/cm³","700 K","1430 K","—","+1, +3","[Rn] 5f14 6d10 7s2 7p1"],
-      ["Fl","Flerovium","[289]",7,14,"p",143,true,"Unknown (Post-trans.)","Solid","~14 g/cm³","200 K","380 K","—","+2, +4","[Rn] 5f14 6d10 7s2 7p2"],
+      ["Fl","Flerovium","[290]",7,14,"p",143,true,"Unknown (Post-trans.)","Solid","~14 g/cm³","200 K","380 K","—","+2, +4","[Rn] 5f14 6d10 7s2 7p2"],
       ["Mc","Moscovium","[290]",7,15,"p",162,true,"Unknown (Post-trans.)","Solid","~13.5 g/cm³","700 K","1400 K","—","+1, +3","[Rn] 5f14 6d10 7s2 7p3"],
       ["Lv","Livermorium","[293]",7,16,"p",175,true,"Unknown (Post-trans.)","Solid","~12.9 g/cm³","700 K","1100 K","—","+2, +4","[Rn] 5f14 6d10 7s2 7p4"],
       ["Ts","Tennessine","[294]",7,17,"p",165,true,"Unknown (Halogen)","Solid","~7.2 g/cm³","700 K","883 K","—","-1, +1, +3","[Rn] 5f14 6d10 7s2 7p5"],
@@ -2569,7 +2569,7 @@
 
       const radiusNote = el.Z >= 87
         ? `an estimated atomic radius of ~${el.radius} pm; values beyond radon are not part of the Clementi 1–86 calculated-radius series`
-        : `a calculated Clementi SCF atomic radius of ${el.radius} pm (not a covalent, metallic, or van der Waals radius)`;
+        : `a calculated SCF atomic radius of ${el.radius} pm (Clementi-series value; not a covalent, metallic, or van der Waals radius)`;
 
       const blockDescriptions = {
         s: `occupies a spherical ${el.orbN}s orbital (${el.orbCount} of 2 electrons) outside a noble-gas core, producing a large atomic volume, low ionization energy, and metallic bonding.`,
@@ -2684,7 +2684,7 @@
       const geochem = buildGeochemRecord({ Z, name, category, suites });
       const configurationStatus = Z <= 108 ? "NIST reference-listed" : "Predicted / not listed in consulted NIST ground-configuration tables";
       const radiusStatus = Z <= 86
-        ? "Calculated SCF radius series (Clementi); model-derived, not a bond-contact radius."
+        ? "Values match the Clementi SCF calculated-radius series; per-element source citations remain to be completed."
         : "Estimated radius; not validated against a single consistent reference series.";
 
       return {
