@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - phase-1a/scientific-corrections
+      - phase-1b/reference-validation
   pull_request:
     branches:
       - main
