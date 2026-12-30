@@ -39,7 +39,8 @@ Integrates mineral host phases, sample decomposition chemistry, instrumental fin
 
 ## Project Files
 
-- **`periodic_orbital_presentation.html`** — The complete, zero-dependency single-file interactive web application (HTML5, CSS3, and vanilla JavaScript) with responsive mobile/desktop layout, 3D orbital canvas engine, progressive 18-column periodic table, and slide-over **Specs & Geochem** inspection drawer.
+- **Live site:** https://mohamedmahmoudelsayed.github.io/Live-Atomic-Orbital-118-element-Geochemistry-Minerals-Presentation/ (GitHub Pages serves `index.html` from the repository root; the reference PDF sits at the same address as `periodic_orbital_geochemistry_reference.pdf`).
+- **`index.html`** — The complete, zero-dependency single-file interactive web application (HTML5, CSS3, and vanilla JavaScript) with responsive mobile/desktop layout, 3D orbital canvas engine, progressive 18-column periodic table, and slide-over **Specs & Geochem** inspection drawer.
 - **`periodic_orbital_geochemistry_reference.pdf`** — Print-formatted reference document summarizing orbital block symmetries, Suites `01–07`, stoichiometric oxide conversion multipliers, precious-metal unit reconciliations, and the full 118-element schedule.
 - **`Readme.md`** — Project overview, analytical suite reference, keyboard shortcuts, and architecture notes.
 
