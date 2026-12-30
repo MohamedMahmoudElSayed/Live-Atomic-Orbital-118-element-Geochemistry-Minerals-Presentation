@@ -120,3 +120,11 @@ test('machine-readable provenance register covers all 118 app records', () => {
   assert.ok(register.elements.slice(0, 108).every(x => x.configurationEvidence.startsWith('NIST reference-listed')));
   assert.ok(register.elements.slice(108).every(x => x.configurationEvidence.startsWith('Predicted/extrapolated')));
 });
+
+test('inline application JavaScript parses without syntax errors', () => {
+  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map(match => match[1])
+    .filter(script => script.trim().length > 0);
+  assert.equal(scripts.length, 1, 'expected one inline application script');
+  assert.doesNotThrow(() => new Function(scripts[0]));
+});
