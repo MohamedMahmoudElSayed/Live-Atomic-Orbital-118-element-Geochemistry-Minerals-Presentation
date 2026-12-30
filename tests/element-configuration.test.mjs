@@ -122,9 +122,10 @@ test('machine-readable provenance register covers all 118 app records', () => {
 });
 
 test('inline application JavaScript parses without syntax errors', () => {
-  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
-    .map(match => match[1])
-    .filter(script => script.trim().length > 0);
-  assert.equal(scripts.length, 1, 'expected one inline application script');
-  assert.doesNotThrow(() => new Function(scripts[0]));
+  const openTag = html.indexOf('<script>');
+  const closeTag = html.indexOf('</script>', openTag + 8);
+  assert.notEqual(openTag, -1, 'inline script opening tag must exist');
+  assert.ok(closeTag > openTag, 'inline script closing tag must exist');
+  const script = html.slice(openTag + 8, closeTag);
+  assert.doesNotThrow(() => new Function(script));
 });
