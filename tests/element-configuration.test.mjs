@@ -72,8 +72,10 @@ test('visualization is explicitly described as illustrative, not quantitative pr
   assert.ok(html.includes('not a normalized quantum probability-density model'));
 });
 
-test('helium is described as a duet rather than an octet', () => {
+test('helium is described as a duet rather than an octet and its radius is not mislabeled', () => {
   assert.ok(html.includes('a duet for helium; an octet for neon through radon'));
+  assert.ok(html.includes('31 pm calculated SCF atomic radius in the Clementi series; not a covalent radius'));
+  assert.ok(!html.includes('31 pm predicted/covalent radius'));
 });
 
 test('NIST configuration evidence is separated from predicted superheavy configurations', () => {
