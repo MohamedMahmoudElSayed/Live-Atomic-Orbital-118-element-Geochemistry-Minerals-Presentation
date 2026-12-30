@@ -1671,7 +1671,7 @@
             <div class="radius-block">
               <div style="display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap;">
                 <span id="stageRadiusValue" class="radius-value">53 pm</span>
-                <span id="stageRadiusPredicted" class="radius-pred-note hidden">(predicted / def.-dep.)</span>
+                <span id="stageRadiusPredicted" class="radius-pred-note hidden">(estimated; reference series not standardized)</span>
               </div>
 
               <div class="radius-scale-wrap">
@@ -1880,6 +1880,10 @@
               <span>Last Electron Harmonic:</span>
               <span id="drawerHarmonic" class="mono" style="color: var(--text-primary); text-align: right;">1s spherical shell (l=0, m=0)</span>
             </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); gap: 0.5rem;">
+              <span>Configuration evidence:</span>
+              <span id="drawerConfigStatus" class="mono" style="color: var(--text-primary); text-align: right;">NIST reference-listed</span>
+            </div>
             <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">Shell Occupancy Breakdown (K–Q):</span>
             <div id="drawerShells" class="shells-grid"></div>
           </div>
@@ -1893,9 +1897,9 @@
               <span id="specWeight" class="mono" style="font-size: 0.85rem; font-weight: 700; color: #ffffff;">1.008 u</span>
             </div>
             <div class="const-card">
-              <span class="cell-kicker">Atomic Radius</span>
+              <span class="cell-kicker">Calculated / Estimated Atomic Radius</span>
               <span id="specRadius" class="mono" style="font-size: 0.85rem; font-weight: 700; color: #ffffff;">53 pm</span>
-              <span class="cell-kicker" style="grid-column:1/-1;">Radius definition and source require verification; values are not yet normalized by radius type.</span>
+              <span id="specRadiusNote" class="cell-kicker" style="grid-column:1/-1;">Calculated SCF radius series (Clementi); model-derived, not a bond-contact radius.</span>
             </div>
             <div class="const-card">
               <span class="cell-kicker">Standard State</span>
@@ -2307,7 +2311,7 @@
 
     const RAW_ELEMENTS = [
       ["H","Hydrogen","1.008",1,1,"s",53,false,"Reactive nonmetal","Gas","0.0000899 g/cm³","13.99 K","20.27 K","2.20","+1, -1","1s1"],
-      ["He","Helium","4.0026",1,18,"s",31,true,"Noble gas","Gas","0.0001785 g/cm³","0.95 K","4.22 K","—","0","1s2"],
+      ["He","Helium","4.0026",1,18,"s",31,false,"Noble gas","Gas","0.0001785 g/cm³","0.95 K","4.22 K","—","0","1s2"],
       ["Li","Lithium","6.94",2,1,"s",167,false,"Alkali metal","Solid","0.534 g/cm³","453.65 K","1603 K","0.98","+1","[He] 2s1"],
       ["Be","Beryllium","9.0122",2,2,"s",112,false,"Alkaline earth metal","Solid","1.85 g/cm³","1560 K","2742 K","1.57","+2","[He] 2s2"],
       ["B","Boron","10.81",2,13,"p",87,false,"Metalloid","Solid","2.34 g/cm³","2349 K","4200 K","2.04","+3","[He] 2s2 2p1"],
@@ -2315,7 +2319,7 @@
       ["N","Nitrogen","14.007",2,15,"p",56,false,"Reactive nonmetal","Gas","0.001251 g/cm³","63.15 K","77.36 K","3.04","-3, +3, +5","[He] 2s2 2p3"],
       ["O","Oxygen","15.999",2,16,"p",48,false,"Reactive nonmetal","Gas","0.001429 g/cm³","54.36 K","90.20 K","3.44","-2","[He] 2s2 2p4"],
       ["F","Fluorine","18.998",2,17,"p",42,false,"Reactive nonmetal","Gas","0.001696 g/cm³","53.48 K","85.03 K","3.98","-1","[He] 2s2 2p5"],
-      ["Ne","Neon","20.180",2,18,"p",38,true,"Noble gas","Gas","0.000900 g/cm³","24.56 K","27.07 K","—","0","[He] 2s2 2p6"],
+      ["Ne","Neon","20.180",2,18,"p",38,false,"Noble gas","Gas","0.000900 g/cm³","24.56 K","27.07 K","—","0","[He] 2s2 2p6"],
       ["Na","Sodium","22.990",3,1,"s",190,false,"Alkali metal","Solid","0.968 g/cm³","370.94 K","1156 K","0.93","+1","[Ne] 3s1"],
       ["Mg","Magnesium","24.305",3,2,"s",145,false,"Alkaline earth metal","Solid","1.738 g/cm³","923 K","1363 K","1.31","+2","[Ne] 3s2"],
       ["Al","Aluminium","26.982",3,13,"p",136,false,"Post-transition metal","Solid","2.70 g/cm³","933.47 K","2743 K","1.61","+3","[Ne] 3s2 3p1"],
@@ -2323,7 +2327,7 @@
       ["P","Phosphorus","30.974",3,15,"p",98,false,"Reactive nonmetal","Solid","1.823 g/cm³","317.3 K","553.7 K","2.19","+5, +3, -3","[Ne] 3s2 3p3"],
       ["S","Sulfur","32.06",3,16,"p",88,false,"Reactive nonmetal","Solid","2.07 g/cm³","388.36 K","717.8 K","2.58","+6, +4, -2","[Ne] 3s2 3p4"],
       ["Cl","Chlorine","35.45",3,17,"p",79,false,"Reactive nonmetal","Gas","0.0032 g/cm³","171.6 K","239.11 K","3.16","-1, +1, +5, +7","[Ne] 3s2 3p5"],
-      ["Ar","Argon","39.948",3,18,"p",71,true,"Noble gas","Gas","0.001784 g/cm³","83.81 K","87.30 K","—","0","[Ne] 3s2 3p6"],
+      ["Ar","Argon","39.948",3,18,"p",71,false,"Noble gas","Gas","0.001784 g/cm³","83.81 K","87.30 K","—","0","[Ne] 3s2 3p6"],
       ["K","Potassium","39.098",4,1,"s",243,false,"Alkali metal","Solid","0.862 g/cm³","336.7 K","1032 K","0.82","+1","[Ar] 4s1"],
       ["Ca","Calcium","40.078",4,2,"s",194,false,"Alkaline earth metal","Solid","1.55 g/cm³","1115 K","1757 K","1.00","+2","[Ar] 4s2"],
       ["Sc","Scandium","44.956",4,3,"d",184,false,"Transition metal","Solid","2.985 g/cm³","1814 K","3109 K","1.36","+3","[Ar] 3d1 4s2"],
@@ -2335,13 +2339,13 @@
       ["Co","Cobalt","58.933",4,9,"d",152,false,"Transition metal","Solid","8.90 g/cm³","1768 K","3200 K","1.88","+3, +2","[Ar] 3d7 4s2"],
       ["Ni","Nickel","58.693",4,10,"d",149,false,"Transition metal","Solid","8.908 g/cm³","1728 K","3003 K","1.91","+2, +3","[Ar] 3d8 4s2"],
       ["Cu","Copper","63.546",4,11,"d",145,false,"Transition metal","Solid","8.96 g/cm³","1357.77 K","2835 K","1.90","+2, +1","[Ar] 3d10 4s1"],
-      ["Zn","Zinc","65.38",4,12,"d",142,false,"Transition metal","Solid","7.14 g/cm³","692.68 K","1180 K","1.65","+2","[Ar] 3d10 4s2"],
+      ["Zn","Zinc","65.38",4,12,"d",142,false,"Group 12 metal","Solid","7.14 g/cm³","692.68 K","1180 K","1.65","+2","[Ar] 3d10 4s2"],
       ["Ga","Gallium","69.723",4,13,"p",136,false,"Post-transition metal","Solid","5.91 g/cm³","302.91 K","2673 K","1.81","+3","[Ar] 3d10 4s2 4p1"],
       ["Ge","Germanium","72.630",4,14,"p",125,false,"Metalloid","Solid","5.323 g/cm³","1211.4 K","3106 K","2.01","+4, +2","[Ar] 3d10 4s2 4p2"],
       ["As","Arsenic","74.922",4,15,"p",114,false,"Metalloid","Solid","5.727 g/cm³","1090 K","887 K","2.18","+5, +3, -3","[Ar] 3d10 4s2 4p3"],
       ["Se","Selenium","78.971",4,16,"p",103,false,"Reactive nonmetal","Solid","4.81 g/cm³","494 K","958 K","2.55","+6, +4, -2","[Ar] 3d10 4s2 4p4"],
       ["Br","Bromine","79.904",4,17,"p",94,false,"Reactive nonmetal","Liquid","3.1028 g/cm³","265.8 K","332.0 K","2.96","-1, +1, +5","[Ar] 3d10 4s2 4p5"],
-      ["Kr","Krypton","83.798",4,18,"p",88,true,"Noble gas","Gas","0.003749 g/cm³","115.78 K","119.93 K","3.00","0, +2","[Ar] 3d10 4s2 4p6"],
+      ["Kr","Krypton","83.798",4,18,"p",88,false,"Noble gas","Gas","0.003749 g/cm³","115.78 K","119.93 K","3.00","0, +2","[Ar] 3d10 4s2 4p6"],
       ["Rb","Rubidium","85.468",5,1,"s",265,false,"Alkali metal","Solid","1.532 g/cm³","312.45 K","961 K","0.82","+1","[Kr] 5s1"],
       ["Sr","Strontium","87.62",5,2,"s",219,false,"Alkaline earth metal","Solid","2.64 g/cm³","1050 K","1650 K","0.95","+2","[Kr] 5s2"],
       ["Y","Yttrium","88.906",5,3,"d",212,false,"Transition metal","Solid","4.472 g/cm³","1799 K","3203 K","1.22","+3","[Kr] 4d1 5s2"],
@@ -2353,13 +2357,13 @@
       ["Rh","Rhodium","102.91",5,9,"d",173,false,"Transition metal","Solid","12.41 g/cm³","2237 K","3968 K","2.28","+3, +1","[Kr] 4d8 5s1"],
       ["Pd","Palladium","106.42",5,10,"d",169,false,"Transition metal","Solid","12.023 g/cm³","1828.05 K","3236 K","2.20","+2, +4","[Kr] 4d10"],
       ["Ag","Silver","107.87",5,11,"d",165,false,"Transition metal","Solid","10.49 g/cm³","1234.93 K","2435 K","1.93","+1","[Kr] 4d10 5s1"],
-      ["Cd","Cadmium","112.41",5,12,"d",161,false,"Transition metal","Solid","8.65 g/cm³","594.22 K","1040 K","1.69","+2","[Kr] 4d10 5s2"],
+      ["Cd","Cadmium","112.41",5,12,"d",161,false,"Group 12 metal","Solid","8.65 g/cm³","594.22 K","1040 K","1.69","+2","[Kr] 4d10 5s2"],
       ["In","Indium","114.82",5,13,"p",156,false,"Post-transition metal","Solid","7.31 g/cm³","429.75 K","2345 K","1.78","+3","[Kr] 4d10 5s2 5p1"],
       ["Sn","Tin","118.71",5,14,"p",145,false,"Post-transition metal","Solid","7.265 g/cm³","505.08 K","2875 K","1.96","+4, +2","[Kr] 4d10 5s2 5p2"],
       ["Sb","Antimony","121.76",5,15,"p",133,false,"Metalloid","Solid","6.697 g/cm³","903.78 K","1908 K","2.05","+5, +3, -3","[Kr] 4d10 5s2 5p3"],
       ["Te","Tellurium","127.60",5,16,"p",123,false,"Metalloid","Solid","6.24 g/cm³","722.66 K","1261 K","2.10","+6, +4, -2","[Kr] 4d10 5s2 5p4"],
       ["I","Iodine","126.90",5,17,"p",115,false,"Reactive nonmetal","Solid","4.933 g/cm³","386.85 K","457.4 K","2.66","-1, +1, +5, +7","[Kr] 4d10 5s2 5p5"],
-      ["Xe","Xenon","131.29",5,18,"p",108,true,"Noble gas","Gas","0.005894 g/cm³","161.4 K","165.05 K","2.60","0, +2, +4, +6","[Kr] 4d10 5s2 5p6"],
+      ["Xe","Xenon","131.29",5,18,"p",108,false,"Noble gas","Gas","0.005894 g/cm³","161.4 K","165.05 K","2.60","0, +2, +4, +6","[Kr] 4d10 5s2 5p6"],
       ["Cs","Caesium","132.91",6,1,"s",265,false,"Alkali metal","Solid","1.93 g/cm³","301.7 K","944 K","0.79","+1","[Xe] 6s1"],
       ["Ba","Barium","137.33",6,2,"s",253,false,"Alkaline earth metal","Solid","3.51 g/cm³","1000 K","2118 K","0.89","+2","[Xe] 6s2"],
       ["La","Lanthanum","138.91",6,3,"f",226,false,"Lanthanide","Solid","6.162 g/cm³","1193 K","3737 K","1.10","+3","[Xe] 5d1 6s2"],
@@ -2385,22 +2389,22 @@
       ["Ir","Iridium","192.22",6,9,"d",180,false,"Transition metal","Solid","22.56 g/cm³","2719 K","4403 K","2.20","+4, +3","[Xe] 4f14 5d7 6s2"],
       ["Pt","Platinum","195.08",6,10,"d",177,false,"Transition metal","Solid","21.45 g/cm³","2041.4 K","4098 K","2.28","+4, +2","[Xe] 4f14 5d9 6s1"],
       ["Au","Gold","196.97",6,11,"d",174,false,"Transition metal","Solid","19.30 g/cm³","1337.33 K","3243 K","2.54","+3, +1","[Xe] 4f14 5d10 6s1"],
-      ["Hg","Mercury","200.59",6,12,"d",171,false,"Transition metal","Liquid","13.534 g/cm³","234.32 K","629.88 K","2.00","+2, +1","[Xe] 4f14 5d10 6s2"],
+      ["Hg","Mercury","200.59",6,12,"d",171,false,"Group 12 metal","Liquid","13.534 g/cm³","234.32 K","629.88 K","2.00","+2, +1","[Xe] 4f14 5d10 6s2"],
       ["Tl","Thallium","204.38",6,13,"p",156,false,"Post-transition metal","Solid","11.85 g/cm³","577 K","1746 K","1.62","+1, +3","[Xe] 4f14 5d10 6s2 6p1"],
       ["Pb","Lead","207.2",6,14,"p",154,false,"Post-transition metal","Solid","11.34 g/cm³","600.61 K","2022 K","2.33","+2, +4","[Xe] 4f14 5d10 6s2 6p2"],
       ["Bi","Bismuth","208.98",6,15,"p",143,false,"Post-transition metal","Solid","9.78 g/cm³","544.7 K","1837 K","2.02","+3, +5","[Xe] 4f14 5d10 6s2 6p3"],
       ["Po","Polonium","[209]",6,16,"p",135,false,"Post-transition metal","Solid","9.196 g/cm³","527 K","1235 K","2.00","+4, +2","[Xe] 4f14 5d10 6s2 6p4"],
-      ["At","Astatine","[210]",6,17,"p",127,true,"Metalloid","Solid","~7 g/cm³","575 K","610 K","2.20","-1, +1, +5","[Xe] 4f14 5d10 6s2 6p5"],
-      ["Rn","Radon","[222]",6,18,"p",120,true,"Noble gas","Gas","0.00973 g/cm³","202 K","211.5 K","2.20","0, +2","[Xe] 4f14 5d10 6s2 6p6"],
+      ["At","Astatine","[210]",6,17,"p",127,false,"Metalloid","Solid","~7 g/cm³","575 K","610 K","2.20","-1, +1, +5","[Xe] 4f14 5d10 6s2 6p5"],
+      ["Rn","Radon","[222]",6,18,"p",120,false,"Noble gas","Gas","0.00973 g/cm³","202 K","211.5 K","2.20","0, +2","[Xe] 4f14 5d10 6s2 6p6"],
       ["Fr","Francium","[223]",7,1,"s",260,true,"Alkali metal","Solid","~2.48 g/cm³","300 K","950 K","0.79","+1","[Rn] 7s1"],
-      ["Ra","Radium","[226]",7,2,"s",215,false,"Alkaline earth metal","Solid","5.5 g/cm³","973 K","2010 K","0.90","+2","[Rn] 7s2"],
-      ["Ac","Actinium","[227]",7,3,"f",195,false,"Actinide","Solid","10 g/cm³","1500 K","3500 K","1.10","+3","[Rn] 6d1 7s2"],
-      ["Th","Thorium","232.04",7,3,"f",180,false,"Actinide","Solid","11.724 g/cm³","2023 K","5061 K","1.30","+4","[Rn] 6d2 7s2"],
-      ["Pa","Protactinium","231.04",7,3,"f",180,false,"Actinide","Solid","15.37 g/cm³","1841 K","4300 K","1.50","+5, +4","[Rn] 5f2 6d1 7s2"],
-      ["U","Uranium","238.03",7,3,"f",175,false,"Actinide","Solid","19.1 g/cm³","1405.3 K","4404 K","1.38","+6, +4","[Rn] 5f3 6d1 7s2"],
-      ["Np","Neptunium","[237]",7,3,"f",175,false,"Actinide","Solid","20.45 g/cm³","912 K","4447 K","1.36","+5, +6, +4","[Rn] 5f4 6d1 7s2"],
-      ["Pu","Plutonium","[244]",7,3,"f",175,false,"Actinide","Solid","19.816 g/cm³","912.5 K","3505 K","1.28","+4, +3, +6","[Rn] 5f6 7s2"],
-      ["Am","Americium","[243]",7,3,"f",175,false,"Actinide","Solid","12 g/cm³","1449 K","2880 K","1.13","+3, +4","[Rn] 5f7 7s2"],
+      ["Ra","Radium","[226]",7,2,"s",215,true,"Alkaline earth metal","Solid","5.5 g/cm³","973 K","2010 K","0.90","+2","[Rn] 7s2"],
+      ["Ac","Actinium","[227]",7,3,"f",195,true,"Actinide","Solid","10 g/cm³","1500 K","3500 K","1.10","+3","[Rn] 6d1 7s2"],
+      ["Th","Thorium","232.04",7,3,"f",180,true,"Actinide","Solid","11.724 g/cm³","2023 K","5061 K","1.30","+4","[Rn] 6d2 7s2"],
+      ["Pa","Protactinium","231.04",7,3,"f",180,true,"Actinide","Solid","15.37 g/cm³","1841 K","4300 K","1.50","+5, +4","[Rn] 5f2 6d1 7s2"],
+      ["U","Uranium","238.03",7,3,"f",175,true,"Actinide","Solid","19.1 g/cm³","1405.3 K","4404 K","1.38","+6, +4","[Rn] 5f3 6d1 7s2"],
+      ["Np","Neptunium","[237]",7,3,"f",175,true,"Actinide","Solid","20.45 g/cm³","912 K","4447 K","1.36","+5, +6, +4","[Rn] 5f4 6d1 7s2"],
+      ["Pu","Plutonium","[244]",7,3,"f",175,true,"Actinide","Solid","19.816 g/cm³","912.5 K","3505 K","1.28","+4, +3, +6","[Rn] 5f6 7s2"],
+      ["Am","Americium","[243]",7,3,"f",175,true,"Actinide","Solid","12 g/cm³","1449 K","2880 K","1.13","+3, +4","[Rn] 5f7 7s2"],
       ["Cm","Curium","[247]",7,3,"f",176,true,"Actinide","Solid","13.51 g/cm³","1613 K","3383 K","1.28","+3","[Rn] 5f7 6d1 7s2"],
       ["Bk","Berkelium","[247]",7,3,"f",170,true,"Actinide","Solid","14.78 g/cm³","1259 K","2900 K","1.30","+3, +4","[Rn] 5f9 7s2"],
       ["Cf","Californium","[251]",7,3,"f",186,true,"Actinide","Solid","15.1 g/cm³","1173 K","1743 K","1.30","+3","[Rn] 5f10 7s2"],
@@ -2417,13 +2421,13 @@
       ["Mt","Meitnerium","[278]",7,9,"d",129,true,"Unknown (Transition)","Solid","~37.4 g/cm³","—","—","—","+3, +1","[Rn] 5f14 6d7 7s2"],
       ["Ds","Darmstadtium","[281]",7,10,"d",128,true,"Unknown (Transition)","Solid","~34.8 g/cm³","—","—","—","+6, +4","[Rn] 5f14 6d8 7s2"],
       ["Rg","Roentgenium","[282]",7,11,"d",121,true,"Unknown (Transition)","Solid","~28.7 g/cm³","—","—","—","+3, +1","[Rn] 5f14 6d9 7s2"],
-      ["Cn","Copernicium","[285]",7,12,"d",122,true,"Transition metal","Gas (pred.)","~14.0 g/cm³","283 K","340 K","—","+2, +4","[Rn] 5f14 6d10 7s2"],
+      ["Cn","Copernicium","[285]",7,12,"d",122,true,"Group 12 metal","Gas (pred.)","~14.0 g/cm³","283 K","340 K","—","+2, +4","[Rn] 5f14 6d10 7s2"],
       ["Nh","Nihonium","[286]",7,13,"p",136,true,"Unknown (Post-trans.)","Solid","~16 g/cm³","700 K","1430 K","—","+1, +3","[Rn] 5f14 6d10 7s2 7p1"],
       ["Fl","Flerovium","[289]",7,14,"p",143,true,"Unknown (Post-trans.)","Solid","~14 g/cm³","200 K","380 K","—","+2, +4","[Rn] 5f14 6d10 7s2 7p2"],
       ["Mc","Moscovium","[290]",7,15,"p",162,true,"Unknown (Post-trans.)","Solid","~13.5 g/cm³","700 K","1400 K","—","+1, +3","[Rn] 5f14 6d10 7s2 7p3"],
       ["Lv","Livermorium","[293]",7,16,"p",175,true,"Unknown (Post-trans.)","Solid","~12.9 g/cm³","700 K","1100 K","—","+2, +4","[Rn] 5f14 6d10 7s2 7p4"],
       ["Ts","Tennessine","[294]",7,17,"p",165,true,"Unknown (Halogen)","Solid","~7.2 g/cm³","700 K","883 K","—","-1, +1, +3","[Rn] 5f14 6d10 7s2 7p5"],
-      ["Og","Oganesson","[294]",7,18,"p",152,true,"Unknown (Noble gas)","Solid (pred.)","~7.0 g/cm³","325 K","450 K","—","0, +2, +4","[Rn] 5f14 6d10 7s2 7p6"]
+      ["Og","Oganesson","[294]",7,18,"p",152,true,"Unknown (Noble gas)","Solid (pred.)","~7.0 g/cm³","325 K","450 K","—","0, +2, +4","[Rn] 5f14 6d10 7s2 7p6"],
     ];
 
     const NOBLE_CORES = {
@@ -2438,28 +2442,30 @@
     const SHELL_NAMES = ['K', 'L', 'M', 'N', 'O', 'P', 'Q'];
     const SUPERSCRIPTS = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹' };
 
-    // All 20 Aufbau Exceptions
+    // Selected departures from a simplified Madelung filling sequence.
+    // Notes describe the observed ground-state configuration; they do not imply a
+    // universal half-filled/full-subshell rule or a literal one-electron promotion.
     const AUFBAU_PROMOTIONS = {
-      24:  { promoBoxIdx: 4, note: "4s → 3d promotion: half-filled 3d⁵ 4s¹ subshell maximizes parallel-spin exchange stabilization." },
-      29:  { promoBoxIdx: 4, note: "4s → 3d promotion: completely filled 3d¹⁰ 4s¹ core lowers total electronic repulsion energy." },
-      41:  { promoBoxIdx: 3, note: "5s → 4d promotion: 4d⁴ 5s¹ configuration minimizes inter-electronic pairing energy in 5s." },
-      42:  { promoBoxIdx: 4, note: "5s → 4d promotion: half-filled 4d⁵ 5s¹ shell achieves maximum exchange-energy stability." },
-      44:  { promoBoxIdx: 1, note: "5s → 4d promotion: 4d⁷ 5s¹ reduces electron pairing cost in the diffuse 5s orbital." },
-      45:  { promoBoxIdx: 2, note: "5s → 4d promotion: 4d⁸ 5s¹ favors higher 4d occupancy over a paired 5s² shell." },
-      46:  { promoBoxIdx: 3, note: "Double 5s → 4d promotion: Palladium reaches a closed-shell [Kr] 4d¹⁰ 5s⁰ ground state." },
-      47:  { promoBoxIdx: 0, note: "5s → 4d promotion: closed 4d¹⁰ 5s¹ core leaves a single spherically shielded 5s¹ valence electron." },
-      57:  { promoBoxIdx: 0, note: "4f → 5d promotion: Lanthanum places its 57th electron into 5d¹ ([Xe] 5d¹ 6s²) before 4f contraction begins." },
-      58:  { promoBoxIdx: 0, note: "Relativistic 4f/5d balance: Cerium occupies both 4f¹ and 5d¹ ([Xe] 4f¹ 5d¹ 6s²)." },
-      64:  { promoBoxIdx: 0, note: "4f → 5d promotion: Gadolinium preserves a half-filled 4f⁷ core by placing the 64th electron into 5d¹." },
-      78:  { promoBoxIdx: 3, note: "6s → 5d promotion: relativistic 6s contraction and spin-orbit coupling stabilize [Xe] 4f¹⁴ 5d⁹ 6s¹." },
-      79:  { promoBoxIdx: 0, note: "6s → 5d promotion: relativistic stabilization yields a closed 5d¹⁰ core with a single 6s¹ electron." },
-      89:  { promoBoxIdx: 0, note: "5f → 6d promotion: Actinium populates 6d¹ ([Rn] 6d¹ 7s²) prior to 5f orbital filling." },
-      90:  { promoBoxIdx: 1, note: "5f → 6d promotion: Thorium occupies 6d² ([Rn] 6d² 7s²) due to diffuse 5f radial extent." },
-      91:  { promoBoxIdx: 1, note: "5f/6d competition: Protactinium splits valence electrons across 5f² 6d¹ 7s²." },
-      92:  { promoBoxIdx: 2, note: "5f/6d competition: Uranium retains one 6d¹ electron alongside 5f³ ([Rn] 5f³ 6d¹ 7s²)." },
-      93:  { promoBoxIdx: 3, note: "5f/6d competition: Neptunium populates 5f⁴ 6d¹ 7s² before pure 5f filling dominates." },
-      96:  { promoBoxIdx: 0, note: "5f → 6d promotion: Curium preserves a half-filled 5f⁷ core by promoting its 96th electron to 6d¹." },
-      103: { promoBoxIdx: 0, note: "6d → 7p relativistic shift: Lawrencium places its 103rd electron in 7p¹ ([Rn] 5f¹⁴ 7s² 7p¹)." }
+      24:  { promoBoxIdx: 4, note: "Chromium ground state: [Ar] 3d⁵ 4s¹. The 3d and 4s levels are close in energy; the many-electron total energy, including exchange and correlation, favors this arrangement. Half-filled 3d⁵ is relevant but not a universal rule." },
+      29:  { promoBoxIdx: 4, note: "Copper ground state: [Ar] 3d¹⁰ 4s¹. The near-degenerate 3d and 4s levels and total many-electron energy favor a filled 3d subshell; this is not explained by a simple fixed promotion rule." },
+      41:  { promoBoxIdx: 3, note: "Niobium ground state: [Kr] 4d⁴ 5s¹. The 4d and 5s levels are closely spaced, and their ordering depends on the full many-electron energy; no half-filled or filled d subshell explains this case." },
+      42:  { promoBoxIdx: 4, note: "Molybdenum ground state: [Kr] 4d⁵ 5s¹. Close 4d/5s energies and many-electron exchange/correlation favor this arrangement; the half-filled 4d⁵ subshell is a useful feature, not a complete explanation." },
+      44:  { promoBoxIdx: 1, note: "Ruthenium ground state: [Kr] 4d⁷ 5s¹. The 4d and 5s levels are close in energy; the observed occupancy reflects their many-electron energy balance, not a simple pairing-cost rule." },
+      45:  { promoBoxIdx: 2, note: "Rhodium ground state: [Kr] 4d⁸ 5s¹. The near-degeneracy of 4d and 5s and the total many-electron energy determine the occupancy; a half-filled/full-shell shortcut is insufficient." },
+      46:  { promoBoxIdx: 3, note: "Palladium ground state: [Kr] 4d¹⁰ with an empty 5s subshell. The 4d/5s energy balance yields a closed 4d subshell in the neutral ground state; do not describe this as two literal sequential promotions." },
+      47:  { promoBoxIdx: 0, note: "Silver ground state: [Kr] 4d¹⁰ 5s¹. The close 4d/5s energy spacing and total many-electron energy favor the filled 4d subshell." },
+      57:  { promoBoxIdx: 0, note: "Lanthanum ground state: [Xe] 5d¹ 6s². At the start of this series, 5d is lower than 4f for the ground-state arrangement; the f subshell is not yet occupied." },
+      58:  { promoBoxIdx: 0, note: "Cerium ground state: [Xe] 4f¹ 5d¹ 6s². The 4f and 5d levels are close in energy, so both subshells are occupied; this is not a single-electron promotion into a lone preferred subshell." },
+      64:  { promoBoxIdx: 0, note: "Gadolinium ground state: [Xe] 4f⁷ 5d¹ 6s². A half-filled 4f⁷ subshell contributes to the balance, while the close 4f/5d energies and total many-electron energy determine the configuration." },
+      78:  { promoBoxIdx: 3, note: "Platinum ground state: [Xe] 4f¹⁴ 5d⁹ 6s¹. Relativistic effects, spin–orbit coupling, electron correlation, and the close 5d/6s energy spacing all matter; a simple shell-filling rule is inadequate." },
+      79:  { promoBoxIdx: 0, note: "Gold ground state: [Xe] 4f¹⁴ 5d¹⁰ 6s¹. Relativistic stabilization of the 6s orbital and the resulting 5d/6s energy balance are important alongside electron correlation." },
+      89:  { promoBoxIdx: 0, note: "Actinium ground state: [Rn] 6d¹ 7s². At the beginning of the actinide series, 6d is occupied while 5f remains empty in the neutral ground configuration." },
+      90:  { promoBoxIdx: 1, note: "Thorium ground state: [Rn] 6d² 7s². The 5f and 6d levels are close, but the neutral ground configuration has two 6d electrons; a simple diffuse-orbital explanation is incomplete." },
+      91:  { promoBoxIdx: 1, note: "Protactinium ground state: [Rn] 5f² 6d¹ 7s². The configuration reflects competition among near-lying 5f, 6d, and 7s states." },
+      92:  { promoBoxIdx: 2, note: "Uranium ground state: [Rn] 5f³ 6d¹ 7s². Both 5f and 6d are occupied because their energies are close; the configuration is a many-electron result." },
+      93:  { promoBoxIdx: 3, note: "Neptunium ground state: [Rn] 5f⁴ 6d¹ 7s². The 5f and 6d states remain close enough in energy for both to be occupied in the neutral ground configuration." },
+      96:  { promoBoxIdx: 0, note: "Curium ground state: [Rn] 5f⁷ 6d¹ 7s². The half-filled 5f⁷ arrangement is important, but its stability must be understood with the competing 5f/6d energies and total many-electron energy." },
+      103: { promoBoxIdx: 0, note: "Lawrencium ground state: [Rn] 5f¹⁴ 7s² 7p¹. Relativistic effects and spin–orbit splitting stabilize the 7p₁/₂ ground level relative to the competing 6d arrangement." }
     };
 
     function toSuperscript(numStr) {
@@ -2561,9 +2567,9 @@
 
       if (custom[el.Z]) return custom[el.Z];
 
-      const radiusNote = el.predictedRadius
-        ? `a predicted/definition-dependent atomic radius of ~${el.radius} pm`
-        : `an atomic radius of ${el.radius} pm`;
+      const radiusNote = el.Z >= 87
+        ? `an estimated atomic radius of ~${el.radius} pm; values beyond radon are not part of the Clementi 1–86 calculated-radius series`
+        : `a calculated Clementi SCF atomic radius of ${el.radius} pm (not a covalent, metallic, or van der Waals radius)`;
 
       const blockDescriptions = {
         s: `occupies a spherical ${el.orbN}s orbital (${el.orbCount} of 2 electrons) outside a noble-gas core, producing a large atomic volume, low ionization energy, and metallic bonding.`,
@@ -2582,6 +2588,9 @@
         "Alkali metal": `Highly electropositive; loses its single ${el.orbN}s¹ electron vigorously in water to generate H₂ gas and strongly alkaline hydroxides.`,
         "Alkaline earth metal": `Readily donates two ${el.orbN}s² valence electrons to form divalent +2 cations, yielding basic oxides and sparingly soluble carbonates and sulfates.`,
         "Transition metal": `Exhibits multi-valent coordination chemistry (${el.oxStates}), forming colored complexes, catalytic surfaces, and refractory oxides/sulfides.`,
+        "Group 12 metal": el.Z === 112
+          ? `Predicted group-12 superheavy element; its 6d^{10}7s² configuration and chemical behavior remain theoretical and uncertain.`
+          : `Group-12 metal with a filled d¹⁰ subshell in the neutral atom and its common +2 ion; group-12 membership is distinct from a strict transition-element label.`,
         "Lanthanide": `Strongly electropositive trivalent chemistry (+3) governed by ionic radius; forms stable sesquioxides (Ln₂O₃), fluorocarbonates, and phosphates.`,
         "Actinide": `Radioactive heavy element exhibiting complex multi-electron 5f/6d bonding (${el.oxStates}), forming dense oxides and coordination complexes.`,
         "Post-transition metal": `Displays softer metallic bonding with stable oxidation states (${el.oxStates}) influenced by the inert-pair effect in heavier periods.`,
@@ -2673,9 +2682,14 @@
       });
 
       const geochem = buildGeochemRecord({ Z, name, category, suites });
+      const configurationStatus = Z <= 108 ? "NIST reference-listed" : "Predicted / not listed in consulted NIST ground-configuration tables";
+      const radiusStatus = Z <= 86
+        ? "Calculated SCF radius series (Clementi); model-derived, not a bond-contact radius."
+        : "Estimated radius; not validated against a single consistent reference series.";
 
       return {
         Z, sym, name, mass, period, group, block, radius, predictedRadius,
+        configurationStatus, radiusStatus,
         category, phase, density, meltK, boilK, electroNeg, oxStates,
         configShort,
         configShortFormatted: formatConfigText(configShort),
@@ -3140,6 +3154,7 @@
 
       $('stageRadiusValue').textContent = item.predictedRadius ? `~${item.radius} pm` : `${item.radius} pm`;
       const predNote = $('stageRadiusPredicted');
+      predNote.textContent = '(estimated; reference series not standardized)';
       if (item.predictedRadius) predNote.classList.remove('hidden');
       else predNote.classList.add('hidden');
 
@@ -3192,6 +3207,7 @@
       $('drawerConfigShort').textContent = item.configShortFormatted;
       $('drawerConfigFull').textContent = item.configFullFormatted;
       $('drawerHarmonic').textContent = item.harmonicDesc;
+      $('drawerConfigStatus').textContent = item.configurationStatus;
 
       const shellNodes = SHELL_NAMES.map((sName, idx) => {
         const count = item.shells[idx] || 0;
@@ -3208,6 +3224,7 @@
 
       $('specWeight').textContent = `${item.mass} u`;
       $('specRadius').textContent = item.predictedRadius ? `~${item.radius} pm` : `${item.radius} pm`;
+      $('specRadiusNote').textContent = item.radiusStatus;
       $('specPhase').textContent = item.phase;
       $('specDensity').textContent = item.density;
       $('specMelt').textContent = item.meltK;
