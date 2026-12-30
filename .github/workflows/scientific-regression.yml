@@ -1,3 +1,4 @@
+# Phase 1B regression gate; this workflow also runs on branch pushes.
 name: Scientific regression checks
 
 on:
