@@ -101,7 +101,7 @@ test('Clementi calculated radii and estimated heavier-element radii have distinc
 
 test('Aufbau explanations avoid simplistic universal half-filled/full-subshell claims', () => {
   assert.ok(html.includes('Selected departures from a simplified Madelung filling sequence.'));
-  assert.ok(html.includes('relativistic effects and spin–orbit splitting'));
+  assert.ok(html.includes('Relativistic effects and spin–orbit splitting'));
   assert.ok(!html.includes('maximizes parallel-spin exchange stabilization'));
   assert.ok(!html.includes('minimizes inter-electronic pairing energy'));
 });
