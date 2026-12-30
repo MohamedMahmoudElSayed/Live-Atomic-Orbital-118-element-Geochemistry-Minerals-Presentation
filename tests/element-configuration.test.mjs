@@ -127,6 +127,9 @@ test('orbital renderer retains explicit scientific limitations', () => {
   assert.ok(html.includes('Simplified orbital-shape illustration.'));
   assert.ok(html.includes('do not represent a normalized electron probability-density distribution or radial nodes'));
   assert.ok(html.includes('Simplified orbital-shape sampling; not a normalized quantum probability-density model'));
+  assert.ok(html.includes('Illustrative Orbital Shapes &amp; 7 Geochemical Suites'));
+  assert.ok(!html.includes('Spherical Harmonic Y<sub>l</sub><sup>m</sup>'));
+  assert.ok(html.includes('spherically symmetric orbital (53 pm calculated SCF radius; visualization is illustrative)'));
 });
 
 test('p and d angular selectors remain aligned with their displayed axis labels', () => {
