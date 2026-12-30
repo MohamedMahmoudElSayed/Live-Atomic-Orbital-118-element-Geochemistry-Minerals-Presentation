@@ -105,3 +105,18 @@ test('Aufbau explanations avoid simplistic universal half-filled/full-subshell c
   assert.ok(!html.includes('maximizes parallel-spin exchange stabilization'));
   assert.ok(!html.includes('minimizes inter-electronic pairing energy'));
 });
+
+test('machine-readable provenance register covers all 118 app records', () => {
+  const register = JSON.parse(readFileSync(resolve(root, 'data/element-reference-status.json'), 'utf8'));
+  const rows = extractElementRows(html);
+  assert.equal(register.elements.length, 118);
+  register.elements.forEach((entry, index) => {
+    assert.equal(entry.atomicNumber, index + 1);
+    assert.equal(entry.symbol, rows[index][0]);
+    assert.equal(entry.configuration, rows[index][15]);
+    assert.equal(entry.radiusPm, rows[index][6]);
+    assert.equal(entry.radiusIsEstimate, index + 1 >= 87);
+  });
+  assert.ok(register.elements.slice(0, 108).every(x => x.configurationEvidence.startsWith('NIST reference-listed')));
+  assert.ok(register.elements.slice(108).every(x => x.configurationEvidence.startsWith('Predicted/extrapolated')));
+});
