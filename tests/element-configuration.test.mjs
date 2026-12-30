@@ -61,14 +61,14 @@ test('cross-block active subshell overrides match the element configurations', (
 test('orbital labels use z, yz, xz, and z-squared notation consistently', () => {
   assert.ok(html.includes("pLabels = ['pₓ', 'pᵧ', 'p_z']"));
   assert.ok(html.includes("p: ['pₓ', 'pᵧ', 'p_z']"));
-  assert.ok(html.includes("dLabels = ['dₓᵧ', 'dᵧ𝓏', 'dₓ𝓏', 'dₓ²₋ᵧ²', 'd_z²']"));
-  assert.ok(html.includes("d: ['dₓᵧ', 'dᵧ𝓏', 'dₓ𝓏', 'dₓ²₋ᵧ²', 'd_z²']"));
+  assert.ok(html.includes("dLabels = ['dₓᵧ', 'd_yz', 'd_xz', 'dₓ²₋ᵧ²', 'd_z²']"));
+  assert.ok(html.includes("d: ['dₓᵧ', 'd_yz', 'd_xz', 'dₓ²₋ᵧ²', 'd_z²']"));
   assert.ok(html.includes('const z2 = 3 * nz * nz - 1;'));
 });
 
 test('visualization is explicitly described as illustrative, not quantitative probability density', () => {
   assert.ok(html.includes('Simplified orbital-shape illustration.'));
-  assert.ok(html.includes('not a normalized electron probability-density distribution'));
+  assert.ok(html.includes('do not represent a normalized electron probability-density distribution'));
   assert.ok(html.includes('not a normalized quantum probability-density model'));
 });
 
