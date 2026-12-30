@@ -123,6 +123,27 @@ test('machine-readable provenance register covers all 118 app records', () => {
   assert.ok(register.elements.slice(108).every(x => x.configurationEvidence.startsWith('Predicted/extrapolated')));
 });
 
+test('orbital renderer retains explicit scientific limitations', () => {
+  assert.ok(html.includes('Simplified orbital-shape illustration.'));
+  assert.ok(html.includes('do not represent a normalized electron probability-density distribution or radial nodes'));
+  assert.ok(html.includes('Simplified orbital-shape sampling; not a normalized quantum probability-density model'));
+});
+
+test('p and d angular selectors remain aligned with their displayed axis labels', () => {
+  assert.ok(html.includes("pLabels = ['pₓ', 'pᵧ', 'p_z']"));
+  assert.ok(html.includes("dLabels = ['dₓᵧ', 'd_yz', 'd_xz', 'dₓ²₋ᵧ²', 'd_z²']"));
+  assert.ok(html.includes('angularProb = comp * comp'));
+  assert.ok(html.includes('const z2 = 3 * nz * nz - 1;'));
+});
+
+test('README describes the renderer as illustrative, not a calibrated probability cloud', () => {
+  const readme = readFileSync(resolve(root, 'README.md'), 'utf8');
+  assert.ok(readme.includes('illustrative 3D angular-orbital shape clouds'));
+  assert.ok(readme.includes('Clementi-series calculated SCF radii'));
+  assert.ok(!readme.includes('volumetric probability cloud'));
+  assert.ok(!readme.includes('Calibrated Atomic Radius Scale'));
+});
+
 test('inline application JavaScript parses without syntax errors', () => {
   const openTag = html.indexOf('<script>');
   const closeTag = html.indexOf('</script>', openTag + 8);
