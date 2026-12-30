@@ -1,4 +1,4 @@
-# Phase 1B regression gate; this workflow also runs on branch pushes.
+# Scientific regression gate across the staged audit branches; also runs on branch pushes.
 name: Scientific regression checks
 
 on:
@@ -7,6 +7,8 @@ on:
       - main
       - phase-1a/scientific-corrections
       - phase-1b/reference-validation
+      - phase-1b/reference-validation
+      - phase-1c/orbital-renderer-audit
   pull_request:
     branches:
       - main
