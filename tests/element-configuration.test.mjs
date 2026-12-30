@@ -75,3 +75,33 @@ test('visualization is explicitly described as illustrative, not quantitative pr
 test('helium is described as a duet rather than an octet', () => {
   assert.ok(html.includes('a duet for helium; an octet for neon through radon'));
 });
+
+test('NIST configuration evidence is separated from predicted superheavy configurations', () => {
+  assert.ok(html.includes('const configurationStatus = Z <= 108'));
+  assert.ok(html.includes('Predicted / not listed in consulted NIST ground-configuration tables'));
+  const rows = extractElementRows(html);
+  assert.equal(rows[113][2], '[290]', 'Flerovium mass number should match NIST SP 966');
+  assert.deepEqual(rows.slice(86).map(row => row[7]), Array(32).fill(true),
+    'all radius values beyond radon should be flagged as estimates');
+});
+
+test('group 12 elements are identified neutrally', () => {
+  const rows = extractElementRows(html);
+  for (const z of [30, 48, 80, 112]) {
+    assert.equal(rows[z - 1][8], 'Group 12 metal');
+  }
+  assert.ok(html.includes('"Group 12 metal"'));
+});
+
+test('Clementi calculated radii and estimated heavier-element radii have distinct status text', () => {
+  assert.ok(html.includes('Values match the Clementi SCF calculated-radius series'));
+  assert.ok(html.includes('Estimated radius; not validated against a single consistent reference series.'));
+  assert.ok(html.includes('Clementi-series value; not a covalent, metallic, or van der Waals radius'));
+});
+
+test('Aufbau explanations avoid simplistic universal half-filled/full-subshell claims', () => {
+  assert.ok(html.includes('Selected departures from a simplified Madelung filling sequence.'));
+  assert.ok(html.includes('relativistic effects and spin–orbit splitting'));
+  assert.ok(!html.includes('maximizes parallel-spin exchange stabilization'));
+  assert.ok(!html.includes('minimizes inter-electronic pairing energy'));
+});
