@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+
+function extractElementRows(source) {
+  const start = source.indexOf('const RAW_ELEMENTS = [');
+  assert.notEqual(start, -1, 'RAW_ELEMENTS dataset must exist');
+  const end = source.indexOf('\n    ];', start);
+  assert.notEqual(end, -1, 'RAW_ELEMENTS dataset must close');
+  const body = source.slice(start, end);
+  return [...body.matchAll(/^\s*(\["[A-Z][a-z]?".*\]),?$/gm)]
+    .map(match => JSON.parse(match[1]));
+}
+
+test('dataset contains exactly 118 sequential element records', () => {
+  const rows = extractElementRows(html);
+  assert.equal(rows.length, 118);
+  assert.equal(rows[0][0], 'H');
+  assert.equal(rows[117][0], 'Og');
+});
+
+test('electron totals and explicit subshell capacities are internally consistent', () => {
+  const rows = extractElementRows(html);
+  const nobleCoreZ = { '[He]': 2, '[Ne]': 10, '[Ar]': 18, '[Kr]': 36, '[Xe]': 54, '[Rn]': 86 };
+  const capacity = { s: 2, p: 6, d: 10, f: 14 };
+
+  rows.forEach((row, index) => {
+    const z = index + 1;
+    const config = row[15];
+    let total = 0;
+    for (const token of config.split(/\s+/)) {
+      if (token in nobleCoreZ) {
+        total += nobleCoreZ[token];
+        continue;
+      }
+      const match = token.match(/^(\d+)([spdf])(\d+)$/);
+      assert.ok(match, `Unrecognized configuration token ${token} for Z=${z}`);
+      const electrons = Number(match[3]);
+      assert.ok(electrons <= capacity[match[2]], `Subshell capacity exceeded at Z=${z}: ${token}`);
+      total += electrons;
+    }
+    assert.equal(total, z, `Electron total mismatch for Z=${z} (${row[0]})`);
+  });
+});
+
+test('cross-block active subshell overrides match the element configurations', () => {
+  const expected = { 57: '5d1', 89: '6d1', 90: '6d2', 103: '7p1' };
+  const rows = extractElementRows(html);
+  for (const [atomicNumber, subshell] of Object.entries(expected)) {
+    assert.match(html, new RegExp(`\\b${atomicNumber}: '${subshell}'`));
+    assert.ok(rows[Number(atomicNumber) - 1][15].split(/\s+/).includes(subshell),
+      `Z=${atomicNumber} must contain ${subshell} in its stored configuration`);
+  }
+});
+
+test('orbital labels use z, yz, xz, and z-squared notation consistently', () => {
+  assert.ok(html.includes("pLabels = ['pₓ', 'pᵧ', 'p_z']"));
+  assert.ok(html.includes("p: ['pₓ', 'pᵧ', 'p_z']"));
+  assert.ok(html.includes("dLabels = ['dₓᵧ', 'dᵧ𝓏', 'dₓ𝓏', 'dₓ²₋ᵧ²', 'd_z²']"));
+  assert.ok(html.includes("d: ['dₓᵧ', 'dᵧ𝓏', 'dₓ𝓏', 'dₓ²₋ᵧ²', 'd_z²']"));
+  assert.ok(html.includes('const z2 = 3 * nz * nz - 1;'));
+});
+
+test('visualization is explicitly described as illustrative, not quantitative probability density', () => {
+  assert.ok(html.includes('Simplified orbital-shape illustration.'));
+  assert.ok(html.includes('not a normalized electron probability-density distribution'));
+  assert.ok(html.includes('not a normalized quantum probability-density model'));
+});
+
+test('helium is described as a duet rather than an octet', () => {
+  assert.ok(html.includes('a duet for helium; an octet for neon through radon'));
+});
