@@ -1,0 +1,3970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>118-Element Live Atomic Orbital &amp; Geochemistry Minerals Presentation — MMG</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS, RESET & SYSTEM TYPOGRAPHY (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --bg-space: #080c14;
+      --bg-panel: #0f172a;
+      --bg-muted: #162033;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --orb-s: #f5b942;
+      --orb-p: #f46b78;
+      --orb-d: #3b82f6;
+      --orb-f: #14b8a6;
+
+      /* Initial Hydrogen (Z=1) s-block luminous gold */
+      --active-color: #f5b942;
+      --active-rgb: 245, 185, 66;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-space);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      min-height: 100dvh;
+      margin: 0;
+      background-color: var(--bg-space);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+
+    button, input[type="range"], [role="button"], [role="tab"] {
+      font-family: inherit;
+      touch-action: manipulation;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       2. TOP HEADER & ORBITAL LEGEND BAR
+       ========================================================================= */
+    .app-header {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 12, 20, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-orb-box {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-orb-dot {
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 9999px;
+      background-color: var(--active-color);
+      box-shadow: 0 0 12px var(--active-color);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .mmg-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.12rem 0.4rem;
+      border-radius: 0.35rem;
+      background: rgba(245, 185, 66, 0.15);
+      color: #fde68a;
+      border: 1px solid rgba(245, 185, 66, 0.35);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .app-title {
+        font-size: 1rem;
+      }
+    }
+
+    .app-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-dot {
+      width: 0.58rem;
+      height: 0.58rem;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn.shells-on {
+      background: rgba(56, 189, 248, 0.15);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .pill-btn.drawer-trigger {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      padding: 0.08rem 0.35rem;
+      border-radius: 0.3rem;
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* =========================================================================
+       3. MAIN WORKSPACE & GLASS CARDS
+       ========================================================================= */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 0.85rem 0.9rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Suite Filter Strip */
+    .suite-section {
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .suite-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .suite-counter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .suite-counter-text {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .suite-step-btn {
+      min-height: 32px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.55rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .suite-step-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .suite-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+    }
+
+    .suite-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.7rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s ease;
+    }
+
+    .suite-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .suite-btn.active {
+      color: #080c14;
+      font-weight: 800;
+      border-color: #ffffff;
+    }
+
+    .suite-banner {
+      border-radius: 0.8rem;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      background: rgba(8, 12, 20, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .suite-banner-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 1024px) {
+      .suite-banner-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .suite-banner-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.16rem 0.5rem;
+      border-radius: 0.35rem;
+      color: #080c14;
+      background: #f5b942;
+    }
+
+    .suite-banner-title {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .suite-banner-protocol {
+      margin: 0.25rem 0 0;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .suite-pitfall-box {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      border-radius: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.72rem;
+      color: #fecdd3;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 1024px) {
+      .suite-pitfall-box {
+        max-width: 440px;
+        flex-shrink: 0;
+      }
+    }
+
+    .master-legend {
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 0.4rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+
+    .legend-swatch {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 0.18rem;
+    }
+
+    /* =========================================================================
+       4. TWO-COLUMN STAGE + PERIODIC TABLE GRID
+       ========================================================================= */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1200px) {
+      .workspace-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .stage-column {
+        grid-column: span 6 / span 6;
+      }
+      .table-column {
+        grid-column: span 6 / span 6;
+      }
+    }
+
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .stage-card {
+      position: relative;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-space);
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(var(--active-rgb), 0.18) 0%, rgba(var(--active-rgb), 0.05) 38%, rgba(8, 12, 20, 0) 72%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      transition: background 0.45s ease;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0.85%;
+      background-color: var(--active-color);
+      transition: width 0.28s ease, background-color 0.28s ease;
+    }
+
+    .stage-hud-top {
+      padding: 0.9rem 1rem 0.2rem;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      user-select: none;
+    }
+
+    .stage-kicker {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: lowercase;
+    }
+
+    .stage-z {
+      margin-top: 0.15rem;
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--active-color);
+      transition: color 0.3s ease;
+    }
+
+    .stage-symbol {
+      margin: 0.05rem 0;
+      font-size: 4.2rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    @media (min-width: 640px) {
+      .stage-symbol {
+        font-size: 5.2rem;
+      }
+    }
+
+    .stage-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .hud-badges-row {
+      margin-top: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      padding: 0 0.5rem;
+    }
+
+    .block-cat-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* 3D Canvas Stage */
+    .canvas-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .canvas-stage-wrap {
+        height: 295px;
+      }
+    }
+
+    #orbitalCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      z-index: 10;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    #orbitalCanvas:active {
+      cursor: grabbing;
+    }
+
+    .canvas-pill {
+      position: absolute;
+      top: 0.5rem;
+      z-index: 20;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: rgba(226, 232, 240, 0.92);
+      background: rgba(8, 12, 20, 0.72);
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      pointer-events: none;
+    }
+
+    .canvas-pill.left { left: 0.75rem; }
+    .canvas-pill.right { right: 0.75rem; }
+
+    .capture-toast {
+      position: absolute;
+      bottom: 0.55rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      pointer-events: none;
+      padding: 0.28rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(8, 12, 20, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    @keyframes captureBadgeFloat {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.88); }
+      18% { opacity: 1; transform: translate(-50%, 0px) scale(1.04); }
+      82% { opacity: 1; transform: translate(-50%, -5px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -12px) scale(0.95); }
+    }
+
+    .capture-badge-anim {
+      animation: captureBadgeFloat 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Flanking Telemetry Row */
+    .telemetry-row {
+      padding: 0.25rem 1.1rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    @media (min-width: 640px) {
+      .telemetry-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 0.25rem 1.5rem 0.9rem;
+      }
+    }
+
+    .subshell-readout {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--active-color);
+      transition: color 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .subshell-readout {
+        font-size: 2.35rem;
+      }
+    }
+
+    .exception-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.16rem 0.5rem;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .subshell-desc {
+      margin: 0.2rem 0 0;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .radius-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .radius-block {
+        width: 16rem;
+        align-items: flex-end;
+      }
+    }
+
+    .radius-value {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .radius-pred-note {
+      font-size: 0.68rem;
+      color: #fcd34d;
+    }
+
+    .radius-scale-wrap {
+      width: 100%;
+      margin-top: 0.55rem;
+      position: relative;
+      padding: 0.35rem 0;
+    }
+
+    .radius-scale-line {
+      width: 100%;
+      height: 2px;
+      background: rgba(148, 163, 184, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .scale-tick {
+      width: 1.5px;
+      height: 7px;
+      background: #64748b;
+      display: block;
+    }
+
+    .scale-tick.major {
+      height: 10px;
+      background: #cbd5e1;
+    }
+
+    .radius-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 2.5px solid #ffffff;
+      background-color: var(--active-color);
+      box-shadow: 0 0 12px var(--active-color), 0 0 0 4px rgba(255, 255, 255, 0.14);
+      transition: left 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .radius-ticks-labels {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+    }
+
+    /* Hund's Rule Orbital Box Strip */
+    .hund-panel {
+      margin: 0 0.85rem 0.9rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.8rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    @media (min-width: 640px) {
+      .hund-panel {
+        margin: 0 1.25rem 1rem;
+      }
+    }
+
+    .hund-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .hund-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 0.4rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .hund-boxes-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 640px) {
+      .hund-boxes-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .hund-box-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.22rem;
+    }
+
+    .hund-box {
+      position: relative;
+      width: 2.55rem;
+      height: 2.3rem;
+      border-radius: 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 12, 20, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.12rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hund-box.newest {
+      border: 2px solid var(--active-color);
+      box-shadow: 0 0 14px rgba(var(--active-rgb), 0.75);
+      transform: scale(1.06);
+    }
+
+    .hund-box.promo {
+      border-color: #fbbf24;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+    }
+
+    .hund-new-pill {
+      position: absolute;
+      top: -0.55rem;
+      right: -0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.52rem;
+      font-weight: 900;
+      padding: 0.05rem 0.28rem;
+      border-radius: 9999px;
+      background: var(--active-color);
+      color: #080c14;
+      border: 1px solid #ffffff;
+    }
+
+    .hund-box-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes newSpinBounce {
+      0% { transform: translateY(-6px) scale(1.35); filter: brightness(1.5); }
+      65% { transform: translateY(1px) scale(0.96); }
+      100% { transform: translateY(0) scale(1); filter: brightness(1); }
+    }
+
+    .spin-arrow-new {
+      animation: newSpinBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aufbau-callout {
+      border-radius: 0.55rem;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 0.4rem 0.6rem;
+      font-size: 0.72rem;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .aufbau-pill {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.14rem 0.42rem;
+      border-radius: 0.3rem;
+      background: #fbbf24;
+      color: #080c14;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       5. PLAYBACK & SCRUBBER CONTROLS
+       ========================================================================= */
+    .controls-card {
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .controls-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .transport-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .play-btn {
+      min-height: 38px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.75rem;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #080c14;
+      background-color: var(--active-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 16px rgba(var(--active-rgb), 0.35);
+      transition: background-color 0.25s ease, transform 0.12s ease;
+    }
+
+    .play-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-btn {
+      min-height: 38px;
+      min-width: 38px;
+      padding: 0.4rem 0.7rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-btn.hydrogen-btn {
+      background: rgba(245, 185, 66, 0.14);
+      border-color: rgba(245, 185, 66, 0.4);
+      color: #fde68a;
+    }
+
+    .ctrl-btn.hydrogen-btn:hover {
+      background: rgba(245, 185, 66, 0.25);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-space);
+      padding: 0.2rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+    }
+
+    .speed-btn {
+      min-height: 30px;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.55rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .speed-btn:hover {
+      color: #ffffff;
+    }
+
+    .speed-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .scrubber-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      min-width: 3.1rem;
+      text-align: right;
+    }
+
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      background: transparent;
+      min-height: 36px;
+      margin: 0;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+    }
+
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--active-color);
+      border: 2.5px solid #ffffff;
+      margin-top: -8px;
+      box-shadow: 0 0 12px rgba(var(--active-rgb), 0.9);
+      transition: background-color 0.2s ease;
+    }
+
+    input[type="range"].scrubber::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+    }
+
+    input[type="range"].scrubber::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--active-color);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 12px rgba(var(--active-rgb), 0.9);
+    }
+
+    /* =========================================================================
+       6. PROGRESSIVE 18-COLUMN PERIODIC TABLE & QUICK GEOCHEM SNAPSHOT
+       ========================================================================= */
+    .table-card {
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .table-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .pt-scroll-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.25rem;
+    }
+
+    .pt-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(27px, 1fr));
+      gap: 3px;
+      min-width: 530px;
+    }
+
+    @media (min-width: 768px) {
+      .pt-grid {
+        min-width: 0;
+        width: 100%;
+        gap: 4px;
+      }
+    }
+
+    .pt-spacer {
+      pointer-events: none;
+    }
+
+    .pt-series-marker {
+      border-radius: 0.35rem;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.54rem;
+      color: var(--text-dim);
+      user-select: none;
+    }
+
+    .pt-tile {
+      min-height: 35px;
+      aspect-ratio: 1 / 1.06;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+      user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.22s ease,
+                  border-color 0.22s ease,
+                  box-shadow 0.22s ease,
+                  opacity 0.22s ease,
+                  color 0.22s ease;
+    }
+
+    @media (hover: hover) {
+      .pt-tile:hover {
+        transform: scale(1.18);
+        z-index: 25;
+        border-color: rgba(255, 255, 255, 0.9);
+        opacity: 1 !important;
+      }
+    }
+
+    .pt-tile:active {
+      transform: scale(0.95);
+    }
+
+    .pt-tile.unreached {
+      background-color: var(--bg-muted);
+      color: var(--text-dim);
+    }
+
+    .pt-tile.reached-s {
+      background-color: var(--orb-s);
+      color: #080c14;
+      font-weight: 800;
+    }
+
+    .pt-tile.reached-p {
+      background-color: var(--orb-p);
+      color: #080c14;
+      font-weight: 800;
+    }
+
+    .pt-tile.reached-d {
+      background-color: var(--orb-d);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .pt-tile.reached-f {
+      background-color: var(--orb-f);
+      color: #041413;
+      font-weight: 800;
+    }
+
+    @keyframes tilePulse {
+      0%, 100% { box-shadow: 0 0 0 2px #ffffff, 0 0 12px rgba(var(--active-rgb), 0.85); }
+      50% { box-shadow: 0 0 0 2.5px #ffffff, 0 0 22px rgba(var(--active-rgb), 1); }
+    }
+
+    @keyframes tileArrivalPop {
+      0% { transform: scale(1.38); box-shadow: 0 0 0 3px #ffffff, 0 0 26px rgba(var(--active-rgb), 1); }
+      60% { transform: scale(1.16); }
+      100% { transform: scale(1.12); }
+    }
+
+    .pt-tile.active-tile {
+      transform: scale(1.12);
+      z-index: 30;
+      opacity: 1 !important;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 16px rgba(var(--active-rgb), 0.95);
+      animation: tilePulse 2.2s infinite ease-in-out;
+    }
+
+    .pt-tile.tile-arrived {
+      animation: tileArrivalPop 0.55s cubic-bezier(0.22, 1, 0.36, 1), tilePulse 2.2s 0.55s infinite ease-in-out;
+    }
+
+    .pt-tile.suite-dimmed {
+      opacity: 0.24;
+      filter: grayscale(0.5);
+    }
+
+    .pt-tile.suite-matched {
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.88), 0 0 10px rgba(255, 255, 255, 0.35);
+      z-index: 15;
+    }
+
+    .pt-tile.master-route-01 { background-color: #f5b942 !important; color: #080c14 !important; font-weight: 800; }
+    .pt-tile.master-route-03 { background-color: #fb923c !important; color: #080c14 !important; font-weight: 800; }
+    .pt-tile.master-route-04 { background-color: #38bdf8 !important; color: #080c14 !important; font-weight: 800; }
+    .pt-tile.master-route-05 { background-color: #14b8a6 !important; color: #041413 !important; font-weight: 800; }
+    .pt-tile.master-route-06 { background-color: #f46b78 !important; color: #080c14 !important; font-weight: 800; }
+    .pt-tile.master-route-07 { background-color: #a78bfa !important; color: #080c14 !important; font-weight: 800; }
+    .pt-tile.master-route-syn { background-color: #1e293b !important; color: #64748b !important; }
+
+    .tile-z {
+      font-family: var(--font-mono);
+      font-size: 0.45rem;
+      line-height: 1;
+      opacity: 0.78;
+    }
+
+    .tile-sym {
+      font-size: 0.68rem;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .suite-dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5px;
+      margin-top: 1.5px;
+      height: 3px;
+    }
+
+    .suite-mini-dot {
+      width: 2.5px;
+      height: 2.5px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      opacity: 0.8;
+    }
+
+    /* Quick Geochemistry Snapshot */
+    .quick-geo-card {
+      border-radius: 0.85rem;
+      background: rgba(8, 12, 20, 0.95);
+      border: 1px solid var(--border-subtle);
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .quick-geo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .quick-geo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .quick-geo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .quick-geo-cell {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 0.6rem;
+      padding: 0.55rem 0.65rem;
+    }
+
+    .cell-kicker {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .cell-val {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .cell-val.amber {
+      font-family: var(--font-mono);
+      color: #fcd34d;
+    }
+
+    .link-btn {
+      min-height: 32px;
+      background: none;
+      border: none;
+      padding: 0.2rem 0.35rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #38bdf8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-btn:hover {
+      color: #7dd3fc;
+    }
+
+    .shortcuts-footer {
+      padding-top: 0.35rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* =========================================================================
+       7. SLIDE-OVER INSPECTION DRAWER ("SPECS & GEOCHEMISTRY")
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 45;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+    }
+
+    .inspection-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100dvh;
+      width: 100%;
+      max-width: 540px;
+      background: rgba(8, 12, 20, 0.98);
+      border-left: 1px solid var(--border-strong);
+      z-index: 50;
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.75);
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inspection-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 0.95rem 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--bg-space);
+    }
+
+    .drawer-tabs {
+      padding: 0.4rem 1.15rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-space);
+    }
+
+    .drawer-tab-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.75rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .drawer-tab-btn:hover {
+      color: #ffffff;
+    }
+
+    .drawer-tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.15rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .drawer-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.85rem;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .shells-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.3rem;
+      font-family: var(--font-mono);
+      text-align: center;
+    }
+
+    .shell-cell {
+      border-radius: 0.45rem;
+      padding: 0.35rem 0.15rem;
+      background: var(--bg-space);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .shell-cell.occupied {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .constants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 480px) {
+      .constants-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .const-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.7rem;
+      padding: 0.55rem 0.65rem;
+    }
+
+    /* App Footer */
+    .app-footer {
+      width: 100%;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-space);
+      margin-top: auto;
+      padding: 0.8rem 0.9rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       TOP NAVIGATION & ORBITAL BLOCK LEGEND HEADER
+       ======================================================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-orb-box">
+          <span id="headerOrbDot" class="brand-orb-dot"></span>
+        </div>
+        <div class="brand-titles">
+          <div class="brand-title-row">
+            <span class="mmg-badge">MMG</span>
+            <h1 class="app-title">118-Element Live Atomic Orbital &amp; Geochemistry Minerals Presentation</h1>
+          </div>
+          <p class="app-subtitle">Starts at Hydrogen (Z=1 · 1s¹) → Oganesson (Z=118) · Spherical Harmonic Y<sub>l</sub><sup>m</sup> &amp; 7 Geochemical Suites</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn" onclick="jumpToBlock('s')" aria-label="Jump to s-block Hydrogen Z=1" title="Jump to s-block Hydrogen (Z=1)">
+          <span class="pill-dot" style="background-color: #f5b942; box-shadow: 0 0 8px #f5b942;"></span>
+          <span>s</span>
+        </button>
+        <button type="button" class="pill-btn" onclick="jumpToBlock('p')" aria-label="Jump to p-block Aluminium Z=13" title="Jump to p-block Aluminium (Z=13)">
+          <span class="pill-dot" style="background-color: #f46b78; box-shadow: 0 0 8px #f46b78;"></span>
+          <span>p</span>
+        </button>
+        <button type="button" class="pill-btn" onclick="jumpToBlock('d')" aria-label="Jump to d-block Iron Z=26" title="Jump to d-block Iron (Z=26)">
+          <span class="pill-dot" style="background-color: #3b82f6; box-shadow: 0 0 8px #3b82f6;"></span>
+          <span>d</span>
+        </button>
+        <button type="button" class="pill-btn" onclick="jumpToBlock('f')" aria-label="Jump to f-block Neodymium Z=60" title="Jump to f-block Neodymium (Z=60)">
+          <span class="pill-dot" style="background-color: #14b8a6; box-shadow: 0 0 8px #14b8a6;"></span>
+          <span>f</span>
+        </button>
+
+        <button type="button" id="btnToggleShells" class="pill-btn shells-on" onclick="toggleShellOverlay()" aria-pressed="true" aria-label="Toggle cumulative K to Q quantum shell rings" title="Toggle Cumulative K–Q Quantum Shell Rings (Key: S)">
+          <span id="shellToggleDot" class="pill-dot" style="background-color: #38bdf8; box-shadow: 0 0 8px #38bdf8;"></span>
+          <span>Shells: <strong id="shellToggleState">ON</strong></span>
+        </button>
+
+        <button type="button" id="btnHeaderDrawerToggle" class="pill-btn drawer-trigger" onclick="toggleDrawer()" aria-expanded="false" aria-controls="inspectionDrawer" aria-label="Toggle Specs and Geochemistry Drawer" title="Open Specs & Geochemistry Drawer (Key: I)">
+          <span>Specs &amp; Geochem</span>
+          <kbd class="kbd-hint">I</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN PRESENTATION WORKSPACE
+       ======================================================================= -->
+  <main class="main-container">
+
+    <!-- Sequential Geochemical Analytical Suite Filter Bar (0–7) -->
+    <section class="glass-card suite-section" aria-label="Geochemical Analytical Suite Filters">
+      <div class="suite-header-row">
+        <div>
+          <span class="section-label">Geochemical Analytical Suites (01–07)</span>
+          <span class="mono" style="font-size: 0.66rem; color: var(--text-muted); margin-left: 0.4rem;">(Keys 0–7)</span>
+        </div>
+        <div class="suite-counter-group">
+          <span id="suiteMatchCounter" class="suite-counter-text">Showing all 118 IUPAC elements</span>
+          <button type="button" id="btnStepSuite" class="suite-step-btn hidden" onclick="stepWithinSuite(1)">
+            Next in Suite →
+          </button>
+        </div>
+      </div>
+
+      <div id="suiteFilterBar" class="suite-filter-bar" role="toolbar" aria-label="Analytical Suites"></div>
+
+      <!-- Active Suite Protocol & QA/QC Caveat Banner -->
+      <div id="activeSuiteBanner" class="suite-banner hidden">
+        <div class="suite-banner-grid">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span id="suiteBannerBadge" class="suite-banner-badge">01 FIRE ASSAY</span>
+              <h2 id="suiteBannerTitle" class="suite-banner-title">Precious Metals &amp; PGE Collection</h2>
+            </div>
+            <p id="suiteBannerProtocol" class="suite-banner-protocol"></p>
+          </div>
+          <div class="suite-pitfall-box">
+            <strong style="display: block; text-transform: uppercase; letter-spacing: 0.05em; color: #fda4af; margin-bottom: 0.15rem;">QA/QC &amp; Geochemical Caveat:</strong>
+            <span id="suiteBannerPitfall"></span>
+          </div>
+        </div>
+
+        <div id="masterRoutingLegend" class="master-legend hidden">
+          <span class="section-label" style="font-size: 0.62rem; margin-right: 0.25rem;">Primary Routing:</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#f5b942;"></span>01 Fire Assay</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#fb923c;"></span>03 Fusion / XRF</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#38bdf8;"></span>04 AR / 4-Acid</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#14b8a6;"></span>05 REE &amp; Actinides</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#f46b78;"></span>06 Combustion / Vapor</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#a78bfa;"></span>07 Halogens &amp; Isotopes</span>
+          <span class="legend-chip"><span class="legend-swatch" style="background:#1e293b; border:1px solid rgba(255,255,255,0.2);"></span>Synthetic</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace: 3D Orbital Stage + Progressive 118-Element Table -->
+    <div class="workspace-grid">
+
+      <!-- Left Column: Live Atomic Stage & Playback Controls -->
+      <section class="stage-column" aria-label="3D Atomic Orbital Visualizer">
+        <div id="stageCard" class="stage-card">
+          <div class="progress-track">
+            <div id="topProgressBar" class="progress-fill" style="width: 0.85%; background-color: #f5b942;"></div>
+          </div>
+
+          <!-- Top HUD: Hydrogen Z=1 Default -->
+          <div class="stage-hud-top">
+            <p class="stage-kicker">the orbital of the last electron added</p>
+            <div id="stageAtomicNumber" class="stage-z" style="color: #f5b942;">1</div>
+            <h2 id="stageSymbol" class="stage-symbol">H</h2>
+            <div id="stageName" class="stage-name">HYDROGEN</div>
+
+            <div class="hud-badges-row">
+              <span id="hudBlockCategoryBadge" class="block-cat-pill">s-block · Reactive nonmetal</span>
+              <div id="hudSuiteBadges" style="display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;"></div>
+            </div>
+          </div>
+
+          <!-- 3D Volumetric Orbital Canvas -->
+          <div id="canvasContainer" class="canvas-stage-wrap">
+            <canvas id="orbitalCanvas" aria-label="Interactive 3D atomic orbital probability cloud and quantum shell visualization"></canvas>
+
+            <div class="canvas-pill left">
+              <span id="hudHarmonicLabel">1s spherical shell (l=0, m=0)</span>
+            </div>
+            <div class="canvas-pill right">
+              <span id="hudTotalElectrons">Z = 1 e⁻ (1)</span>
+            </div>
+
+            <!-- Incoming Electron Capture Toast -->
+            <div id="electronCaptureToast" class="capture-toast hidden" role="status" aria-live="polite">
+              <span id="captureToastDot" class="pill-dot" style="background-color: #f5b942;"></span>
+              <span id="captureToastText">+1 e⁻ (Z=1) → 1s¹ (↑)</span>
+            </div>
+          </div>
+
+          <!-- Flanking Telemetry Row -->
+          <div class="telemetry-row">
+            <div>
+              <div style="display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
+                <span id="stageSubshell" class="subshell-readout" style="color: #f5b942;">1s<sup style="font-size: 1.25rem; margin-left: 2px;">1</sup></span>
+                <span id="stageExceptionBadge" class="exception-badge hidden">Aufbau Exception</span>
+              </div>
+              <p id="stageSubshellDesc" class="subshell-desc">s subshell: 1 of 2 electrons</p>
+            </div>
+
+            <div class="radius-block">
+              <div style="display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap;">
+                <span id="stageRadiusValue" class="radius-value">53 pm</span>
+                <span id="stageRadiusPredicted" class="radius-pred-note hidden">(predicted / def.-dep.)</span>
+              </div>
+
+              <div class="radius-scale-wrap">
+                <div class="radius-scale-line">
+                  <span class="scale-tick major"></span>
+                  <span class="scale-tick"></span>
+                  <span class="scale-tick"></span>
+                  <span class="scale-tick"></span>
+                  <span class="scale-tick"></span>
+                  <span class="scale-tick major"></span>
+                </div>
+                <div id="radiusMarker" class="radius-marker" style="left: 11.2%; background-color: #f5b942;"></div>
+              </div>
+
+              <div class="radius-ticks-labels">
+                <span>25 pm</span>
+                <span>150 pm</span>
+                <span>275 pm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Hund's Rule Orbital Box & Spin-Arrow Strip -->
+          <div class="hund-panel">
+            <div class="hund-header">
+              <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                <span class="section-label" style="font-size: 0.64rem;">Hund's Rule Orbital Filling</span>
+                <span id="hundSubshellTag" class="hund-tag">1s¹ (1 ↑ unpaired)</span>
+              </div>
+              <span id="hundSpinRuleNote" class="mono" style="font-size: 0.64rem; color: var(--text-muted);">Parallel spins fill degenerate orbitals first</span>
+            </div>
+
+            <div id="hundBoxesContainer" class="hund-boxes-row"></div>
+
+            <div id="aufbauPromotionCallout" class="aufbau-callout hidden">
+              <span class="aufbau-pill">Aufbau Promotion</span>
+              <span id="aufbauPromotionText"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playback & Scrubber Controls Card -->
+        <div class="glass-card controls-card">
+          <div class="controls-top-row">
+            <div class="transport-group">
+              <button type="button" id="btnPlayPause" class="play-btn" onclick="togglePlay()" aria-pressed="false" aria-label="Play or pause sequential 118-element build" title="Play / Pause (Space)" style="background-color: #f5b942;">
+                <span id="playPauseIcon">▶</span>
+                <span id="playPauseLabel">Play Live Build</span>
+              </button>
+
+              <button type="button" class="ctrl-btn hydrogen-btn" onclick="resetPresentation()" aria-label="Return to Hydrogen atom Z equals 1" title="Start at Hydrogen Atom (Z=1 · Home)">
+                <span>H (1)</span>
+              </button>
+
+              <button type="button" class="ctrl-btn" onclick="stepElement(-1)" aria-label="Previous element" title="Previous Element (Left Arrow)">
+                <span>◀</span>
+              </button>
+
+              <button type="button" class="ctrl-btn" onclick="stepElement(1)" aria-label="Next element" title="Next Element (Right Arrow)">
+                <span>▶</span>
+              </button>
+
+              <button type="button" class="ctrl-btn" onclick="resetPresentation()" aria-label="Reset presentation to Hydrogen Z equals 1" title="Reset to Hydrogen (Z=1)">
+                <span>Reset</span>
+              </button>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+              <div class="speed-group" role="group" aria-label="Playback speed">
+                <button type="button" class="speed-btn" data-speed="0.5" aria-pressed="false" onclick="setSpeed(0.5)">0.5x</button>
+                <button type="button" class="speed-btn active" data-speed="1" aria-pressed="true" onclick="setSpeed(1)">1x</button>
+                <button type="button" class="speed-btn" data-speed="2" aria-pressed="false" onclick="setSpeed(2)">2x</button>
+                <button type="button" class="speed-btn" data-speed="4" aria-pressed="false" onclick="setSpeed(4)">4x</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scrubber-row">
+            <span class="scrubber-label">Z=<strong id="scrubberZ" style="color: #ffffff;">1</strong></span>
+            <input id="elementScrubber" type="range" min="1" max="118" value="1" class="scrubber" aria-label="Atomic Number Scrubber from 1 Hydrogen to 118 Oganesson" />
+            <span class="mono" style="font-size: 0.75rem; color: var(--text-dim);">118</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Progressive 18-Column Periodic Table & Quick Geochemistry -->
+      <section class="table-column glass-card table-card" aria-label="Progressive 18-Column Periodic Table">
+        <div>
+          <div class="table-header-row">
+            <span class="section-label">IUPAC 18-Column Periodic Table (Builds Z=1 → 118)</span>
+            <span class="mono" style="font-size: 0.68rem; color: var(--text-muted);">
+              Click any tile · Dots = analytical suites
+            </span>
+          </div>
+
+          <div class="pt-scroll-wrapper">
+            <div id="periodicMainGrid" class="pt-grid"></div>
+            <div id="periodicFBlockGrid" class="pt-grid" style="margin-top: 0.6rem;"></div>
+          </div>
+        </div>
+
+        <!-- Quick Geochemistry Snapshot Card -->
+        <div class="quick-geo-card">
+          <div class="quick-geo-header">
+            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+              <span class="section-label" style="font-size: 0.62rem; padding: 0.16rem 0.45rem; border-radius: 0.35rem; background: rgba(255,255,255,0.1);">Quick Geochem Snapshot</span>
+              <span id="quickGeoTitle" style="font-size: 0.8rem; font-weight: 800; color: #ffffff;">Hydrogen (H) — 06 · Combustion / Vapor · 07 · Halogens &amp; Isotopes</span>
+            </div>
+            <button type="button" class="link-btn" onclick="openDrawerTab('geochem')">
+              Full Geochemical Analysis →
+            </button>
+          </div>
+
+          <div class="quick-geo-grid">
+            <div class="quick-geo-cell">
+              <span class="cell-kicker">Primary Host Minerals</span>
+              <span id="quickGeoHost" class="cell-val">Hydrous phyllosilicates (micas, clays), amphiboles, gypsum, fluid inclusions</span>
+            </div>
+            <div class="quick-geo-cell">
+              <span class="cell-kicker">Decomposition &amp; Finish</span>
+              <span id="quickGeoMethod" class="cell-val">Inert Gas Fusion (2500–3000 °C) / TCD; TC/EA-IRMS (δ²H)</span>
+            </div>
+            <div class="quick-geo-cell">
+              <span class="cell-kicker">Stoichiometric / Unit Factor</span>
+              <span id="quickGeoFactor" class="cell-val amber">1 ppm = 1 mg/kg = 1 g/t | δ²H (VSMOW)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="shortcuts-footer">
+          <span><kbd class="kbd-hint">Space</kbd> Play/Pause</span>
+          <span><kbd class="kbd-hint">←/→</kbd> Step Z</span>
+          <span><kbd class="kbd-hint">Home</kbd> Hydrogen (Z=1)</span>
+          <span><kbd class="kbd-hint">S</kbd> Shells</span>
+          <span><kbd class="kbd-hint">0–7</kbd> Suites</span>
+          <span><kbd class="kbd-hint">I</kbd> Specs &amp; Geochem</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--text-primary);">MMG — Mining &amp; Minerals Geochemistry</strong>
+        <span style="margin: 0 0.4rem; color: var(--text-dim);">|</span>
+        <span>100% IUPAC 118-Element Compliant · Begins at Hydrogen (Z=1)</span>
+      </div>
+      <div class="mono" style="font-size: 0.65rem; color: var(--text-dim);">
+        Self-Contained Atomic Orbital &amp; 7-Suite Analytical Reference
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       SLIDE-OVER INSPECTION DRAWER ("SPECS & GEOCHEMISTRY")
+       ======================================================================= -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="closeDrawer()"></div>
+
+  <aside id="inspectionDrawer" class="inspection-drawer" aria-label="Element Specs and Geochemistry Minerals Drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div style="min-width: 0;">
+        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+          <span id="drawerBlockBadge" class="suite-banner-badge" style="background-color: #f5b942;">s-block</span>
+          <span id="drawerCategory" style="font-size: 0.74rem; color: var(--text-secondary);">Reactive nonmetal · P1 G1</span>
+        </div>
+        <h2 style="margin: 0.25rem 0 0; font-size: 1.15rem; font-weight: 800; color: #ffffff; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
+          <span id="drawerElementTitle">1 · Hydrogen (H)</span>
+          <span id="drawerAtomicMass" class="mono" style="font-size: 0.78rem; font-weight: 500; color: var(--text-muted);">1.008 u</span>
+        </h2>
+      </div>
+
+      <button type="button" class="ctrl-btn" onclick="closeDrawer()" aria-label="Close Specs and Geochemistry Drawer" title="Close Drawer (Esc)">
+        <span>✕</span>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" role="tab" id="tabBtnAtomic" class="drawer-tab-btn" aria-selected="false" onclick="switchDrawerTab('atomic')">
+        1. Atomic &amp; Orbital Specs
+      </button>
+      <button type="button" role="tab" id="tabBtnGeochem" class="drawer-tab-btn active" aria-selected="true" onclick="switchDrawerTab('geochem')">
+        2. Geochemistry &amp; Minerals Analysis
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab 1: Atomic & Orbital Specs -->
+      <div id="tabContentAtomic" class="hidden" style="display: flex; flex-direction: column; gap: 0.85rem;">
+        <div class="drawer-box">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span class="section-label" style="font-size: 0.65rem;">Electron Configuration</span>
+            <span id="drawerValenceTag" class="mono" style="font-size: 0.7rem; padding: 0.14rem 0.45rem; border-radius: 0.35rem; background: rgba(255,255,255,0.08);">1 outer e⁻</span>
+          </div>
+          <div id="drawerConfigShort" class="mono" style="font-size: 1.05rem; font-weight: 800; color: #ffffff;">1s¹</div>
+          <div id="drawerConfigFull" class="mono" style="font-size: 0.76rem; color: var(--text-muted);">1s¹</div>
+
+          <div style="padding-top: 0.45rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.35rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); gap: 0.5rem;">
+              <span>Last Electron Harmonic:</span>
+              <span id="drawerHarmonic" class="mono" style="color: var(--text-primary); text-align: right;">1s spherical shell (l=0, m=0)</span>
+            </div>
+            <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">Shell Occupancy Breakdown (K–Q):</span>
+            <div id="drawerShells" class="shells-grid"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="section-label" style="margin: 0 0 0.45rem;">Physical &amp; Atomic Constants</h3>
+          <div class="constants-grid">
+            <div class="const-card">
+              <span class="cell-kicker">Atomic Weight</span>
+              <span id="specWeight" class="mono" style="font-size: 0.85rem; font-weight: 700; color: #ffffff;">1.008 u</span>
+            </div>
+            <div class="const-card">
+              <span class="cell-kicker">Atomic Radius</span>
+              <span id="specRadius" class="mono" style="font-size: 0.85rem; font-weight: 700; color: #ffffff;">53 pm</span>
+            </div>
+            <div class="const-card">
+              <span class="cell-kicker">Standard State</span>
+              <span id="specPhase" style="font-size: 0.85rem; font-weight: 700; color: #ffffff;">Gas</span>
+            </div>
+            <div class="const-card">
+              <span class="cell-kicker">Density (STP)</span>
+              <span id="specDensity" class="mono" style="font-size: 0.82rem; font-weight: 700; color: #ffffff;">0.0000899 g/cm³</span>
+            </div>
+            <div class="const-card">
+              <span class="cell-kicker">Melting Point</span>
+              <span id="specMelt" class="mono" style="font-size: 0.82rem; font-weight: 700; color: #ffffff;">13.99 K</span>
+            </div>
+            <div class="const-card">
+              <span class="cell-kicker">Electronegativity</span>
+              <span id="specElectro" class="mono" style="font-size: 0.82rem; font-weight: 700; color: #ffffff;">2.20</span>
+            </div>
+          </div>
+
+          <div class="const-card" style="margin-top: 0.45rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+            <span class="cell-kicker">Common Oxidation States</span>
+            <span id="specOxidation" class="mono" style="font-size: 0.78rem; font-weight: 700; color: #ffffff;">+1, -1</span>
+          </div>
+        </div>
+
+        <div class="drawer-box">
+          <div>
+            <h4 class="section-label" style="margin: 0 0 0.3rem; font-size: 0.65rem;">Subshell Filling &amp; Physical Properties</h4>
+            <p id="drawerPropertiesText" style="margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55;"></p>
+          </div>
+          <div style="padding-top: 0.55rem; border-top: 1px solid var(--border-subtle);">
+            <h4 class="section-label" style="margin: 0 0 0.3rem; font-size: 0.65rem;">Chemical Reactivity &amp; Bonding</h4>
+            <p id="drawerInteractionsText" style="margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Geochemistry & Minerals Analysis -->
+      <div id="tabContentGeochem" style="display: flex; flex-direction: column; gap: 0.85rem;">
+        <div class="drawer-box">
+          <span class="section-label" style="font-size: 0.65rem;">Analytical Suite Membership (01–07)</span>
+          <div id="drawerGeoSuites" style="display: flex; flex-wrap: wrap; gap: 0.35rem;"></div>
+        </div>
+
+        <div class="drawer-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+            <h4 class="section-label" style="margin: 0; font-size: 0.65rem; color: #fcd34d;">Primary Geological &amp; Ore Mineral Hosts</h4>
+            <span id="drawerGeoOccurrenceBadge" class="mono" style="font-size: 0.64rem; padding: 0.14rem 0.45rem; border-radius: 0.35rem; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3);">2 Analytical Suites</span>
+          </div>
+          <p id="drawerGeoHosts" style="margin: 0; font-size: 0.8rem; color: #ffffff; font-weight: 500; line-height: 1.55;"></p>
+        </div>
+
+        <div class="drawer-box">
+          <h4 class="section-label" style="margin: 0; font-size: 0.65rem; color: #7dd3fc;">Sample Decomposition &amp; Instrumental Finish</h4>
+          <p id="drawerGeoDecomp" style="margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55;"></p>
+        </div>
+
+        <div class="drawer-box" style="border-color: rgba(251, 191, 36, 0.3);">
+          <h4 class="section-label" style="margin: 0; font-size: 0.65rem; color: #fcd34d;">Stoichiometric Oxide Factor &amp; Unit Conversion</h4>
+          <p id="drawerGeoStoich" class="mono" style="margin: 0; font-size: 0.78rem; color: #fef3c7; line-height: 1.55;"></p>
+        </div>
+
+        <div class="drawer-box" style="background: rgba(244, 63, 94, 0.08); border-color: rgba(251, 113, 133, 0.35);">
+          <h4 class="section-label" style="margin: 0; font-size: 0.65rem; color: #fda4af;">Laboratory QA/QC Caveats &amp; Interferences</h4>
+          <p id="drawerGeoPitfalls" style="margin: 0; font-size: 0.78rem; color: #ffe4e6; line-height: 1.55;"></p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. SEQUENTIAL 7-SUITE MMG GEOCHEMICAL ANALYTICAL DEFINITIONS (01–07)
+    // =========================================================================
+    const GEOCHEM_SUITES = {
+      all: {
+        id: 'all',
+        code: 'ALL',
+        shortcut: '0',
+        shortLabel: 'All 118 Elements',
+        title: 'Full Periodic Table Aufbau Orbital View',
+        color: '#94a3b8',
+        badgeBg: 'rgba(148, 163, 184, 0.18)',
+        badgeBorder: 'rgba(148, 163, 184, 0.4)',
+        badgeText: '#e2e8f0',
+        protocol: 'Displaying all 118 IUPAC elements sequentially from Hydrogen (Z=1) to Oganesson (Z=118), colored by valence orbital block (s-gold, p-pink, d-blue, f-teal). Select Suites 01–07 to filter by geochemical method.',
+        pitfall: 'Unit Reconciliation: 1 ppm = 1 mg/kg = 1 g/t | 1 ppb = 0.001 ppm | 10,000 ppm = 1 wt.% | 1 oz troy/t = 31.10348 g/t | 1 oz troy/short ton = 34.2857 g/t.',
+        members: null
+      },
+      '01': {
+        id: '01',
+        code: '01',
+        shortcut: '1',
+        shortLabel: '01 · Fire Assay',
+        title: 'Precious Metals & PGE Collection (Pb-FA & NiS-FA)',
+        color: '#f5b942',
+        badgeBg: 'rgba(245, 185, 66, 0.16)',
+        badgeBorder: 'rgba(245, 185, 66, 0.45)',
+        badgeText: '#fde68a',
+        protocol: 'Pb-FA Only: Ag (47), Au (79) via 30–50 g litharge (PbO) fusion at 1000–1100 °C + magnesia cupellation (~950 °C). Both Pb-FA & NiS-FA: Rh (45), Pd (46), Pt (78) (Au inquartation required for Rh in Pb-FA). NiS-FA Mandatory: Ru (44), Os (76), Ir (77) via Nickel Sulfide matte + HCl + Te co-precipitation.',
+        pitfall: 'Ru and Os volatilize as RuO₄ and OsO₄ during oxidizing cupellation, while Ir suffers incomplete Pb collection. Dissolve NiS-FA Te precipitate in sealed or cold aqua regia prior to ICP-MS to prevent volatile OsO₄ loss.',
+        members: new Set([44, 45, 46, 47, 76, 77, 78, 79])
+      },
+      '02': {
+        id: '02',
+        code: '02',
+        shortcut: '2',
+        shortLabel: '02 · Master 118-Element Chart',
+        title: 'Master 118-Element Geochemical Method Selection Chart',
+        color: '#34d399',
+        badgeBg: 'rgba(52, 211, 153, 0.16)',
+        badgeBorder: 'rgba(52, 211, 153, 0.45)',
+        badgeText: '#a7f3d0',
+        protocol: 'Matching decomposition chemistry to host mineralogy prevents systematic under-reporting: Pb-FA / NiS-FA for Precious Metals & PGEs; Li₂B₄O₇/LiBO₂ (1000–1050 °C) & Na₂O₂ (480–650 °C) fusion for Majors & Refractories; Aqua Regia vs. Four-Acid for Base Metals & Pathfinders; Fusion + ICP-MS for REE/Actinides; LECO/CV-AAS for C, S, Hg, Hydrides; Pyrohydrolysis/TIMS/MC-ICP-MS for Halogens & Isotopes.',
+        pitfall: 'Precious-Metal Unit Reconciliation: 1 ppm = 1 mg/kg = 1 g/t | 1 ppb = 0.001 ppm | 10,000 ppm = 1 wt.% | 1 oz troy/t = 31.10348 g/t | 1 oz troy/short ton = 34.2857 g/t.',
+        members: null
+      },
+      '03': {
+        id: '03',
+        code: '03',
+        shortcut: '3',
+        shortLabel: '03 · Major & Refractory (Fusion / XRF)',
+        title: 'Major Rock-Forming & Refractory Elements (Fusion / WD-XRF)',
+        color: '#fb923c',
+        badgeBg: 'rgba(251, 146, 60, 0.16)',
+        badgeBorder: 'rgba(251, 146, 60, 0.45)',
+        badgeText: '#fed7aa',
+        protocol: '11 Li-Borate Majors (Si, Al, Fe, Ca, Mg, Na, K, Mn, P, Sr, Ba) fused at 1000–1050 °C in Pt/Au crucibles into glass beads (WD-XRF) or HNO₃/HCl solutions (ICP-OES). 7 Dual Li-Borate & Na₂O₂ Refractories (Ti, V, Cr, Zr, Nb, Hf, Ta) use borate for silicates or Na₂O₂ for chromite, zircon, ilmenite, coltan. 5 Sodium Peroxide Fusion elements (Be, B, Mo, Sn, W) decompose at 480–650 °C in Zr/Ni crucibles.',
+        pitfall: 'Boron MUST use Na₂O₂/Na₂CO₃ fusion (never Li-borate flux). Sulfide-rich ores (>1–2% S) attack Pt/Au crucibles unless pre-oxidized prior to lithium borate fusion.',
+        members: new Set([14, 13, 26, 20, 12, 11, 19, 25, 15, 38, 56, 22, 23, 24, 40, 41, 72, 73, 4, 5, 42, 50, 74])
+      },
+      '04': {
+        id: '04',
+        code: '04',
+        shortcut: '4',
+        shortLabel: '04 · Base Metals & Pathfinders (AR / 4-Acid)',
+        title: 'Base Metals & Pathfinders (Aqua Regia vs. Four-Acid)',
+        color: '#38bdf8',
+        badgeBg: 'rgba(56, 189, 248, 0.16)',
+        badgeBorder: 'rgba(56, 189, 248, 0.45)',
+        badgeText: '#bae6fd',
+        protocol: '7 Aqua Regia Preferred Volatile Pathfinders (As, Se, Cd, Sb, Te, Hg, Bi) digested at 85–95 °C in 3:1 HCl:HNO₃ to prevent HClO₄ fuming losses. 24 Both AR & Four-Acid elements (Cu, Pb, Zn, Ni, Co, Mo, Ag, Fe, Mn, Cr, V, Ba, Sr, Li, Rb, Cs, Tl, In, Ga, Ge, Re, Sc, U, Th). 10 Four-Acid Required Silicate-Hosted elements (Be, Na, Mg, Al, K, Ca, Ti, Y, La, Ce) require HF to cleave Si–O bonds.',
+        pitfall: 'Four-Acid Precipitation & Volatility Pitfalls: High Pb (>1%) forms PbSO₄; high Ba forms BaSO₄; low Cl precipitates AgCl (use HCl/NaCl brine re-digest); Cr can volatilize as CrO₂Cl₂.',
+        members: new Set([33, 34, 48, 51, 52, 80, 83, 29, 82, 30, 28, 27, 42, 47, 26, 25, 24, 23, 56, 38, 3, 37, 55, 81, 49, 31, 32, 75, 21, 92, 90, 4, 11, 12, 13, 19, 20, 22, 39, 57, 58])
+      },
+      '05': {
+        id: '05',
+        code: '05',
+        shortcut: '5',
+        shortLabel: '05 · REE & Actinides (Fusion + ICP-MS)',
+        title: 'Rare Earth Elements (REE) & Actinides (Fusion + ICP-MS)',
+        color: '#14b8a6',
+        badgeBg: 'rgba(20, 184, 166, 0.16)',
+        badgeBorder: 'rgba(20, 184, 166, 0.45)',
+        badgeText: '#99f6e4',
+        protocol: 'LREE + Y/Sc (La, Ce, Pr, Nd, Pm, Sm, Eu, Y, Sc) host in bastnäsite/monazite; HREE (Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu) concentrate in xenotime and zircon—phases left refractory by four-acid digestion. Total whole-rock TREO + Actinides (Th, U) require Li-borate or Na₂O₂ fusion + ICP-MS; (NH₄)₂SO₄ or NaCl desorption isolates exchangeable Ion-Adsorption Clay (IAC) REE.',
+        pitfall: 'ICP-MS Polyatomic Oxide Control: ¹³⁵Ba¹⁶O⁺ overlaps ¹⁵¹Eu⁺ and LREE-O⁺ (CeO⁺, NdO⁺) overlaps Gd–Yb. Maintain CeO⁺/Ce⁺ < 1.5%, use O₂/NH₃ reaction cells, and spike with ¹¹⁵In, ¹⁸⁵Re, ²⁰⁹Bi.',
+        members: new Set([21, 39, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 90, 92])
+      },
+      '06': {
+        id: '06',
+        code: '06',
+        shortcut: '6',
+        shortLabel: '06 · Combustion & Vapor (LECO / CV-AAS)',
+        title: 'Combustion & Vapor Generation (LECO / CV-AAS / Hydrides)',
+        color: '#f46b78',
+        badgeBg: 'rgba(244, 107, 120, 0.16)',
+        badgeBorder: 'rgba(244, 107, 120, 0.45)',
+        badgeText: '#fecdd3',
+        protocol: 'LECO/ELTRA Combustion IR (C, S) at 1350–1450 °C in O₂ with Fe+W/Sn or V₂O₅ accelerator speciates Total, Organic/Preg-robbing, and Graphitic C plus Sulfide-S vs. Sulfate-S. Inert Gas Fusion (H, N, O) at 2500–3000 °C in He/Ar quantifies O via NDIR and N/H via TCD. Cold-Vapor Hg (SnCl₂ → Hg⁰ at 253.7 nm CV-AAS 0.5 ppb / CV-AFS 0.05 ppb). Covalent Hydrides (As, Se, Sb, Te, Bi, Sn, Ge) via NaBH₄ + HCl.',
+        pitfall: 'Acid Rock Drainage (ARD) Accounting: Maximum Potential Acidity MPA (kg H₂SO₄/t) = %S_sulfide × 30.6; Net Neutralization Potential NNP = ANC − MPA. Refractory barite (BaSO₄) requires V₂O₅ accelerator.',
+        members: new Set([1, 6, 7, 8, 16, 32, 33, 34, 50, 51, 52, 80, 83])
+      },
+      '07': {
+        id: '07',
+        code: '07',
+        shortcut: '7',
+        shortLabel: '07 · Specialized, Halogens & Isotopes',
+        title: 'Specialized, Halogens & Isotope Geochemistry',
+        color: '#a78bfa',
+        badgeBg: 'rgba(167, 139, 250, 0.16)',
+        badgeBorder: 'rgba(167, 139, 250, 0.45)',
+        badgeText: '#ddd6fe',
+        protocol: 'Halogens (F, Cl, Br, I): 1000–1100 °C pyrohydrolysis (+V₂O₅/WO₃) or KOH/Na₂CO₃ fusion measured by IC, LaF₃ ISE (+TISAB), or alkaline TMAH ICP-MS. Light & Non-Traditional Stable Isotopes (H, C, N, O, S, Fe, Cu, Zn, Mo) via EA-IRMS/MC-ICP-MS. Radiogenic Geochronology (Rb, Sr, Sm, Nd, Lu, Hf, Re, Os, Pb, Th, U) via ID-TIMS/MC-ICP-MS/LA-ICP-MS. Noble Gases & NORM (He, Ne, Ar, Kr, Xe, Rn, Ra, Po).',
+        pitfall: 'Acid digestion volatilizes HF, HCl, HBr, and I₂—alkaline fusion or pyrohydrolysis is mandatory. Re-Os dating requires sealed Carius-tube reverse aqua regia digestion to prevent volatile OsO₄ loss.',
+        members: new Set([9, 17, 35, 53, 1, 6, 7, 8, 16, 26, 29, 30, 42, 37, 38, 62, 60, 71, 72, 75, 76, 82, 90, 92, 2, 10, 18, 36, 54, 86, 88, 84])
+      }
+    };
+
+    const SUITE_ORDER = ['all', '01', '02', '03', '04', '05', '06', '07'];
+    const NUMBERED_SUITE_KEYS = ['01', '03', '04', '05', '06', '07'];
+
+    // =========================================================================
+    // 2. ORBITAL COLORS, STOICHIOMETRY & COMPLETE 118-ELEMENT DATASET
+    // =========================================================================
+    const BLOCK_COLORS = {
+      s: { hex: '#f5b942', rgb: '245, 185, 66',  name: 's-block', maxE: 2  },
+      p: { hex: '#f46b78', rgb: '244, 107, 120', name: 'p-block', maxE: 6  },
+      d: { hex: '#3b82f6', rgb: '59, 130, 246',  name: 'd-block', maxE: 10 },
+      f: { hex: '#14b8a6', rgb: '20, 184, 166',  name: 'f-block', maxE: 14 }
+    };
+
+    const STOICHIOMETRY_MAP = {
+      4:  "Be → BeO: ×2.7753",
+      5:  "B → B₂O₃: ×3.2199",
+      6:  "C → CO₂: ×3.6641 | Pure Calcite CaCO₃ = 43.97 wt.% CO₂ (LOI)",
+      11: "Na → Na₂O: ×1.3480",
+      12: "Mg → MgO: ×1.6583 | Pure Dolomite CaMg(CO₃)₂ = 21.86 wt.% MgO",
+      13: "Al → Al₂O₃: ×1.8895",
+      14: "Si → SiO₂: ×2.1393",
+      15: "P → P₂O₅: ×2.2914",
+      16: "S → SO₃: ×2.4972 | ARD MPA (kg H₂SO₄/t) = %S_sulfide × 30.6",
+      19: "K → K₂O: ×1.2046",
+      20: "Ca → CaO: ×1.3992 | Pure Calcite CaCO₃ = 56.03 wt.% CaO",
+      21: "Sc → Sc₂O₃: ×1.5338",
+      22: "Ti → TiO₂: ×1.6681",
+      23: "V → V₂O₅: ×1.7852",
+      24: "Cr → Cr₂O₃: ×1.4616",
+      25: "Mn → MnO: ×1.2912 (or MnO₂: ×1.5825)",
+      26: "Fe → Fe₂O₃: ×1.4297 (or FeO: ×1.2865)",
+      29: "Cu → CuO: ×1.2518 | 10,000 ppm = 1.00 wt.% Cu",
+      30: "Zn → ZnO: ×1.2448 | 10,000 ppm = 1.00 wt.% Zn",
+      38: "Sr → SrO: ×1.1826",
+      39: "Y → Y₂O₃: ×1.2699",
+      40: "Zr → ZrO₂: ×1.3508",
+      41: "Nb → Nb₂O₅: ×1.4305",
+      42: "Mo → MoO₃: ×1.5003",
+      44: "Ru (PGE): 1 g/t = 1 ppm = 1,000 ppb | 1 oz troy/t = 31.10348 g/t",
+      45: "Rh (PGE): 1 g/t = 1 ppm = 1,000 ppb | 1 oz troy/t = 31.10348 g/t",
+      46: "Pd (PGE): 1 g/t = 1 ppm = 1,000 ppb | 1 oz troy/t = 31.10348 g/t",
+      47: "Ag: 1 g/t = 1 ppm | 1 oz troy/t = 31.10348 g/t | 1 oz troy/short ton = 34.2857 g/t",
+      50: "Sn → SnO₂: ×1.2696",
+      56: "Ba → BaO: ×1.1165 | Barite BaSO₄ = 65.70 wt.% BaO",
+      57: "La → La₂O₃: ×1.1728",
+      58: "Ce → CeO₂: ×1.2284 (or Ce₂O₃: ×1.1713)",
+      59: "Pr → Pr₆O₁₁: ×1.2082 (or Pr₂O₃: ×1.1703)",
+      60: "Nd → Nd₂O₃: ×1.1664",
+      62: "Sm → Sm₂O₃: ×1.1596",
+      63: "Eu → Eu₂O₃: ×1.1579",
+      64: "Gd → Gd₂O₃: ×1.1526",
+      65: "Tb → Tb₄O₇: ×1.1762 (or Tb₂O₃: ×1.1510)",
+      66: "Dy → Dy₂O₃: ×1.1477",
+      67: "Ho → Ho₂O₃: ×1.1455",
+      68: "Er → Er₂O₃: ×1.1435",
+      69: "Tm → Tm₂O₃: ×1.1421",
+      70: "Yb → Yb₂O₃: ×1.1387",
+      71: "Lu → Lu₂O₃: ×1.1371",
+      72: "Hf → HfO₂: ×1.1793",
+      73: "Ta → Ta₂O₅: ×1.2211",
+      74: "W → WO₃: ×1.2611",
+      76: "Os (PGE): 1 g/t = 1 ppm = 1,000 ppb | 1 oz troy/t = 31.10348 g/t",
+      77: "Ir (PGE): 1 g/t = 1 ppm = 1,000 ppb | 1 oz troy/t = 31.10348 g/t",
+      78: "Pt (PGE): 1 g/t = 1 ppm = 1,000 ppb | 1 oz troy/t = 31.10348 g/t",
+      79: "Au: 1 g/t = 1 ppm = 1,000 ppb | 1 oz troy/t = 31.10348 g/t | 1 oz troy/short ton = 34.2857 g/t",
+      82: "Pb → PbO: ×1.0772 | 10,000 ppm = 1.00 wt.% Pb",
+      90: "Th → ThO₂: ×1.1379",
+      92: "U → U₃O₈: ×1.1792 (or UO₂: ×1.1344)"
+    };
+
+    const GEOCHEM_PROFILES = {
+      1: {
+        hosts: "Hydrous phyllosilicates (micas, clays, chlorite), amphiboles, gypsum (CaSO₄·2H₂O), fluid inclusions, hydrocarbons, and pore water.",
+        decomp: "Inert Gas Fusion at 2500–3000 °C in graphite crucible with He/Ar carrier gas (Thermal Conductivity Detector, TCD) for total H; TC/EA-IRMS for δ²H.",
+        pitfalls: "Hygroscopic adsorbed moisture (H₂O⁻ at 105 °C) must be separated from structural crystal-lattice water (H₂O⁺) to prevent biased hydrous alteration calculations."
+      },
+      2: {
+        hosts: "Trapped radiogenic α-decay gas in uranium/thorium minerals (uraninite, zircon, monazite, apatite) and mantle-derived fluid inclusions.",
+        decomp: "Vacuum crushing or high-temperature step-heating extraction into static-vacuum Noble Gas Mass Spectrometer (³He/⁴He metrology).",
+        pitfalls: "Atmospheric He diffusion loss from fine-grained or radiation-damaged (metamict) accessory lattices requires careful mineral grain selection."
+      },
+      4: {
+        hosts: "Beryl (Be₃Al₂Si₆O₁₈), bertrandite, phenakite, chrysoberyl, and trace substitution in plagioclase/muscovite.",
+        decomp: "Four-Acid digestion (HF–HNO₃–HClO₄–HCl) for trace silicate Be; oxidative Na₂O₂ fusion at 480–650 °C in Zr/Ni crucibles for refractory ore-grade beryl.",
+        pitfalls: "Aqua Regia leaves beryl and silicate-bound Be largely undissolved; strict laboratory hygiene is required due to acute beryllium particulate toxicity."
+      },
+      5: {
+        hosts: "Tourmaline group (schorl–dravite), borax, kernite, colemanite, ulexite, and datolite.",
+        decomp: "Oxidative Na₂O₂ / Na₂CO₃ fusion at 480–650 °C in Zr/Ni crucibles followed by aqueous/acidic leaching and ICP-OES or ICP-MS.",
+        pitfalls: "NEVER use lithium borate (Li₂B₄O₇/LiBO₂) flux (causes massive blank contamination), and avoid open HF evaporation where volatile BF₃ escapes."
+      },
+      6: {
+        hosts: "Carbonates (calcite CaCO₃, dolomite CaMg(CO₃)₂, siderite, ankerite), graphite, kerogen/organic matter, and preg-robbing carbonaceous shales.",
+        decomp: "LECO/ELTRA 1350–1450 °C O₂ combustion with IR detection (speciating Total C, Acid-insoluble Organic C, and Graphitic C); EA-IRMS for δ¹³C (VPDB).",
+        pitfalls: "Preg-robbing organic/graphitic carbon adsorbs [Au(CN)₂]⁻ during cyanidation; HCl acid pretreatment must completely remove carbonate CO₂ before organic C combustion."
+      },
+      9: {
+        hosts: "Fluorite (CaF₂), fluorapatite [Ca₅(PO₄)₃F], topaz, cryolite, lepidolite, biotite, and phlogopite.",
+        decomp: "1000–1100 °C pyrohydrolysis (+V₂O₅/WO₃ accelerator) or KOH/Na₂CO₃ alkaline fusion; measured via Ion Chromatography (IC), LaF₃ ISE (+TISAB buffer), or alkaline TMAH ICP-MS.",
+        pitfalls: "Acid digestion volatilizes HF and SiF₄; high Al³⁺ and Fe³⁺ complex free F⁻ in ISE measurements unless buffered with TISAB."
+      },
+      12: {
+        hosts: "Dolomite [CaMg(CO₃)₂], magnesite (MgCO₃), olivine, pyroxenes, amphiboles, biotite, chlorite, talc, and serpentine.",
+        decomp: "Lithium borate fusion at 1000–1050 °C (WD-XRF or ICP-OES) for whole-rock MgO; Four-Acid (HF–HNO₃–HClO₄–HCl) for silicate alteration indices.",
+        pitfalls: "Aqua Regia only dissolves carbonates and chlorite/biotite partially, leaving refractory olivine, pyroxene, and spinel under-reported."
+      },
+      13: {
+        hosts: "Feldspars (plagioclase, K-feldspar), micas, clays (kaolinite, illite, smectite), chlorite, gibbsite/boehmite (bauxite), and garnet.",
+        decomp: "Lithium borate fusion (1000–1050 °C) + WD-XRF/ICP-OES for whole-rock Al₂O₃; Four-Acid digestion (HF required to cleave Al–O–Si frameworks).",
+        pitfalls: "Corundum (Al₂O₃), sillimanite/kyanite, and refractory spinels resist Four-Acid digestion and require lithium borate or Na₂O₂ fusion."
+      },
+      14: {
+        hosts: "Quartz (SiO₂), cristobalite, feldspars, micas, clays, pyroxenes, amphiboles, and all rock-forming silicate lattices.",
+        decomp: "Lithium tetraborate/metaborate fusion at 1000–1050 °C in Pt/Au crucibles cast into fused glass disks for WD-XRF or dissolved for ICP-OES.",
+        pitfalls: "Any digestion containing hydrofluoric acid (Four-Acid) volatilizes silicon quantitatively as SiF₄ gas—fusion is mandatory for total SiO₂."
+      },
+      16: {
+        hosts: "Sulfides (pyrite FeS₂, pyrrhotite, chalcopyrite, sphalerite, galena, arsenopyrite) and sulfates (gypsum CaSO₄·2H₂O, anhydrite, barite BaSO₄).",
+        decomp: "LECO/ELTRA 1350–1450 °C O₂ combustion IR with Fe+W/Sn or V₂O₅ accelerator; selective carbonate/HCl leach separates Sulfide-S from Sulfate-S; EA-IRMS for δ³⁴S (VCDT).",
+        pitfalls: "Refractory barite (BaSO₄) decomposes incompletely above 1400 °C without V₂O₅ accelerator. Use Sulfide-S (not Total-S) for ARD Maximum Potential Acidity (MPA = %S_sulfide × 30.6)."
+      },
+      20: {
+        hosts: "Calcite (CaCO₃), aragonite, dolomite [CaMg(CO₃)₂], plagioclase feldspar, clinopyroxene, amphibole, epidote, gypsum, and apatite.",
+        decomp: "Lithium borate fusion + WD-XRF/ICP-OES for whole-rock CaO; Four-Acid digestion for total silicate+carbonate Ca; Aqua Regia for carbonate-hosted Ca.",
+        pitfalls: "High-calcium carbonate samples (>30% CaO) require careful flux-to-sample ratio balancing in borate fusion and CO₂ LOI correction."
+      },
+      22: {
+        hosts: "Ilmenite (FeTiO₃), rutile (TiO₂), anatase, titanite (sphene), titanomagnetite, and biotite.",
+        decomp: "Dual suite: Lithium borate fusion + WD-XRF/ICP-OES for silicate rocks; Na₂O₂ fusion at 480–650 °C for ore-grade ilmenite/rutile concentrates; Four-Acid for trace silicate Ti.",
+        pitfalls: "Rutile and ilmenite are notoriously refractory in Aqua Regia and frequently incomplete in Four-Acid digestions."
+      },
+      24: {
+        hosts: "Chromite (FeCr₂O₄), magnesiochromite, fuchsite (Cr-muscovite), Cr-diopside, and uvarovite.",
+        decomp: "Dual suite: Lithium borate fusion for trace silicate Cr; oxidative Na₂O₂ fusion at 480–650 °C in Zr crucibles for ore-grade chromite.",
+        pitfalls: "Chromite resists both Aqua Regia and Four-Acid; additionally, Cr can volatilize as chromyl chloride (CrO₂Cl₂) during hot HClO₄–HCl fuming."
+      },
+      26: {
+        hosts: "Hematite (Fe₂O₃), magnetite (Fe₃O₄), goethite (FeOOH), pyrite (FeS₂), pyrrhotite, siderite, biotite, chlorite, and amphiboles.",
+        decomp: "Lithium borate fusion + WD-XRF/ICP-OES for total Fe₂O₃; Four-Acid for silicate+oxide Fe; Aqua Regia for sulfide/oxide Fe; MC-ICP-MS for δ⁵⁶Fe.",
+        pitfalls: "High Fe matrices cause intense spectral line overlaps in ICP-OES and polyatomic ⁴⁰Ar¹⁶O⁺ interference on ⁵⁶Fe⁺ in ICP-MS (use collision/reaction cell)."
+      },
+      29: {
+        hosts: "Chalcopyrite (CuFeS₂), bornite (Cu₅FeS₄), chalcocite (Cu₂S), covellite, malachite, azurite, cuprite, and native copper.",
+        decomp: "Aqua Regia (85–95 °C) for sulfide/oxide exploration vectoring; Four-Acid (HF–HNO₃–HClO₄–HCl) for total Cu including silicate-occluded Cu; MC-ICP-MS for δ⁶⁵Cu.",
+        pitfalls: "High-grade copper sulfide concentrates (>10% Cu) require multi-acid oxidative dissolution and volumetric titration or high-precision ICP-OES dilution."
+      },
+      30: {
+        hosts: "Sphalerite [(Zn,Fe)S], smithsonite (ZnCO₃), hemimorphite, willemite, franklinite, and trace substitution in magnetite/biotite.",
+        decomp: "Aqua Regia for sulfide/carbonate Zn; Four-Acid for total Zn including gahnite (ZnAl₂O₄) and silicate hosts; MC-ICP-MS for δ⁶⁶Zn.",
+        pitfalls: "Zinc spinel (gahnite) is refractory to Aqua Regia and requires Four-Acid or Na₂O₂ fusion for quantitative recovery."
+      },
+      40: {
+        hosts: "Zircon (ZrSiO₄), baddeleyite (ZrO₂), and eudialyte.",
+        decomp: "Dual suite: Lithium borate fusion (1000–1050 °C) + WD-XRF/ICP-MS for whole-rock Zr; Na₂O₂ fusion (480–650 °C) for heavy-mineral zircon concentrates.",
+        pitfalls: "Zircon is the classic refractory accessory mineral—Four-Acid digestion routinely leaves >50–90% of zircon-hosted Zr, Hf, and HREEs undissolved."
+      },
+      47: {
+        hosts: "Acanthite/argentite (Ag₂S), native silver, electrum, tetrahedrite–freibergite, pyrargyrite, and galena solid solution.",
+        decomp: "Pb-FA (gravimetric/FAAS/ICP) for ore grades; Aqua Regia (85–95 °C) or Four-Acid with high-chloride matrix stabilization + ICP-MS/OES.",
+        pitfalls: "Silver precipitates as insoluble AgCl in Four-Acid digestions lacking excess chloride—always re-digest in concentrated HCl or NaCl brine."
+      },
+      56: {
+        hosts: "Barite (BaSO₄), witherite (BaCO₃), celsian, and K-feldspar / biotite lattice substitution.",
+        decomp: "Lithium borate fusion at 1000–1050 °C + WD-XRF/ICP-OES for total BaO; dilute Aqua Regia/Four-Acid only for trace non-barite Ba (<500 ppm).",
+        pitfalls: "Barite precipitates quantitatively as BaSO₄ in Four-Acid and Aqua Regia digestions; in ICP-MS, ¹³⁵Ba¹⁶O⁺ directly overlaps ¹⁵¹Eu⁺."
+      },
+      78: {
+        hosts: "Sperrylite (PtAs₂), cooperite (PtS), braggite, isoferroplatinum (Pt₃Fe), and Merensky/UG2-type reefs.",
+        decomp: "30–50 g Pb-FA (1000–1100 °C) or full 6-PGE NiS-FA + Te co-precipitation, finished via ICP-OES or ICP-MS (1–2 ppb).",
+        pitfalls: "In ICP-MS, ¹⁷⁹Hf¹⁶O⁺ overlaps ¹⁹⁵Pt⁺ in zircon-rich rocks—check Hf/Pt ratios and apply oxide correction."
+      },
+      79: {
+        hosts: "Native gold, electrum (Au-Ag), calaverite (AuTe₂), sylvanite, and refractory invisible Au locked in arsenopyrite/pyrite.",
+        decomp: "30–50 g Litharge (PbO) Fire Assay at 1000–1100 °C + magnesia cupellation (~950 °C), finished by Gravimetric (~0.05 g/t), FAAS (5–10 ppb), ICP-OES, or ICP-MS (1–2 ppb).",
+        pitfalls: "Nugget effect requires large 30–50 g sample aliquots and fine pulverization (85–95% passing 75 µm); high Cu/Ni ores require extra litharge flux."
+      },
+      80: {
+        hosts: "Cinnabar (HgS), metacinnabar, livingstonite, and volatile epithermal/VMS pathfinder halos.",
+        decomp: "Low-temperature Aqua Regia (85–95 °C) followed by SnCl₂ reduction to Hg⁰ vapor for 253.7 nm CV-AAS (0.5 ppb) or Au-trap CV-AFS (0.05 ppb).",
+        pitfalls: "Extreme volatility: Hg is completely lost in Four-Acid fuming, Fire Assay, or drying ovens above 60 °C; add Au/KMnO₄ preservative to prevent tube sorption."
+      },
+      82: {
+        hosts: "Galena (PbS), cerussite (PbCO₃), anglesite (PbSO₄), plumbojarosite, and radiogenic U-Th-Pb zircon/monazite.",
+        decomp: "Aqua Regia or Four-Acid (with HCl/acetate finish) + ICP-OES/MS for base-metal ores; ID-TIMS / LA-ICP-MS / SHRIMP for U-Th-Pb geochronology.",
+        pitfalls: "High-grade Pb (>1%) precipitates as insoluble PbSO₄ in sulfate-bearing Four-Acid digests unless finished in concentrated HCl or ammonium acetate."
+      },
+      92: {
+        hosts: "Uraninite / pitchblende (UO₂), coffinite (USiO₄), carnotite, autunite, brannerite, and zircon.",
+        decomp: "Lithium borate or Na₂O₂ fusion + ICP-MS for total U₃O₈ (especially refractory brannerite/zircon); Four-Acid or Aqua Regia for sandstone/unconformity U.",
+        pitfalls: "Refractory titanate uranium minerals (brannerite, davidite) require fusion; U-series disequilibrium affects radiometric gamma vs. chemical ICP-MS comparisons."
+      }
+    };
+
+    const RAW_ELEMENTS = [
+      ["H","Hydrogen","1.008",1,1,"s",53,false,"Reactive nonmetal","Gas","0.0000899 g/cm³","13.99 K","20.27 K","2.20","+1, -1","1s1"],
+      ["He","Helium","4.0026",1,18,"s",31,true,"Noble gas","Gas","0.0001785 g/cm³","0.95 K","4.22 K","—","0","1s2"],
+      ["Li","Lithium","6.94",2,1,"s",167,false,"Alkali metal","Solid","0.534 g/cm³","453.65 K","1603 K","0.98","+1","[He] 2s1"],
+      ["Be","Beryllium","9.0122",2,2,"s",112,false,"Alkaline earth metal","Solid","1.85 g/cm³","1560 K","2742 K","1.57","+2","[He] 2s2"],
+      ["B","Boron","10.81",2,13,"p",87,false,"Metalloid","Solid","2.34 g/cm³","2349 K","4200 K","2.04","+3","[He] 2s2 2p1"],
+      ["C","Carbon","12.011",2,14,"p",67,false,"Reactive nonmetal","Solid","2.267 g/cm³","3823 K","4098 K","2.55","+4, +2, -4","[He] 2s2 2p2"],
+      ["N","Nitrogen","14.007",2,15,"p",56,false,"Reactive nonmetal","Gas","0.001251 g/cm³","63.15 K","77.36 K","3.04","-3, +3, +5","[He] 2s2 2p3"],
+      ["O","Oxygen","15.999",2,16,"p",48,false,"Reactive nonmetal","Gas","0.001429 g/cm³","54.36 K","90.20 K","3.44","-2","[He] 2s2 2p4"],
+      ["F","Fluorine","18.998",2,17,"p",42,false,"Reactive nonmetal","Gas","0.001696 g/cm³","53.48 K","85.03 K","3.98","-1","[He] 2s2 2p5"],
+      ["Ne","Neon","20.180",2,18,"p",38,true,"Noble gas","Gas","0.000900 g/cm³","24.56 K","27.07 K","—","0","[He] 2s2 2p6"],
+      ["Na","Sodium","22.990",3,1,"s",190,false,"Alkali metal","Solid","0.968 g/cm³","370.94 K","1156 K","0.93","+1","[Ne] 3s1"],
+      ["Mg","Magnesium","24.305",3,2,"s",145,false,"Alkaline earth metal","Solid","1.738 g/cm³","923 K","1363 K","1.31","+2","[Ne] 3s2"],
+      ["Al","Aluminium","26.982",3,13,"p",136,false,"Post-transition metal","Solid","2.70 g/cm³","933.47 K","2743 K","1.61","+3","[Ne] 3s2 3p1"],
+      ["Si","Silicon","28.085",3,14,"p",111,false,"Metalloid","Solid","2.329 g/cm³","1687 K","3538 K","1.90","+4, -4","[Ne] 3s2 3p2"],
+      ["P","Phosphorus","30.974",3,15,"p",98,false,"Reactive nonmetal","Solid","1.823 g/cm³","317.3 K","553.7 K","2.19","+5, +3, -3","[Ne] 3s2 3p3"],
+      ["S","Sulfur","32.06",3,16,"p",88,false,"Reactive nonmetal","Solid","2.07 g/cm³","388.36 K","717.8 K","2.58","+6, +4, -2","[Ne] 3s2 3p4"],
+      ["Cl","Chlorine","35.45",3,17,"p",79,false,"Reactive nonmetal","Gas","0.0032 g/cm³","171.6 K","239.11 K","3.16","-1, +1, +5, +7","[Ne] 3s2 3p5"],
+      ["Ar","Argon","39.948",3,18,"p",71,true,"Noble gas","Gas","0.001784 g/cm³","83.81 K","87.30 K","—","0","[Ne] 3s2 3p6"],
+      ["K","Potassium","39.098",4,1,"s",243,false,"Alkali metal","Solid","0.862 g/cm³","336.7 K","1032 K","0.82","+1","[Ar] 4s1"],
+      ["Ca","Calcium","40.078",4,2,"s",194,false,"Alkaline earth metal","Solid","1.55 g/cm³","1115 K","1757 K","1.00","+2","[Ar] 4s2"],
+      ["Sc","Scandium","44.956",4,3,"d",184,false,"Transition metal","Solid","2.985 g/cm³","1814 K","3109 K","1.36","+3","[Ar] 3d1 4s2"],
+      ["Ti","Titanium","47.867",4,4,"d",176,false,"Transition metal","Solid","4.506 g/cm³","1941 K","3560 K","1.54","+4, +3, +2","[Ar] 3d2 4s2"],
+      ["V","Vanadium","50.942",4,5,"d",171,false,"Transition metal","Solid","6.11 g/cm³","2183 K","3680 K","1.63","+5, +4, +3, +2","[Ar] 3d3 4s2"],
+      ["Cr","Chromium","51.996",4,6,"d",166,false,"Transition metal","Solid","7.19 g/cm³","2180 K","2944 K","1.66","+6, +3, +2","[Ar] 3d5 4s1"],
+      ["Mn","Manganese","54.938",4,7,"d",161,false,"Transition metal","Solid","7.21 g/cm³","1519 K","2334 K","1.55","+7, +4, +3, +2","[Ar] 3d5 4s2"],
+      ["Fe","Iron","55.845",4,8,"d",156,false,"Transition metal","Solid","7.874 g/cm³","1811 K","3134 K","1.83","+3, +2","[Ar] 3d6 4s2"],
+      ["Co","Cobalt","58.933",4,9,"d",152,false,"Transition metal","Solid","8.90 g/cm³","1768 K","3200 K","1.88","+3, +2","[Ar] 3d7 4s2"],
+      ["Ni","Nickel","58.693",4,10,"d",149,false,"Transition metal","Solid","8.908 g/cm³","1728 K","3003 K","1.91","+2, +3","[Ar] 3d8 4s2"],
+      ["Cu","Copper","63.546",4,11,"d",145,false,"Transition metal","Solid","8.96 g/cm³","1357.77 K","2835 K","1.90","+2, +1","[Ar] 3d10 4s1"],
+      ["Zn","Zinc","65.38",4,12,"d",142,false,"Transition metal","Solid","7.14 g/cm³","692.68 K","1180 K","1.65","+2","[Ar] 3d10 4s2"],
+      ["Ga","Gallium","69.723",4,13,"p",136,false,"Post-transition metal","Solid","5.91 g/cm³","302.91 K","2673 K","1.81","+3","[Ar] 3d10 4s2 4p1"],
+      ["Ge","Germanium","72.630",4,14,"p",125,false,"Metalloid","Solid","5.323 g/cm³","1211.4 K","3106 K","2.01","+4, +2","[Ar] 3d10 4s2 4p2"],
+      ["As","Arsenic","74.922",4,15,"p",114,false,"Metalloid","Solid","5.727 g/cm³","1090 K","887 K","2.18","+5, +3, -3","[Ar] 3d10 4s2 4p3"],
+      ["Se","Selenium","78.971",4,16,"p",103,false,"Reactive nonmetal","Solid","4.81 g/cm³","494 K","958 K","2.55","+6, +4, -2","[Ar] 3d10 4s2 4p4"],
+      ["Br","Bromine","79.904",4,17,"p",94,false,"Reactive nonmetal","Liquid","3.1028 g/cm³","265.8 K","332.0 K","2.96","-1, +1, +5","[Ar] 3d10 4s2 4p5"],
+      ["Kr","Krypton","83.798",4,18,"p",88,true,"Noble gas","Gas","0.003749 g/cm³","115.78 K","119.93 K","3.00","0, +2","[Ar] 3d10 4s2 4p6"],
+      ["Rb","Rubidium","85.468",5,1,"s",265,false,"Alkali metal","Solid","1.532 g/cm³","312.45 K","961 K","0.82","+1","[Kr] 5s1"],
+      ["Sr","Strontium","87.62",5,2,"s",219,false,"Alkaline earth metal","Solid","2.64 g/cm³","1050 K","1650 K","0.95","+2","[Kr] 5s2"],
+      ["Y","Yttrium","88.906",5,3,"d",212,false,"Transition metal","Solid","4.472 g/cm³","1799 K","3203 K","1.22","+3","[Kr] 4d1 5s2"],
+      ["Zr","Zirconium","91.224",5,4,"d",206,false,"Transition metal","Solid","6.52 g/cm³","2128 K","4650 K","1.33","+4","[Kr] 4d2 5s2"],
+      ["Nb","Niobium","92.906",5,5,"d",198,false,"Transition metal","Solid","8.57 g/cm³","2750 K","5017 K","1.60","+5, +3","[Kr] 4d4 5s1"],
+      ["Mo","Molybdenum","95.95",5,6,"d",190,false,"Transition metal","Solid","10.28 g/cm³","2896 K","4912 K","2.16","+6, +4","[Kr] 4d5 5s1"],
+      ["Tc","Technetium","[98]",5,7,"d",183,false,"Transition metal","Solid","11 g/cm³","2430 K","4538 K","1.90","+7, +4","[Kr] 4d5 5s2"],
+      ["Ru","Ruthenium","101.07",5,8,"d",178,false,"Transition metal","Solid","12.45 g/cm³","2607 K","4423 K","2.20","+4, +3, +8","[Kr] 4d7 5s1"],
+      ["Rh","Rhodium","102.91",5,9,"d",173,false,"Transition metal","Solid","12.41 g/cm³","2237 K","3968 K","2.28","+3, +1","[Kr] 4d8 5s1"],
+      ["Pd","Palladium","106.42",5,10,"d",169,false,"Transition metal","Solid","12.023 g/cm³","1828.05 K","3236 K","2.20","+2, +4","[Kr] 4d10"],
+      ["Ag","Silver","107.87",5,11,"d",165,false,"Transition metal","Solid","10.49 g/cm³","1234.93 K","2435 K","1.93","+1","[Kr] 4d10 5s1"],
+      ["Cd","Cadmium","112.41",5,12,"d",161,false,"Transition metal","Solid","8.65 g/cm³","594.22 K","1040 K","1.69","+2","[Kr] 4d10 5s2"],
+      ["In","Indium","114.82",5,13,"p",156,false,"Post-transition metal","Solid","7.31 g/cm³","429.75 K","2345 K","1.78","+3","[Kr] 4d10 5s2 5p1"],
+      ["Sn","Tin","118.71",5,14,"p",145,false,"Post-transition metal","Solid","7.265 g/cm³","505.08 K","2875 K","1.96","+4, +2","[Kr] 4d10 5s2 5p2"],
+      ["Sb","Antimony","121.76",5,15,"p",133,false,"Metalloid","Solid","6.697 g/cm³","903.78 K","1908 K","2.05","+5, +3, -3","[Kr] 4d10 5s2 5p3"],
+      ["Te","Tellurium","127.60",5,16,"p",123,false,"Metalloid","Solid","6.24 g/cm³","722.66 K","1261 K","2.10","+6, +4, -2","[Kr] 4d10 5s2 5p4"],
+      ["I","Iodine","126.90",5,17,"p",115,false,"Reactive nonmetal","Solid","4.933 g/cm³","386.85 K","457.4 K","2.66","-1, +1, +5, +7","[Kr] 4d10 5s2 5p5"],
+      ["Xe","Xenon","131.29",5,18,"p",108,true,"Noble gas","Gas","0.005894 g/cm³","161.4 K","165.05 K","2.60","0, +2, +4, +6","[Kr] 4d10 5s2 5p6"],
+      ["Cs","Caesium","132.91",6,1,"s",265,false,"Alkali metal","Solid","1.93 g/cm³","301.7 K","944 K","0.79","+1","[Xe] 6s1"],
+      ["Ba","Barium","137.33",6,2,"s",253,false,"Alkaline earth metal","Solid","3.51 g/cm³","1000 K","2118 K","0.89","+2","[Xe] 6s2"],
+      ["La","Lanthanum","138.91",6,3,"f",226,false,"Lanthanide","Solid","6.162 g/cm³","1193 K","3737 K","1.10","+3","[Xe] 5d1 6s2"],
+      ["Ce","Cerium","140.12",6,3,"f",210,false,"Lanthanide","Solid","6.770 g/cm³","1068 K","3716 K","1.12","+4, +3","[Xe] 4f1 5d1 6s2"],
+      ["Pr","Praseodymium","140.91",6,3,"f",247,false,"Lanthanide","Solid","6.77 g/cm³","1208 K","3403 K","1.13","+3","[Xe] 4f3 6s2"],
+      ["Nd","Neodymium","144.24",6,3,"f",206,false,"Lanthanide","Solid","7.01 g/cm³","1297 K","3347 K","1.14","+3","[Xe] 4f4 6s2"],
+      ["Pm","Promethium","[145]",6,3,"f",205,false,"Lanthanide","Solid","7.26 g/cm³","1315 K","3273 K","1.13","+3","[Xe] 4f5 6s2"],
+      ["Sm","Samarium","150.36",6,3,"f",238,false,"Lanthanide","Solid","7.52 g/cm³","1345 K","2173 K","1.17","+3, +2","[Xe] 4f6 6s2"],
+      ["Eu","Europium","151.96",6,3,"f",231,false,"Lanthanide","Solid","5.264 g/cm³","1099 K","1802 K","1.20","+3, +2","[Xe] 4f7 6s2"],
+      ["Gd","Gadolinium","157.25",6,3,"f",233,false,"Lanthanide","Solid","7.90 g/cm³","1585 K","3273 K","1.20","+3","[Xe] 4f7 5d1 6s2"],
+      ["Tb","Terbium","158.93",6,3,"f",225,false,"Lanthanide","Solid","8.23 g/cm³","1629 K","3396 K","1.10","+3, +4","[Xe] 4f9 6s2"],
+      ["Dy","Dysprosium","162.50",6,3,"f",228,false,"Lanthanide","Solid","8.540 g/cm³","1680 K","2840 K","1.22","+3","[Xe] 4f10 6s2"],
+      ["Ho","Holmium","164.93",6,3,"f",226,false,"Lanthanide","Solid","8.79 g/cm³","1734 K","2873 K","1.23","+3","[Xe] 4f11 6s2"],
+      ["Er","Erbium","167.26",6,3,"f",226,false,"Lanthanide","Solid","9.066 g/cm³","1802 K","3141 K","1.24","+3","[Xe] 4f12 6s2"],
+      ["Tm","Thulium","168.93",6,3,"f",222,false,"Lanthanide","Solid","9.32 g/cm³","1818 K","2223 K","1.25","+3","[Xe] 4f13 6s2"],
+      ["Yb","Ytterbium","173.05",6,3,"f",222,false,"Lanthanide","Solid","6.90 g/cm³","1097 K","1469 K","1.10","+3, +2","[Xe] 4f14 6s2"],
+      ["Lu","Lutetium","174.97",6,3,"f",217,false,"Lanthanide","Solid","9.841 g/cm³","1925 K","3675 K","1.27","+3","[Xe] 4f14 5d1 6s2"],
+      ["Hf","Hafnium","178.49",6,4,"d",208,false,"Transition metal","Solid","13.31 g/cm³","2506 K","4876 K","1.30","+4","[Xe] 4f14 5d2 6s2"],
+      ["Ta","Tantalum","180.95",6,5,"d",200,false,"Transition metal","Solid","16.69 g/cm³","3290 K","5731 K","1.50","+5","[Xe] 4f14 5d3 6s2"],
+      ["W","Tungsten","183.84",6,6,"d",193,false,"Transition metal","Solid","19.25 g/cm³","3695 K","6203 K","2.36","+6, +4","[Xe] 4f14 5d4 6s2"],
+      ["Re","Rhenium","186.21",6,7,"d",188,false,"Transition metal","Solid","21.02 g/cm³","3459 K","5869 K","1.90","+7, +4","[Xe] 4f14 5d5 6s2"],
+      ["Os","Osmium","190.23",6,8,"d",185,false,"Transition metal","Solid","22.59 g/cm³","3306 K","5285 K","2.20","+4, +8","[Xe] 4f14 5d6 6s2"],
+      ["Ir","Iridium","192.22",6,9,"d",180,false,"Transition metal","Solid","22.56 g/cm³","2719 K","4403 K","2.20","+4, +3","[Xe] 4f14 5d7 6s2"],
+      ["Pt","Platinum","195.08",6,10,"d",177,false,"Transition metal","Solid","21.45 g/cm³","2041.4 K","4098 K","2.28","+4, +2","[Xe] 4f14 5d9 6s1"],
+      ["Au","Gold","196.97",6,11,"d",174,false,"Transition metal","Solid","19.30 g/cm³","1337.33 K","3243 K","2.54","+3, +1","[Xe] 4f14 5d10 6s1"],
+      ["Hg","Mercury","200.59",6,12,"d",171,false,"Transition metal","Liquid","13.534 g/cm³","234.32 K","629.88 K","2.00","+2, +1","[Xe] 4f14 5d10 6s2"],
+      ["Tl","Thallium","204.38",6,13,"p",156,false,"Post-transition metal","Solid","11.85 g/cm³","577 K","1746 K","1.62","+1, +3","[Xe] 4f14 5d10 6s2 6p1"],
+      ["Pb","Lead","207.2",6,14,"p",154,false,"Post-transition metal","Solid","11.34 g/cm³","600.61 K","2022 K","2.33","+2, +4","[Xe] 4f14 5d10 6s2 6p2"],
+      ["Bi","Bismuth","208.98",6,15,"p",143,false,"Post-transition metal","Solid","9.78 g/cm³","544.7 K","1837 K","2.02","+3, +5","[Xe] 4f14 5d10 6s2 6p3"],
+      ["Po","Polonium","[209]",6,16,"p",135,false,"Post-transition metal","Solid","9.196 g/cm³","527 K","1235 K","2.00","+4, +2","[Xe] 4f14 5d10 6s2 6p4"],
+      ["At","Astatine","[210]",6,17,"p",127,true,"Metalloid","Solid","~7 g/cm³","575 K","610 K","2.20","-1, +1, +5","[Xe] 4f14 5d10 6s2 6p5"],
+      ["Rn","Radon","[222]",6,18,"p",120,true,"Noble gas","Gas","0.00973 g/cm³","202 K","211.5 K","2.20","0, +2","[Xe] 4f14 5d10 6s2 6p6"],
+      ["Fr","Francium","[223]",7,1,"s",260,true,"Alkali metal","Solid","~2.48 g/cm³","300 K","950 K","0.79","+1","[Rn] 7s1"],
+      ["Ra","Radium","[226]",7,2,"s",215,false,"Alkaline earth metal","Solid","5.5 g/cm³","973 K","2010 K","0.90","+2","[Rn] 7s2"],
+      ["Ac","Actinium","[227]",7,3,"f",195,false,"Actinide","Solid","10 g/cm³","1500 K","3500 K","1.10","+3","[Rn] 6d1 7s2"],
+      ["Th","Thorium","232.04",7,3,"f",180,false,"Actinide","Solid","11.724 g/cm³","2023 K","5061 K","1.30","+4","[Rn] 6d2 7s2"],
+      ["Pa","Protactinium","231.04",7,3,"f",180,false,"Actinide","Solid","15.37 g/cm³","1841 K","4300 K","1.50","+5, +4","[Rn] 5f2 6d1 7s2"],
+      ["U","Uranium","238.03",7,3,"f",175,false,"Actinide","Solid","19.1 g/cm³","1405.3 K","4404 K","1.38","+6, +4","[Rn] 5f3 6d1 7s2"],
+      ["Np","Neptunium","[237]",7,3,"f",175,false,"Actinide","Solid","20.45 g/cm³","912 K","4447 K","1.36","+5, +6, +4","[Rn] 5f4 6d1 7s2"],
+      ["Pu","Plutonium","[244]",7,3,"f",175,false,"Actinide","Solid","19.816 g/cm³","912.5 K","3505 K","1.28","+4, +3, +6","[Rn] 5f6 7s2"],
+      ["Am","Americium","[243]",7,3,"f",175,false,"Actinide","Solid","12 g/cm³","1449 K","2880 K","1.13","+3, +4","[Rn] 5f7 7s2"],
+      ["Cm","Curium","[247]",7,3,"f",176,true,"Actinide","Solid","13.51 g/cm³","1613 K","3383 K","1.28","+3","[Rn] 5f7 6d1 7s2"],
+      ["Bk","Berkelium","[247]",7,3,"f",170,true,"Actinide","Solid","14.78 g/cm³","1259 K","2900 K","1.30","+3, +4","[Rn] 5f9 7s2"],
+      ["Cf","Californium","[251]",7,3,"f",186,true,"Actinide","Solid","15.1 g/cm³","1173 K","1743 K","1.30","+3","[Rn] 5f10 7s2"],
+      ["Es","Einsteinium","[252]",7,3,"f",186,true,"Actinide","Solid","8.84 g/cm³","1133 K","1269 K","1.30","+3","[Rn] 5f11 7s2"],
+      ["Fm","Fermium","[257]",7,3,"f",185,true,"Actinide","Solid","~9.7 g/cm³","1800 K","—","1.30","+3","[Rn] 5f12 7s2"],
+      ["Md","Mendelevium","[258]",7,3,"f",183,true,"Actinide","Solid","~10.3 g/cm³","1100 K","—","1.30","+3, +2","[Rn] 5f13 7s2"],
+      ["No","Nobelium","[259]",7,3,"f",182,true,"Actinide","Solid","~9.9 g/cm³","1100 K","—","1.30","+2, +3","[Rn] 5f14 7s2"],
+      ["Lr","Lawrencium","[266]",7,3,"f",171,true,"Actinide","Solid","~15.6 g/cm³","1900 K","—","1.30","+3","[Rn] 5f14 7s2 7p1"],
+      ["Rf","Rutherfordium","[267]",7,4,"d",157,true,"Transition metal","Solid","~23.2 g/cm³","2400 K","5800 K","—","+4","[Rn] 5f14 6d2 7s2"],
+      ["Db","Dubnium","[268]",7,5,"d",149,true,"Transition metal","Solid","~29.3 g/cm³","—","—","—","+5","[Rn] 5f14 6d3 7s2"],
+      ["Sg","Seaborgium","[269]",7,6,"d",143,true,"Transition metal","Solid","~35.0 g/cm³","—","—","—","+6","[Rn] 5f14 6d4 7s2"],
+      ["Bh","Bohrium","[270]",7,7,"d",141,true,"Transition metal","Solid","~37.1 g/cm³","—","—","—","+7","[Rn] 5f14 6d5 7s2"],
+      ["Hs","Hassium","[277]",7,8,"d",134,true,"Transition metal","Solid","~40.7 g/cm³","—","—","—","+8","[Rn] 5f14 6d6 7s2"],
+      ["Mt","Meitnerium","[278]",7,9,"d",129,true,"Unknown (Transition)","Solid","~37.4 g/cm³","—","—","—","+3, +1","[Rn] 5f14 6d7 7s2"],
+      ["Ds","Darmstadtium","[281]",7,10,"d",128,true,"Unknown (Transition)","Solid","~34.8 g/cm³","—","—","—","+6, +4","[Rn] 5f14 6d8 7s2"],
+      ["Rg","Roentgenium","[282]",7,11,"d",121,true,"Unknown (Transition)","Solid","~28.7 g/cm³","—","—","—","+3, +1","[Rn] 5f14 6d9 7s2"],
+      ["Cn","Copernicium","[285]",7,12,"d",122,true,"Transition metal","Gas (pred.)","~14.0 g/cm³","283 K","340 K","—","+2, +4","[Rn] 5f14 6d10 7s2"],
+      ["Nh","Nihonium","[286]",7,13,"p",136,true,"Unknown (Post-trans.)","Solid","~16 g/cm³","700 K","1430 K","—","+1, +3","[Rn] 5f14 6d10 7s2 7p1"],
+      ["Fl","Flerovium","[289]",7,14,"p",143,true,"Unknown (Post-trans.)","Solid","~14 g/cm³","200 K","380 K","—","+2, +4","[Rn] 5f14 6d10 7s2 7p2"],
+      ["Mc","Moscovium","[290]",7,15,"p",162,true,"Unknown (Post-trans.)","Solid","~13.5 g/cm³","700 K","1400 K","—","+1, +3","[Rn] 5f14 6d10 7s2 7p3"],
+      ["Lv","Livermorium","[293]",7,16,"p",175,true,"Unknown (Post-trans.)","Solid","~12.9 g/cm³","700 K","1100 K","—","+2, +4","[Rn] 5f14 6d10 7s2 7p4"],
+      ["Ts","Tennessine","[294]",7,17,"p",165,true,"Unknown (Halogen)","Solid","~7.2 g/cm³","700 K","883 K","—","-1, +1, +3","[Rn] 5f14 6d10 7s2 7p5"],
+      ["Og","Oganesson","[294]",7,18,"p",152,true,"Unknown (Noble gas)","Solid (pred.)","~7.0 g/cm³","325 K","450 K","—","0, +2, +4","[Rn] 5f14 6d10 7s2 7p6"]
+    ];
+
+    const NOBLE_CORES = {
+      '[He]': ['1s2'],
+      '[Ne]': ['1s2','2s2','2p6'],
+      '[Ar]': ['1s2','2s2','2p6','3s2','3p6'],
+      '[Kr]': ['1s2','2s2','2p6','3s2','3p6','3d10','4s2','4p6'],
+      '[Xe]': ['1s2','2s2','2p6','3s2','3p6','3d10','4s2','4p6','4d10','5s2','5p6'],
+      '[Rn]': ['1s2','2s2','2p6','3s2','3p6','3d10','4s2','4p6','4d10','4f14','5s2','5p6','5d10','6s2','6p6']
+    };
+
+    const SHELL_NAMES = ['K', 'L', 'M', 'N', 'O', 'P', 'Q'];
+    const SUPERSCRIPTS = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹' };
+
+    // All 20 Aufbau Exceptions
+    const AUFBAU_PROMOTIONS = {
+      24:  { promoBoxIdx: 4, note: "4s → 3d promotion: half-filled 3d⁵ 4s¹ subshell maximizes parallel-spin exchange stabilization." },
+      29:  { promoBoxIdx: 4, note: "4s → 3d promotion: completely filled 3d¹⁰ 4s¹ core lowers total electronic repulsion energy." },
+      41:  { promoBoxIdx: 3, note: "5s → 4d promotion: 4d⁴ 5s¹ configuration minimizes inter-electronic pairing energy in 5s." },
+      42:  { promoBoxIdx: 4, note: "5s → 4d promotion: half-filled 4d⁵ 5s¹ shell achieves maximum exchange-energy stability." },
+      44:  { promoBoxIdx: 1, note: "5s → 4d promotion: 4d⁷ 5s¹ reduces electron pairing cost in the diffuse 5s orbital." },
+      45:  { promoBoxIdx: 2, note: "5s → 4d promotion: 4d⁸ 5s¹ favors higher 4d occupancy over a paired 5s² shell." },
+      46:  { promoBoxIdx: 3, note: "Double 5s → 4d promotion: Palladium reaches a closed-shell [Kr] 4d¹⁰ 5s⁰ ground state." },
+      47:  { promoBoxIdx: 0, note: "5s → 4d promotion: closed 4d¹⁰ 5s¹ core leaves a single spherically shielded 5s¹ valence electron." },
+      57:  { promoBoxIdx: 0, note: "4f → 5d promotion: Lanthanum places its 57th electron into 5d¹ ([Xe] 5d¹ 6s²) before 4f contraction begins." },
+      58:  { promoBoxIdx: 0, note: "Relativistic 4f/5d balance: Cerium occupies both 4f¹ and 5d¹ ([Xe] 4f¹ 5d¹ 6s²)." },
+      64:  { promoBoxIdx: 0, note: "4f → 5d promotion: Gadolinium preserves a half-filled 4f⁷ core by placing the 64th electron into 5d¹." },
+      78:  { promoBoxIdx: 3, note: "6s → 5d promotion: relativistic 6s contraction and spin-orbit coupling stabilize [Xe] 4f¹⁴ 5d⁹ 6s¹." },
+      79:  { promoBoxIdx: 0, note: "6s → 5d promotion: relativistic stabilization yields a closed 5d¹⁰ core with a single 6s¹ electron." },
+      89:  { promoBoxIdx: 0, note: "5f → 6d promotion: Actinium populates 6d¹ ([Rn] 6d¹ 7s²) prior to 5f orbital filling." },
+      90:  { promoBoxIdx: 1, note: "5f → 6d promotion: Thorium occupies 6d² ([Rn] 6d² 7s²) due to diffuse 5f radial extent." },
+      91:  { promoBoxIdx: 1, note: "5f/6d competition: Protactinium splits valence electrons across 5f² 6d¹ 7s²." },
+      92:  { promoBoxIdx: 2, note: "5f/6d competition: Uranium retains one 6d¹ electron alongside 5f³ ([Rn] 5f³ 6d¹ 7s²)." },
+      93:  { promoBoxIdx: 3, note: "5f/6d competition: Neptunium populates 5f⁴ 6d¹ 7s² before pure 5f filling dominates." },
+      96:  { promoBoxIdx: 0, note: "5f → 6d promotion: Curium preserves a half-filled 5f⁷ core by promoting its 96th electron to 6d¹." },
+      103: { promoBoxIdx: 0, note: "6d → 7p relativistic shift: Lawrencium places its 103rd electron in 7p¹ ([Rn] 5f¹⁴ 7s² 7p¹)." }
+    };
+
+    function toSuperscript(numStr) {
+      return String(numStr).split('').map(c => SUPERSCRIPTS[c] || c).join('');
+    }
+
+    function formatConfigText(configStr) {
+      return configStr.replace(/(\d+[spdf])(\d+)/g, (_, orb, cnt) => orb + toSuperscript(cnt));
+    }
+
+    function parseSubshellParts(token) {
+      const m = token.match(/^(\d+)([spdf])(\d+)$/);
+      if (!m) return { base: token, sup: '' };
+      return { base: `${m[1]}${m[2]}`, sup: m[3] };
+    }
+
+    function buildGeochemRecord({ Z, name, category, suites }) {
+      const syntheticZs = new Set([43, 61, 85, 87]);
+      const isSynthetic = syntheticZs.has(Z) || Z >= 93;
+
+      if (isSynthetic) {
+        return {
+          isSynthetic: true,
+          occurrenceLabel: "Synthetic / Non-Geological",
+          hosts: `No natural terrestrial ore or rock-forming mineral hosts (${name} is produced synthetically in nuclear reactors or particle accelerators).`,
+          decomp: "Radiochemical ion-exchange chromatography, alpha/gamma spectrometry, or single-atom gas-phase thermochromatography.",
+          stoich: "Radiometric activity units (Bq/g or dpm) rather than wt.% oxide conversion.",
+          pitfalls: "Short half-lives and intense radioactivity preclude conventional whole-rock fusion or acid digestion workflows."
+        };
+      }
+
+      if (GEOCHEM_PROFILES[Z]) {
+        const p = GEOCHEM_PROFILES[Z];
+        return {
+          isSynthetic: false,
+          occurrenceLabel: suites.length ? `${suites.length} Analytical Suite${suites.length > 1 ? 's' : ''}` : "Specialized Metrology",
+          hosts: p.hosts,
+          decomp: p.decomp,
+          stoich: STOICHIOMETRY_MAP[Z] || "1 ppm = 1 mg/kg = 1 g/t | 1 ppb = 0.001 ppm | 10,000 ppm = 1 wt.%",
+          pitfalls: p.pitfalls
+        };
+      }
+
+      let hosts = `Trace lithophile/chalcophile substitution in crustal silicates, sulfides, and accessory phases (${category.toLowerCase()}).`;
+      let decomp = "Four-Acid digestion (HF–HNO₃–HClO₄–HCl) or Lithium Borate Fusion followed by ICP-MS / ICP-OES finish.";
+      let pitfalls = "Match digestion strength to host mineralogy; monitor matrix-induced ICP-MS polyatomic overlaps using internal standards (¹¹⁵In, ¹⁸⁵Re, ²⁰⁹Bi).";
+
+      if (suites.includes('05')) {
+        hosts = "Bastnäsite, monazite (LREE), xenotime, zircon (HREE), allanite, and weathered ion-adsorption clays (IAC).";
+        decomp = "Lithium borate or Na₂O₂ fusion + ICP-MS for whole-rock Total Rare Earth Oxide (TREO); (NH₄)₂SO₄ or NaCl desorption for metallurgical IAC exchangeable REE.";
+        pitfalls = "Four-acid digestion fails to dissolve refractory xenotime and zircon; control LREE-O⁺ polyatomic overlaps on HREE masses in ICP-MS.";
+      } else if (suites.includes('03') && suites.includes('04')) {
+        hosts = "Rock-forming silicates, oxides, and hydrothermal alteration halos.";
+        decomp = "Lithium borate fusion (1000–1050 °C) + WD-XRF/ICP-OES for whole-rock totals; Four-Acid digestion + ICP-MS for trace vectoring.";
+        pitfalls = "Refractory oxide/zircon phases require fusion rather than acid attack for quantitative totals.";
+      } else if (suites.includes('04')) {
+        hosts = "Hydrothermal sulfides, sulfosalts, oxides, and secondary supergene minerals.";
+        decomp = "Aqua Regia (3:1 HCl:HNO₃ at 85–95 °C) for labile sulfide/oxide vectoring; Four-Acid (HF–HNO₃–HClO₄–HCl) for total lattice liberation + ICP-MS/OES.";
+        pitfalls = "Avoid high-temperature HClO₄ fuming if volatile chalcophile pathfinders are targeted alongside base metals.";
+      } else if (suites.includes('07')) {
+        hosts = "Halide salts, fluid inclusions, radiogenic geochronometers, or atmospheric/crustal noble gas traps.";
+        decomp = "Pyrohydrolysis / alkaline fusion (halogens), MC-ICP-MS / ID-TIMS (isotopes), or static-vacuum Noble Gas MS / HPGe gamma spectrometry (NORM).";
+        pitfalls = "Avoid open acid digestion for halogens and volatile radiogenic daughters (e.g., ²²²Rn, OsO₄).";
+      }
+
+      return {
+        isSynthetic: false,
+        occurrenceLabel: suites.length ? `${suites.length} Analytical Suite${suites.length > 1 ? 's' : ''}` : "Trace Geochemistry",
+        hosts,
+        decomp,
+        stoich: STOICHIOMETRY_MAP[Z] || "1 ppm = 1 mg/kg = 1 g/t | 1 ppb = 0.001 ppm | 10,000 ppm = 1 wt.%",
+        pitfalls
+      };
+    }
+
+    function generateElementNarratives(el) {
+      const custom = {
+        1: {
+          propertiesText: "Hydrogen is the lightest atom (Z=1), consisting of a single proton and a single 1s¹ electron in a spherical probability cloud (53 pm). At STP it forms a colorless diatomic gas (H₂) with the highest thermal conductivity of any gas.",
+          interactionsText: "Readily shares its 1s¹ electron covalently (H₂O, CH₄, NH₃), donates it in aqueous acids as hydrated H⁺, or accepts an electron from electropositive metals to form ionic hydrides (NaH, CaH₂)."
+        },
+        2: {
+          propertiesText: "Helium completes the 1s² shell (31 pm predicted/covalent radius), creating the highest first ionization energy (24.59 eV) and most tightly bound closed valence shell of any element.",
+          interactionsText: "Chemically inert under standard conditions; exhibits superfluidity below 2.17 K and serves as an essential inert carrier gas in thermal conductivity and impulse-fusion analyzers."
+        },
+        13: {
+          propertiesText: "Aluminium initiates the 3p subshell (3p¹) outside a filled 3s² core, giving a compact 136 pm atomic radius and high strength-to-weight ratio.",
+          interactionsText: "Forms +3 compounds and immediately grows a dense, transparent, self-healing Al₂O₃ passivation layer in air; ubiquitous in feldspars, micas, and clays."
+        },
+        26: {
+          propertiesText: "Iron holds six 3d electrons (3d⁶ 4s²), leaving four unpaired spins that drive strong ferromagnetism at room temperature (156 pm).",
+          interactionsText: "Alternates readily between Fe²⁺ and Fe³⁺ states, forming hematite (Fe₂O₃), magnetite (Fe₃O₄), goethite, and pyrite (FeS₂)."
+        },
+        79: {
+          propertiesText: "Gold exhibits relativistic contraction of its 6s¹ orbital alongside a filled 4f¹⁴ 5d¹⁰ core (174 pm), narrowing the 5d–6s energy gap so it absorbs blue light and reflects warm yellow luster.",
+          interactionsText: "Impervious to oxygen and single mineral acids, dissolving only in aqua regia or aerated cyanide solutions via [AuCl₄]⁻ and [Au(CN)₂]⁻ complexes."
+        }
+      };
+
+      if (custom[el.Z]) return custom[el.Z];
+
+      const radiusNote = el.predictedRadius
+        ? `a predicted/definition-dependent atomic radius of ~${el.radius} pm`
+        : `an atomic radius of ${el.radius} pm`;
+
+      const blockDescriptions = {
+        s: `occupies a spherical ${el.orbN}s orbital (${el.orbCount} of 2 electrons) outside a noble-gas core, producing a large atomic volume, low ionization energy, and metallic bonding.`,
+        p: `populates the directional ${el.orbN}p subshell (${el.orbCount} of 6 electrons), driving progressive contraction across Period ${el.period} (${radiusNote}) and shifting character from metallic to nonmetallic.`,
+        d: `adds to the inner ${el.orbN}d subshell (${el.orbCount} of 10 electrons), yielding strong metallic cohesion, high melting points, and variable oxidation states (${el.oxStates}).`,
+        f: `fills the deeply buried, shielded ${el.orbN}f subshell (${el.orbCount} of 14 electrons), causing the classic contraction across the series (${radiusNote}) while keeping outer valence shells nearly identical.`
+      };
+
+      const exceptionClause = el.isException
+        ? " Its ground-state configuration reflects exchange-energy stabilization between closely spaced subshells."
+        : "";
+
+      const propertiesText = `${el.name} (${el.sym}, Z=${el.Z}) ${blockDescriptions[el.block]}${exceptionClause} At standard conditions it is a ${el.phase.toLowerCase()} classified among the ${el.category.toLowerCase()}s.`;
+
+      const reactivityByCategory = {
+        "Alkali metal": `Highly electropositive; loses its single ${el.orbN}s¹ electron vigorously in water to generate H₂ gas and strongly alkaline hydroxides.`,
+        "Alkaline earth metal": `Readily donates two ${el.orbN}s² valence electrons to form divalent +2 cations, yielding basic oxides and sparingly soluble carbonates and sulfates.`,
+        "Transition metal": `Exhibits multi-valent coordination chemistry (${el.oxStates}), forming colored complexes, catalytic surfaces, and refractory oxides/sulfides.`,
+        "Lanthanide": `Strongly electropositive trivalent chemistry (+3) governed by ionic radius; forms stable sesquioxides (Ln₂O₃), fluorocarbonates, and phosphates.`,
+        "Actinide": `Radioactive heavy element exhibiting complex multi-electron 5f/6d bonding (${el.oxStates}), forming dense oxides and coordination complexes.`,
+        "Post-transition metal": `Displays softer metallic bonding with stable oxidation states (${el.oxStates}) influenced by the inert-pair effect in heavier periods.`,
+        "Metalloid": `Bridges metallic and covalent bonding (electronegativity ${el.electroNeg}), forming network oxides, sulfosalts, and semiconducting phases.`,
+        "Reactive nonmetal": `High electronegativity (${el.electroNeg}) drives electron sharing or anion formation with metals, forming covalent hydrides, oxides, and oxoanions.`,
+        "Noble gas": `Closed-shell valence octet suppresses routine chemical reactivity; heavier members form fluorides or oxides only with extreme oxidizers.`
+      };
+
+      const defaultSuperheavy = `Superheavy synthetic transactinide (Z=${el.Z}) studied via single-atom gas-phase chromatography; strong spin-orbit coupling and relativistic shell effects modulate its ${el.oxStates} volatility and halide bonding.`;
+
+      return { propertiesText, interactionsText: reactivityByCategory[el.category] || defaultSuperheavy };
+    }
+
+    const ELEMENTS = RAW_ELEMENTS.map((item, idx) => {
+      const Z = idx + 1;
+      const [sym, name, mass, period, group, block, radius, predictedRadius, category, phase, density, meltK, boilK, electroNeg, oxStates, configShort] = item;
+
+      const parts = configShort.split(' ');
+      let expanded = [];
+      for (const p of parts) {
+        if (NOBLE_CORES[p]) expanded.push(...NOBLE_CORES[p]);
+        else expanded.push(p);
+      }
+
+      const shellCounts = {};
+      for (const sub of expanded) {
+        const m = sub.match(/^(\d+)[spdf](\d+)$/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          const e = parseInt(m[2], 10);
+          shellCounts[n] = (shellCounts[n] || 0) + e;
+        }
+      }
+      const shells = Object.keys(shellCounts).sort((a, b) => a - b).map(k => shellCounts[k]);
+      const valenceElectrons = shells[shells.length - 1];
+
+      let diffSubshell = expanded[expanded.length - 1];
+      const blockMatches = expanded.filter(tok => tok.includes(block));
+      if (blockMatches.length > 0) {
+        diffSubshell = blockMatches[blockMatches.length - 1];
+      }
+
+      const isException = Object.prototype.hasOwnProperty.call(AUFBAU_PROMOTIONS, Z);
+      const mDiff = diffSubshell.match(/^(\d+)([spdf])(\d+)$/);
+      const orbN = mDiff ? parseInt(mDiff[1], 10) : period;
+      const orbType = mDiff ? mDiff[2] : block;
+      const orbCount = mDiff ? parseInt(mDiff[3], 10) : 1;
+      const maxCap = BLOCK_COLORS[orbType].maxE;
+
+      let harmonicDesc = `${orbN}s spherical shell (l=0, m=0)`;
+      if (orbType === 'p') {
+        const pLabels = ['pₓ', 'pᵧ', 'p₂'];
+        harmonicDesc = `${orbN}${pLabels[(orbCount - 1) % 3]} lobe (l=1, m=${((orbCount - 1) % 3) - 1})`;
+      } else if (orbType === 'd') {
+        const dLabels = ['dₓᵧ', 'dᵧ₂', 'dₓ₂', 'dₓ²₋ᵧ²', 'd₂²'];
+        harmonicDesc = `${orbN}${dLabels[(orbCount - 1) % 5]} harmonic (l=2)`;
+      } else if (orbType === 'f') {
+        harmonicDesc = `${orbN}f octupole/rosette (l=3, m=${((orbCount - 1) % 7) - 3})`;
+      }
+
+      const suites = [];
+      for (const sKey of NUMBERED_SUITE_KEYS) {
+        if (GEOCHEM_SUITES[sKey].members.has(Z)) {
+          suites.push(sKey);
+        }
+      }
+
+      let primaryRoute = 'syn';
+      if (GEOCHEM_SUITES['01'].members.has(Z)) primaryRoute = '01';
+      else if (GEOCHEM_SUITES['05'].members.has(Z) && Z !== 61) primaryRoute = '05';
+      else if (GEOCHEM_SUITES['03'].members.has(Z)) primaryRoute = '03';
+      else if (GEOCHEM_SUITES['06'].members.has(Z) && [1, 6, 7, 8, 16, 80].includes(Z)) primaryRoute = '06';
+      else if (GEOCHEM_SUITES['04'].members.has(Z)) primaryRoute = '04';
+      else if (GEOCHEM_SUITES['07'].members.has(Z)) primaryRoute = '07';
+
+      const { propertiesText, interactionsText } = generateElementNarratives({
+        Z, sym, name, period, group, block, orbN, orbType, orbCount, maxCap, radius, predictedRadius, category, phase, electroNeg, oxStates, isException
+      });
+
+      const geochem = buildGeochemRecord({ Z, name, category, suites });
+
+      return {
+        Z, sym, name, mass, period, group, block, radius, predictedRadius,
+        category, phase, density, meltK, boilK, electroNeg, oxStates,
+        configShort,
+        configShortFormatted: formatConfigText(configShort),
+        configFullFormatted: formatConfigText(expanded.join(' ')),
+        shells,
+        valenceElectrons,
+        diffSubshell,
+        diffSubshellParts: parseSubshellParts(diffSubshell),
+        orbN,
+        orbType,
+        orbCount,
+        maxCap,
+        harmonicDesc,
+        isException,
+        propertiesText,
+        interactionsText,
+        suites,
+        primaryRoute,
+        geochem
+      };
+    });
+
+    // =========================================================================
+    // 3. APPLICATION STATE & SAFE DOM HELPERS (ZERO DYNAMIC innerHTML)
+    // =========================================================================
+    let activeZ = 1; // Always boot at Hydrogen (Z = 1)
+    let activeSuite = 'all';
+    let showShellRings = true;
+    let isPlaying = false;
+    let playbackSpeed = 1;
+    let playAccumulatorSec = 0;
+    let lastFrameTime = null;
+    let isDrawerOpen = false;
+    let activeDrawerTab = 'geochem';
+    let captureToastTimer = null;
+    const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    const $ = (id) => document.getElementById(id);
+
+    function el(tag, attrs, children) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'className') node.className = v;
+          else if (k === 'textContent') node.textContent = v;
+          else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
+          else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+          else node.setAttribute(k, v);
+        }
+      }
+      if (children !== undefined && children !== null) {
+        if (Array.isArray(children)) {
+          for (const c of children) {
+            if (c !== null && c !== undefined) {
+              node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+            }
+          }
+        } else {
+          node.appendChild(typeof children === 'string' ? document.createTextNode(children) : children);
+        }
+      }
+      return node;
+    }
+
+    // =========================================================================
+    // 4. SUITE FILTER BAR & PROGRESSIVE 18-COLUMN PERIODIC TABLE BUILDERS
+    // =========================================================================
+    function buildSuiteFilterBar() {
+      const bar = $('suiteFilterBar');
+      const nodes = SUITE_ORDER.map((key) => {
+        const s = GEOCHEM_SUITES[key];
+        const countLabel = s.members ? ` (${s.members.size})` : '';
+        const dot = el('span', {
+          className: 'pill-dot',
+          style: { backgroundColor: s.color, boxShadow: `0 0 6px ${s.color}` }
+        });
+        const labelSpan = el('span', { textContent: `${s.shortLabel}${countLabel}` });
+        const kbd = el('kbd', { className: 'kbd-hint', textContent: s.shortcut });
+
+        return el('button', {
+          type: 'button',
+          id: `suiteBtn-${key}`,
+          className: 'suite-btn',
+          'aria-pressed': key === 'all' ? 'true' : 'false',
+          title: `${s.title} (Shortcut: ${s.shortcut})`,
+          onClick: () => selectGeochemSuite(key)
+        }, [dot, labelSpan, kbd]);
+      });
+
+      bar.replaceChildren(...nodes);
+      updateSuiteFilterUI();
+    }
+
+    function selectGeochemSuite(suiteKey) {
+      activeSuite = suiteKey;
+      updateSuiteFilterUI();
+      updatePeriodicTableHighlights(false);
+    }
+
+    function updateSuiteFilterUI() {
+      const suite = GEOCHEM_SUITES[activeSuite];
+
+      SUITE_ORDER.forEach((key) => {
+        const btn = $(`suiteBtn-${key}`);
+        if (!btn) return;
+        const s = GEOCHEM_SUITES[key];
+        const isSelected = key === activeSuite;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          btn.classList.add('active');
+          btn.style.backgroundColor = s.color;
+          btn.style.boxShadow = `0 0 16px ${s.badgeBg}`;
+        } else {
+          btn.classList.remove('active');
+          btn.style.backgroundColor = '';
+          btn.style.boxShadow = '';
+        }
+      });
+
+      const banner = $('activeSuiteBanner');
+      const stepBtn = $('btnStepSuite');
+      const masterLegend = $('masterRoutingLegend');
+
+      if (activeSuite === 'all') {
+        banner.classList.add('hidden');
+        stepBtn.classList.add('hidden');
+        masterLegend.classList.add('hidden');
+        $('suiteMatchCounter').textContent = 'Showing all 118 IUPAC elements';
+      } else {
+        banner.classList.remove('hidden');
+        $('suiteBannerBadge').textContent = `${suite.code} SUITE`;
+        $('suiteBannerBadge').style.backgroundColor = suite.color;
+        $('suiteBannerTitle').textContent = suite.title;
+        $('suiteBannerProtocol').textContent = suite.protocol;
+        $('suiteBannerPitfall').textContent = suite.pitfall;
+
+        if (activeSuite === '02') {
+          masterLegend.classList.remove('hidden');
+          stepBtn.classList.add('hidden');
+          $('suiteMatchCounter').textContent = 'Master 118-Element Selection Routing';
+        } else {
+          masterLegend.classList.add('hidden');
+          stepBtn.classList.remove('hidden');
+          $('suiteMatchCounter').textContent = `${suite.members.size} target elements in Suite ${suite.code}`;
+        }
+      }
+    }
+
+    function stepWithinSuite(dir) {
+      const suite = GEOCHEM_SUITES[activeSuite];
+      if (!suite || !suite.members || suite.members.size === 0) {
+        stepElement(dir);
+        return;
+      }
+      const sorted = Array.from(suite.members).sort((a, b) => a - b);
+      let idx = sorted.indexOf(activeZ);
+      if (idx === -1) {
+        const nextGreater = sorted.findIndex(z => z > activeZ);
+        idx = nextGreater === -1 ? 0 : nextGreater;
+      } else {
+        idx = (idx + dir + sorted.length) % sorted.length;
+      }
+      pausePlay();
+      selectElement(sorted[idx], dir > 0);
+    }
+
+    function createTileElement(item) {
+      const dots = item.suites.slice(0, 4).map(() => el('span', { className: 'suite-mini-dot' }));
+      const dotsRow = el('span', { className: 'suite-dots-row' }, dots);
+
+      const tile = el('button', {
+        type: 'button',
+        id: `pt-tile-${item.Z}`,
+        className: 'pt-tile unreached',
+        'aria-label': `${item.Z} ${item.name} (${item.sym}), ${item.diffSubshellFormatted || item.diffSubshell}`,
+        title: `${item.Z} · ${item.name} (${item.sym}) — ${item.diffSubshell}`,
+        onClick: () => {
+          pausePlay();
+          selectElement(item.Z, item.Z > activeZ);
+        }
+      }, [
+        el('span', { className: 'tile-z', textContent: String(item.Z) }),
+        el('span', { className: 'tile-sym', textContent: item.sym }),
+        dotsRow
+      ]);
+
+      return tile;
+    }
+
+    function buildPeriodicTable() {
+      const mainGrid = $('periodicMainGrid');
+      const fGrid = $('periodicFBlockGrid');
+      const mainNodes = [];
+      const fNodes = [];
+
+      const gridMap = {};
+      ELEMENTS.forEach(item => {
+        if (item.Z >= 57 && item.Z <= 71) return;
+        if (item.Z >= 89 && item.Z <= 103) return;
+        gridMap[`${item.period}-${item.group}`] = item;
+      });
+
+      for (let r = 1; r <= 7; r++) {
+        for (let c = 1; c <= 18; c++) {
+          if (r === 6 && c === 3) {
+            mainNodes.push(el('div', { className: 'pt-series-marker', textContent: '57–71' }));
+            continue;
+          }
+          if (r === 7 && c === 3) {
+            mainNodes.push(el('div', { className: 'pt-series-marker', textContent: '89–103' }));
+            continue;
+          }
+          const item = gridMap[`${r}-${c}`];
+          if (!item) {
+            mainNodes.push(el('div', { className: 'pt-spacer' }));
+          } else {
+            mainNodes.push(createTileElement(item));
+          }
+        }
+      }
+
+      // Row 1 of f-block: Lanthanides 57–71
+      for (let c = 1; c <= 18; c++) {
+        if (c < 3 || c > 17) {
+          fNodes.push(el('div', { className: 'pt-spacer' }));
+        } else {
+          fNodes.push(createTileElement(ELEMENTS[57 + (c - 3) - 1]));
+        }
+      }
+
+      // Row 2 of f-block: Actinides 89–103
+      for (let c = 1; c <= 18; c++) {
+        if (c < 3 || c > 17) {
+          fNodes.push(el('div', { className: 'pt-spacer' }));
+        } else {
+          fNodes.push(createTileElement(ELEMENTS[89 + (c - 3) - 1]));
+        }
+      }
+
+      mainGrid.replaceChildren(...mainNodes);
+      fGrid.replaceChildren(...fNodes);
+    }
+
+    function updatePeriodicTableHighlights(isForwardStep) {
+      const suite = GEOCHEM_SUITES[activeSuite];
+
+      for (let z = 1; z <= 118; z++) {
+        const tile = $(`pt-tile-${z}`);
+        if (!tile) continue;
+        const item = ELEMENTS[z - 1];
+
+        tile.className = 'pt-tile';
+
+        if (activeSuite === '02') {
+          tile.classList.add(`master-route-${item.primaryRoute}`);
+          if (z === activeZ) {
+            tile.classList.add('active-tile');
+            if (isForwardStep) tile.classList.add('tile-arrived');
+          }
+          continue;
+        }
+
+        // Progressive Periodic Table Building: 1..activeZ illuminated, > activeZ unreached
+        if (z <= activeZ) {
+          tile.classList.add(`reached-${item.block}`);
+        } else {
+          tile.classList.add('unreached');
+        }
+
+        if (z === activeZ) {
+          tile.classList.add('active-tile');
+          if (isForwardStep) tile.classList.add('tile-arrived');
+        }
+
+        if (activeSuite !== 'all' && suite && suite.members) {
+          if (suite.members.has(z)) {
+            tile.classList.add('suite-matched');
+          } else {
+            tile.classList.add('suite-dimmed');
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. HUND'S RULE ORBITAL BOX & SPIN-ARROW VISUALIZER
+    // =========================================================================
+    function renderHundRuleBoxes(item, animateNewest) {
+      const container = $('hundBoxesContainer');
+      const numOrbitals = { s: 1, p: 3, d: 5, f: 7 }[item.orbType] || 1;
+      const axisLabels = {
+        s: [`${item.orbN}s`],
+        p: ['pₓ', 'pᵧ', 'p₂'],
+        d: ['dₓᵧ', 'dᵧ₂', 'dₓ₂', 'dₓ²₋ᵧ²', 'd₂²'],
+        f: ['f₁', 'f₂', 'f₃', 'f₄', 'f₅', 'f₆', 'f₇']
+      }[item.orbType] || ['orb'];
+
+      const count = item.orbCount;
+      const newestOrbIdx = (count - 1) % numOrbitals;
+      const newestIsPair = count > numOrbitals;
+      const promoInfo = AUFBAU_PROMOTIONS[item.Z] || null;
+      const colorHex = BLOCK_COLORS[item.orbType].hex;
+
+      const unpairedCount = count <= numOrbitals ? count : (2 * numOrbitals - count);
+      $('hundSubshellTag').textContent = `${item.diffSubshellParts.base}${toSuperscript(item.diffSubshellParts.sup)} (${unpairedCount} ↑ unpaired)`;
+      $('hundSpinRuleNote').textContent = count > numOrbitals
+        ? `Pairing spin-down (↓) electrons after half-filling all ${numOrbitals} orbital${numOrbitals > 1 ? 's' : ''}`
+        : `Hund's Rule: parallel spin-up (↑) electrons occupy separate degenerate orbitals`;
+
+      const boxColumns = [];
+      for (let i = 0; i < numOrbitals; i++) {
+        const hasUp = count >= (i + 1);
+        const hasDown = count >= (numOrbitals + i + 1);
+        const isNewestBox = (i === newestOrbIdx);
+        const isPromoBox = promoInfo && promoInfo.promoBoxIdx === i && item.orbType === 'd';
+
+        let boxClass = 'hund-box';
+        if (isNewestBox) boxClass += ' newest';
+        else if (isPromoBox) boxClass += ' promo';
+
+        const boxChildren = [];
+
+        if (isNewestBox) {
+          boxChildren.push(el('span', { className: 'hund-new-pill', textContent: '+1 e⁻' }));
+        } else if (isPromoBox) {
+          boxChildren.push(el('span', {
+            className: 'hund-new-pill',
+            style: { backgroundColor: '#fbbf24' },
+            textContent: 'promo'
+          }));
+        }
+
+        if (hasUp) {
+          const isNewUp = animateNewest && isNewestBox && !newestIsPair;
+          boxChildren.push(el('span', {
+            className: isNewUp ? 'spin-arrow-new' : '',
+            style: { color: isNewestBox && !newestIsPair ? '#ffffff' : colorHex },
+            textContent: '↑'
+          }));
+        }
+
+        if (hasDown) {
+          const isNewDown = animateNewest && isNewestBox && newestIsPair;
+          boxChildren.push(el('span', {
+            className: isNewDown ? 'spin-arrow-new' : '',
+            style: { color: isNewestBox && newestIsPair ? '#ffffff' : '#cbd5e1' },
+            textContent: '↓'
+          }));
+        }
+
+        if (!hasUp && !hasDown) {
+          boxChildren.push(el('span', {
+            style: { color: 'rgba(100, 116, 139, 0.45)', fontSize: '0.72rem' },
+            textContent: '·'
+          }));
+        }
+
+        const boxEl = el('div', { className: boxClass }, boxChildren);
+        const labelEl = el('span', { className: 'hund-box-label', textContent: axisLabels[i] });
+        boxColumns.push(el('div', { className: 'hund-box-col' }, [boxEl, labelEl]));
+      }
+
+      container.replaceChildren(...boxColumns);
+
+      const callout = $('aufbauPromotionCallout');
+      if (promoInfo) {
+        callout.classList.remove('hidden');
+        $('aufbauPromotionText').textContent = promoInfo.note;
+      } else {
+        callout.classList.add('hidden');
+      }
+    }
+
+    function triggerElectronCaptureToast(item) {
+      const toast = $('electronCaptureToast');
+      const dot = $('captureToastDot');
+      const text = $('captureToastText');
+      const numOrbitals = { s: 1, p: 3, d: 5, f: 7 }[item.orbType] || 1;
+      const spinSymbol = item.orbCount > numOrbitals ? '↓' : '↑';
+      const colorHex = BLOCK_COLORS[item.orbType].hex;
+
+      dot.style.backgroundColor = colorHex;
+      dot.style.boxShadow = `0 0 8px ${colorHex}`;
+      text.textContent = `+1 e⁻ (Z=${item.Z}) → ${item.diffSubshellParts.base}${toSuperscript(item.diffSubshellParts.sup)} (${spinSymbol})`;
+
+      toast.classList.remove('hidden', 'capture-badge-anim');
+      void toast.offsetWidth;
+      toast.classList.add('capture-badge-anim');
+
+      if (captureToastTimer) clearTimeout(captureToastTimer);
+      captureToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('capture-badge-anim');
+      }, 1360);
+    }
+
+    // =========================================================================
+    // 6. CORE ELEMENT SELECTION & UI SYNCHRONIZATION
+    // =========================================================================
+    function selectElement(z, isForwardStep = false) {
+      const clamped = Math.max(1, Math.min(118, Number(z) || 1));
+      const prevZ = activeZ;
+      activeZ = clamped;
+
+      const item = ELEMENTS[activeZ - 1];
+      const theme = BLOCK_COLORS[item.orbType];
+
+      document.documentElement.style.setProperty('--active-color', theme.hex);
+      document.documentElement.style.setProperty('--active-rgb', theme.rgb);
+
+      $('headerOrbDot').style.backgroundColor = theme.hex;
+      $('headerOrbDot').style.boxShadow = `0 0 12px ${theme.hex}`;
+      $('btnPlayPause').style.backgroundColor = theme.hex;
+
+      // Top HUD
+      $('stageAtomicNumber').textContent = String(item.Z);
+      $('stageAtomicNumber').style.color = theme.hex;
+      $('stageSymbol').textContent = item.sym;
+      $('stageName').textContent = item.name.toUpperCase();
+      $('topProgressBar').style.width = `${(item.Z / 118) * 100}%`;
+      $('topProgressBar').style.backgroundColor = theme.hex;
+
+      $('hudBlockCategoryBadge').textContent = `${theme.name} · ${item.category}`;
+
+      // Analytical Suite Badges
+      const badgeNodes = item.suites.map(sKey => {
+        const s = GEOCHEM_SUITES[sKey];
+        return el('button', {
+          type: 'button',
+          className: 'block-cat-pill',
+          style: {
+            backgroundColor: s.badgeBg,
+            borderColor: s.badgeBorder,
+            color: s.badgeText
+          },
+          title: `Filter by ${s.title}`,
+          textContent: s.shortLabel,
+          onClick: () => selectGeochemSuite(sKey)
+        });
+      });
+      $('hudSuiteBadges').replaceChildren(...badgeNodes);
+
+      // Canvas Top Pills
+      $('hudHarmonicLabel').textContent = item.harmonicDesc;
+      $('hudTotalElectrons').textContent = `Z = ${item.Z} e⁻ (${item.shells.join('-')})`;
+
+      // Flanking Telemetry: Subshell Added & Calibrated Radius Bar
+      const subshellEl = $('stageSubshell');
+      subshellEl.style.color = theme.hex;
+      subshellEl.replaceChildren(
+        document.createTextNode(item.diffSubshellParts.base),
+        el('sup', {
+          style: { fontSize: '1.25rem', marginLeft: '2px' },
+          textContent: item.diffSubshellParts.sup
+        })
+      );
+
+      $('stageSubshellDesc').textContent = `${item.orbType} subshell: ${item.orbCount} of ${item.maxCap} electrons`;
+      const excBadge = $('stageExceptionBadge');
+      if (item.isException) excBadge.classList.remove('hidden');
+      else excBadge.classList.add('hidden');
+
+      $('stageRadiusValue').textContent = item.predictedRadius ? `~${item.radius} pm` : `${item.radius} pm`;
+      const predNote = $('stageRadiusPredicted');
+      if (item.predictedRadius) predNote.classList.remove('hidden');
+      else predNote.classList.add('hidden');
+
+      // 5-segment calibrated scale bar (25 pm to 275 pm)
+      const pct = Math.max(2, Math.min(98, ((item.radius - 25) / 250) * 100));
+      const marker = $('radiusMarker');
+      marker.style.left = `${pct}%`;
+      marker.style.backgroundColor = theme.hex;
+      marker.style.boxShadow = `0 0 12px ${theme.hex}, 0 0 0 4px rgba(255, 255, 255, 0.14)`;
+
+      // Scrubber
+      $('scrubberZ').textContent = String(item.Z);
+      $('elementScrubber').value = String(item.Z);
+
+      // Trigger Visual Electron Addition FX
+      const triggerAdditionFX = isForwardStep || (activeZ === 1 && prevZ === 1);
+      renderHundRuleBoxes(item, triggerAdditionFX);
+
+      // Quick Geochemistry Snapshot
+      const suiteNames = item.suites.length
+        ? item.suites.map(k => GEOCHEM_SUITES[k].shortLabel).join(' · ')
+        : item.geochem.occurrenceLabel;
+      $('quickGeoTitle').textContent = `${item.name} (${item.sym}) — ${suiteNames}`;
+      $('quickGeoHost').textContent = item.geochem.hosts;
+      $('quickGeoMethod').textContent = item.geochem.decomp;
+      $('quickGeoFactor').textContent = item.geochem.stoich;
+
+      // Inspection Drawer Sync
+      syncInspectionDrawer(item, theme);
+
+      // Periodic Table & 3D Orbital Cloud
+      updatePeriodicTableHighlights(triggerAdditionFX);
+      setOrbitalTarget(item, triggerAdditionFX);
+
+      if (triggerAdditionFX && !prefersReducedMotion) {
+        triggerElectronCaptureToast(item);
+      }
+    }
+
+    function syncInspectionDrawer(item, theme) {
+      const badge = $('drawerBlockBadge');
+      badge.textContent = theme.name;
+      badge.style.backgroundColor = theme.hex;
+
+      $('drawerCategory').textContent = `${item.category} · P${item.period} G${item.group}`;
+      $('drawerElementTitle').textContent = `${item.Z} · ${item.name} (${item.sym})`;
+      $('drawerAtomicMass').textContent = `${item.mass} u`;
+
+      $('drawerValenceTag').textContent = `${item.valenceElectrons} outer e⁻`;
+      $('drawerConfigShort').textContent = item.configShortFormatted;
+      $('drawerConfigFull').textContent = item.configFullFormatted;
+      $('drawerHarmonic').textContent = item.harmonicDesc;
+
+      const shellNodes = SHELL_NAMES.map((sName, idx) => {
+        const count = item.shells[idx] || 0;
+        const occupied = count > 0;
+        return el('div', { className: `shell-cell${occupied ? ' occupied' : ''}` }, [
+          el('div', { style: { fontSize: '0.6rem', color: 'var(--text-muted)' }, textContent: sName }),
+          el('div', {
+            style: { fontSize: '0.78rem', fontWeight: '800', color: occupied ? '#ffffff' : 'var(--text-dim)' },
+            textContent: occupied ? String(count) : '·'
+          })
+        ]);
+      });
+      $('drawerShells').replaceChildren(...shellNodes);
+
+      $('specWeight').textContent = `${item.mass} u`;
+      $('specRadius').textContent = item.predictedRadius ? `~${item.radius} pm` : `${item.radius} pm`;
+      $('specPhase').textContent = item.phase;
+      $('specDensity').textContent = item.density;
+      $('specMelt').textContent = item.meltK;
+      $('specElectro').textContent = item.electroNeg;
+      $('specOxidation').textContent = item.oxStates;
+      $('drawerPropertiesText').textContent = item.propertiesText;
+      $('drawerInteractionsText').textContent = item.interactionsText;
+
+      // Geochemistry Tab
+      const geoBadges = item.suites.length
+        ? item.suites.map(sKey => {
+            const s = GEOCHEM_SUITES[sKey];
+            return el('span', {
+              style: {
+                fontSize: '0.72rem',
+                fontWeight: '700',
+                padding: '0.2rem 0.6rem',
+                borderRadius: '0.45rem',
+                backgroundColor: s.badgeBg,
+                border: `1px solid ${s.badgeBorder}`,
+                color: s.badgeText
+              },
+              textContent: s.shortLabel
+            });
+          })
+        : [el('span', {
+            style: {
+              fontSize: '0.72rem',
+              padding: '0.2rem 0.6rem',
+              borderRadius: '0.45rem',
+              backgroundColor: 'rgba(255,255,255,0.06)',
+              color: 'var(--text-muted)'
+            },
+            textContent: item.geochem.occurrenceLabel
+          })];
+      $('drawerGeoSuites').replaceChildren(...geoBadges);
+
+      $('drawerGeoOccurrenceBadge').textContent = item.geochem.occurrenceLabel;
+      $('drawerGeoHosts').textContent = item.geochem.hosts;
+      $('drawerGeoDecomp').textContent = item.geochem.decomp;
+      $('drawerGeoStoich').textContent = item.geochem.stoich;
+      $('drawerGeoPitfalls').textContent = item.geochem.pitfalls;
+    }
+
+    // =========================================================================
+    // 7. DRAWER, SHELL OVERLAY & PLAYBACK CONTROLS
+    // =========================================================================
+    function toggleShellOverlay() {
+      showShellRings = !showShellRings;
+      const btn = $('btnToggleShells');
+      const stateEl = $('shellToggleState');
+      btn.setAttribute('aria-pressed', showShellRings ? 'true' : 'false');
+      if (showShellRings) {
+        btn.classList.add('shells-on');
+        stateEl.textContent = 'ON';
+      } else {
+        btn.classList.remove('shells-on');
+        stateEl.textContent = 'OFF';
+      }
+    }
+
+    function toggleDrawer() {
+      if (isDrawerOpen) closeDrawer();
+      else openDrawerTab(activeDrawerTab);
+    }
+
+    function openDrawerTab(tabName) {
+      isDrawerOpen = true;
+      switchDrawerTab(tabName || 'geochem');
+      const backdrop = $('drawerBackdrop');
+      const drawer = $('inspectionDrawer');
+      backdrop.classList.remove('hidden');
+      drawer.setAttribute('aria-hidden', 'false');
+      $('btnHeaderDrawerToggle').setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => {
+        backdrop.classList.add('open');
+        drawer.classList.add('open');
+      });
+    }
+
+    function closeDrawer() {
+      isDrawerOpen = false;
+      const backdrop = $('drawerBackdrop');
+      const drawer = $('inspectionDrawer');
+      backdrop.classList.remove('open');
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      $('btnHeaderDrawerToggle').setAttribute('aria-expanded', 'false');
+      setTimeout(() => {
+        if (!isDrawerOpen) backdrop.classList.add('hidden');
+      }, 250);
+    }
+
+    function switchDrawerTab(tabName) {
+      activeDrawerTab = tabName;
+      const isAtomic = tabName === 'atomic';
+
+      $('tabBtnAtomic').classList.toggle('active', isAtomic);
+      $('tabBtnAtomic').setAttribute('aria-selected', isAtomic ? 'true' : 'false');
+      $('tabBtnGeochem').classList.toggle('active', !isAtomic);
+      $('tabBtnGeochem').setAttribute('aria-selected', !isAtomic ? 'true' : 'false');
+
+      $('tabContentAtomic').classList.toggle('hidden', !isAtomic);
+      $('tabContentGeochem').classList.toggle('hidden', isAtomic);
+    }
+
+    function togglePlay() {
+      if (isPlaying) pausePlay();
+      else startPlay();
+    }
+
+    function startPlay() {
+      if (activeZ >= 118) {
+        selectElement(1, true);
+      }
+      isPlaying = true;
+      playAccumulatorSec = 0;
+      $('btnPlayPause').setAttribute('aria-pressed', 'true');
+      $('playPauseIcon').textContent = '❚❚';
+      $('playPauseLabel').textContent = 'Pause';
+    }
+
+    function pausePlay() {
+      isPlaying = false;
+      playAccumulatorSec = 0;
+      $('btnPlayPause').setAttribute('aria-pressed', 'false');
+      $('playPauseIcon').textContent = '▶';
+      $('playPauseLabel').textContent = 'Play Live Build';
+    }
+
+    function setSpeed(mult) {
+      playbackSpeed = mult;
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        const isMatch = parseFloat(btn.dataset.speed) === mult;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+    }
+
+    function stepElement(delta) {
+      pausePlay();
+      selectElement(activeZ + delta, delta > 0);
+    }
+
+    function resetPresentation() {
+      pausePlay();
+      selectElement(1, true); // Return to Hydrogen (Z=1) with 1s¹ capture FX
+    }
+
+    function jumpToBlock(block) {
+      pausePlay();
+      const samples = { s: 1, p: 13, d: 26, f: 60 }; // Hydrogen (1), Aluminium (13), Iron (26), Neodymium (60)
+      const targetZ = samples[block] || 1;
+      selectElement(targetZ, targetZ >= activeZ);
+    }
+
+    // =========================================================================
+    // 8. 3D SPHERICAL-HARMONIC ORBITAL & ELECTRON ADDITION CANVAS ENGINE
+    // =========================================================================
+    const canvas = $('orbitalCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasContainer = $('canvasContainer');
+
+    let canvasW = 600;
+    let canvasH = 295;
+    let rotX = 0.34;
+    let rotY = -0.46;
+    let targetColor = { r: 245, g: 185, b: 66 }; // Initial Hydrogen s-block gold
+    let currentColor = { r: 245, g: 185, b: 66 };
+    let isDragging = false;
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+
+    // Visual Electron Addition FX State
+    let incomingElectron = null;
+    let shockwaves = [];
+    let captureSparks = [];
+    let nucleusPulse = 0;
+    let shellPhase = 0;
+    let activeOrbitalAnchor = { x: 0, y: 0, z: 0 };
+
+    // Pre-rendered Radial Glow Sprites for 60fps performance
+    const GLOW_SPRITES = {};
+    function createGlowSprites() {
+      const palette = {
+        s: [245, 185, 66],
+        p: [244, 107, 120],
+        d: [59, 130, 246],
+        f: [20, 184, 166],
+        core: [255, 255, 255]
+      };
+      for (const [key, [r, g, b]] of Object.entries(palette)) {
+        const size = 48;
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+        const half = size / 2;
+        const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+        grad.addColorStop(0.28, `rgba(${r}, ${g}, ${b}, 0.88)`);
+        grad.addColorStop(0.65, `rgba(${r}, ${g}, ${b}, 0.25)`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, size, size);
+        GLOW_SPRITES[key] = off;
+      }
+    }
+    createGlowSprites();
+
+    // Adaptive particle budget (700 mobile, 1100 desktop)
+    const PARTICLE_COUNT = window.innerWidth < 768 ? 700 : 1100;
+    const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
+      x: 0, y: 0, z: 0,
+      tx: 0, ty: 0, tz: 0,
+      size: 1.4 + Math.random() * 2.1,
+      alpha: 0.35 + Math.random() * 0.65,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function resizeCanvas() {
+      const rect = canvasContainer.getBoundingClientRect();
+      canvasW = Math.max(280, rect.width);
+      canvasH = Math.max(200, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvasW * dpr);
+      canvas.height = Math.round(canvasH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => resizeCanvas());
+      ro.observe(canvasContainer);
+    } else {
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    // Spherical Harmonic Probability Cloud Sampling
+    function sampleOrbitalPoint(orbType, variantIdx, scale) {
+      for (let attempt = 0; attempt < 28; attempt++) {
+        const u = Math.random();
+        const v = Math.random();
+        const theta = Math.acos(2 * u - 1);
+        const phi = 2 * Math.PI * v;
+
+        const sinT = Math.sin(theta);
+        const cosT = Math.cos(theta);
+        const sinP = Math.sin(phi);
+        const cosP = Math.cos(phi);
+
+        const nx = sinT * cosP;
+        const ny = cosT;
+        const nz = sinT * sinP;
+
+        let angularProb = 1.0;
+
+        if (orbType === 's') {
+          angularProb = 1.0;
+        } else if (orbType === 'p') {
+          const axis = variantIdx % 3;
+          const comp = axis === 0 ? nx : (axis === 1 ? ny : nz);
+          angularProb = comp * comp;
+        } else if (orbType === 'd') {
+          const sub = variantIdx % 5;
+          if (sub === 0) angularProb = 4 * nx * nx * ny * ny;
+          else if (sub === 1) angularProb = 4 * ny * ny * nz * nz;
+          else if (sub === 2) angularProb = 4 * nx * nx * nz * nz;
+          else if (sub === 3) {
+            const diff = nx * nx - ny * ny;
+            angularProb = diff * diff;
+          } else {
+            const z2 = 3 * ny * ny - 1;
+            angularProb = 0.25 * z2 * z2;
+          }
+        } else {
+          const sub = variantIdx % 7;
+          if (sub === 0) angularProb = Math.pow(ny * (5 * ny * ny - 3), 2) * 0.25;
+          else if (sub === 1) angularProb = Math.pow(nx * (5 * ny * ny - 1), 2) * 0.45;
+          else if (sub === 2) angularProb = Math.pow(nz * (5 * ny * ny - 1), 2) * 0.45;
+          else if (sub === 3) angularProb = 25 * nx * nx * ny * ny * nz * nz;
+          else if (sub === 4) angularProb = 4 * ny * ny * Math.pow(nx * nx - nz * nz, 2);
+          else if (sub === 5) angularProb = Math.pow(nx * (nx * nx - 3 * nz * nz), 2);
+          else angularProb = Math.pow(nz * (3 * nx * nx - nz * nz), 2);
+        }
+
+        if (Math.random() <= Math.min(1, angularProb * 1.15)) {
+          const rShell = orbType === 's'
+            ? (0.22 + 0.78 * Math.pow(Math.random(), 0.55))
+            : (0.34 + 0.66 * Math.pow(Math.random(), 0.45));
+          const r = scale * rShell;
+          return { x: nx * r, y: ny * r, z: nz * r };
+        }
+      }
+      return { x: 0, y: 0, z: 0 };
+    }
+
+    function getOrbitalLobeAnchor(orbType, variantIdx, scale) {
+      const r = scale * 0.76;
+      if (orbType === 's') {
+        return { x: r * 0.58, y: -r * 0.58, z: r * 0.52 };
+      }
+      if (orbType === 'p') {
+        const axis = variantIdx % 3;
+        if (axis === 0) return { x: r, y: 0, z: 0 };
+        if (axis === 1) return { x: 0, y: -r, z: 0 };
+        return { x: 0, y: 0, z: r };
+      }
+      if (orbType === 'd') {
+        const sub = variantIdx % 5;
+        const d = r * 0.71;
+        if (sub === 0) return { x: d, y: -d, z: 0 };
+        if (sub === 1) return { x: 0, y: -d, z: d };
+        if (sub === 2) return { x: d, y: 0, z: d };
+        if (sub === 3) return { x: r, y: 0, z: 0 };
+        return { x: 0, y: -r, z: 0 };
+      }
+      const angle = ((variantIdx % 7) / 7) * Math.PI * 2;
+      return {
+        x: Math.cos(angle) * r * 0.78,
+        y: -r * 0.48,
+        z: Math.sin(angle) * r * 0.78
+      };
+    }
+
+    function launchIncomingElectron(item, baseScale) {
+      const variantIdx = Math.max(0, item.orbCount - 1);
+      const anchor = getOrbitalLobeAnchor(item.orbType, variantIdx, baseScale);
+      activeOrbitalAnchor = anchor;
+
+      const minDim = Math.min(canvasW, canvasH);
+      const angle = -0.65 + ((item.Z * 0.73) % 1.4);
+      const startDist = minDim * 0.46;
+      const sx = Math.cos(angle) * startDist;
+      const sy = Math.sin(angle) * startDist * 0.72 - minDim * 0.14;
+
+      const colorHex = BLOCK_COLORS[item.orbType].hex;
+      const rgbStr = BLOCK_COLORS[item.orbType].rgb;
+
+      incomingElectron = {
+        sx,
+        sy,
+        ctrlX: sx * 0.35 - sy * 0.25,
+        ctrlY: sy * 0.35 + sx * 0.25,
+        target3D: anchor,
+        progress: 0,
+        duration: Math.max(0.28, 0.48 / Math.sqrt(playbackSpeed)),
+        trail: [],
+        colorHex,
+        rgbStr
+      };
+    }
+
+    function setOrbitalTarget(item, triggerCaptureFX = false) {
+      const rgbParts = BLOCK_COLORS[item.orbType].rgb.split(',').map(s => parseInt(s.trim(), 10));
+      targetColor = { r: rgbParts[0], g: rgbParts[1], b: rgbParts[2] };
+
+      const minDim = Math.min(canvasW, canvasH);
+      const radiusFactor = 0.76 + (item.radius / 275) * 0.42;
+      const baseScale = minDim * 0.29 * radiusFactor;
+      const variantIdx = Math.max(0, item.orbCount - 1);
+
+      activeOrbitalAnchor = getOrbitalLobeAnchor(item.orbType, variantIdx, baseScale);
+
+      for (let i = 0; i < particles.length; i++) {
+        const pt = sampleOrbitalPoint(item.orbType, variantIdx, baseScale);
+        particles[i].tx = pt.x;
+        particles[i].ty = pt.y;
+        particles[i].tz = pt.z;
+      }
+
+      if (triggerCaptureFX && !prefersReducedMotion) {
+        launchIncomingElectron(item, baseScale);
+      }
+    }
+
+    function project3DPoint(px, py, pz, cosY, sinY, cosX, sinX, cx, cy, fov) {
+      const x1 = px * cosY - pz * sinY;
+      const z1 = pz * cosY + px * sinY;
+      const y2 = py * cosX - z1 * sinX;
+      const z2 = z1 * cosX + py * sinX;
+      const persp = fov / (fov + z2 + 120);
+      return {
+        sx: cx + x1 * persp,
+        sy: cy + y2 * persp,
+        z2,
+        persp
+      };
+    }
+
+    function draw3DAxesAndNucleus(cx, cy, cosY, sinY, cosX, sinX, fov, colorHex, rgbStr) {
+      const axisLen = Math.min(canvasW, canvasH) * 0.36;
+      const axes = [
+        { vec: [axisLen, 0, 0], label: 'x' },
+        { vec: [0, -axisLen, 0], label: 'y' },
+        { vec: [0, 0, axisLen], label: 'z' }
+      ];
+
+      ctx.save();
+      ctx.lineWidth = 1;
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (const a of axes) {
+        const posEnd = project3DPoint(a.vec[0], a.vec[1], a.vec[2], cosY, sinY, cosX, sinX, cx, cy, fov);
+        const negEnd = project3DPoint(-a.vec[0], -a.vec[1], -a.vec[2], cosY, sinY, cosX, sinX, cx, cy, fov);
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(negEnd.sx, negEnd.sy);
+        ctx.lineTo(posEnd.sx, posEnd.sy);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.48)';
+        ctx.fillText(a.label, posEnd.sx + (posEnd.sx - cx) * 0.08, posEnd.sy + (posEnd.sy - cy) * 0.08);
+      }
+
+      // Nucleus core at (0,0,0)
+      const pulseScale = 1 + nucleusPulse * 0.95;
+      const nucRadius = (3.4 + Math.min(3.5, Math.log10(activeZ + 1) * 1.6)) * pulseScale;
+
+      const coreHalo = ctx.createRadialGradient(cx, cy, 0, cx, cy, nucRadius * 3.8);
+      coreHalo.addColorStop(0, `rgba(${rgbStr}, ${0.72 + nucleusPulse * 0.28})`);
+      coreHalo.addColorStop(0.5, `rgba(${rgbStr}, 0.18)`);
+      coreHalo.addColorStop(1, `rgba(${rgbStr}, 0)`);
+      ctx.fillStyle = coreHalo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, nucRadius * 3.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(cx, cy, nucRadius * 0.58, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = colorHex;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, nucRadius, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawCumulativeShellRings(cx, cy, item, colorHex, rgbStr) {
+      if (!showShellRings) return;
+      const shells = item.shells;
+      const numShells = shells.length;
+      const minDim = Math.min(canvasW, canvasH);
+      const baseR = minDim * 0.17;
+      const ringStep = Math.min(minDim * 0.044, (minDim * 0.27) / Math.max(1, numShells));
+
+      ctx.save();
+      ctx.font = '9px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      let globalElectronIdx = 0;
+
+      for (let sIdx = 0; sIdx < numShells; sIdx++) {
+        const countInShell = shells[sIdx];
+        const r = baseR + sIdx * ringStep;
+        const isOutermost = (sIdx === numShells - 1);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = isOutermost ? `rgba(${rgbStr}, 0.34)` : 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = isOutermost ? 1.25 : 0.85;
+        ctx.stroke();
+
+        ctx.fillStyle = isOutermost ? `rgba(${rgbStr}, 0.82)` : 'rgba(148, 163, 184, 0.45)';
+        ctx.fillText(SHELL_NAMES[sIdx], cx, cy - r - 7);
+
+        const dir = sIdx % 2 === 0 ? 1 : -1;
+        const angularSpeed = (0.55 / (sIdx + 1)) * dir;
+
+        for (let e = 0; e < countInShell; e++) {
+          globalElectronIdx++;
+          const isNewestZ = (globalElectronIdx === item.Z);
+          const theta = (e / countInShell) * Math.PI * 2 + shellPhase * angularSpeed;
+          const ex = cx + Math.cos(theta) * r;
+          const ey = cy + Math.sin(theta) * r;
+
+          if (isNewestZ) {
+            const haloR = 7 + nucleusPulse * 5;
+            const halo = ctx.createRadialGradient(ex, ey, 0, ex, ey, haloR);
+            halo.addColorStop(0, '#ffffff');
+            halo.addColorStop(0.45, `rgba(${rgbStr}, 0.92)`);
+            halo.addColorStop(1, `rgba(${rgbStr}, 0)`);
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(ex, ey, haloR, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ex, ey, 2.7, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = isOutermost ? colorHex : 'rgba(203, 213, 225, 0.65)';
+            ctx.beginPath();
+            ctx.arc(ex, ey, isOutermost ? 2.1 : 1.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    function updateAndDrawElectronAdditionFX(dt, cx, cy, cosY, sinY, cosX, sinX, fov) {
+      const anchorProj = project3DPoint(
+        activeOrbitalAnchor.x,
+        activeOrbitalAnchor.y,
+        activeOrbitalAnchor.z,
+        cosY, sinY, cosX, sinX, cx, cy, fov
+      );
+
+      // 1. Incoming Electron Comet Trail
+      if (incomingElectron) {
+        incomingElectron.progress = Math.min(1, incomingElectron.progress + dt / incomingElectron.duration);
+        const t = incomingElectron.progress;
+        const ease = 1 - Math.pow(1 - t, 3);
+        const inv = 1 - ease;
+
+        const tx = anchorProj.sx - cx;
+        const ty = anchorProj.sy - cy;
+
+        const x = inv * inv * incomingElectron.sx + 2 * inv * ease * incomingElectron.ctrlX + ease * ease * tx;
+        const y = inv * inv * incomingElectron.sy + 2 * inv * ease * incomingElectron.ctrlY + ease * ease * ty;
+
+        incomingElectron.trail.push({ x: cx + x, y: cy + y });
+        if (incomingElectron.trail.length > 16) incomingElectron.trail.shift();
+
+        for (let i = 0; i < incomingElectron.trail.length; i++) {
+          const pt = incomingElectron.trail[i];
+          const frac = (i + 1) / incomingElectron.trail.length;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 1.5 + frac * 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${incomingElectron.rgbStr}, ${frac * 0.72})`;
+          ctx.fill();
+        }
+
+        const hx = cx + x;
+        const hy = cy + y;
+        const headGlow = ctx.createRadialGradient(hx, hy, 0, hx, hy, 14);
+        headGlow.addColorStop(0, '#ffffff');
+        headGlow.addColorStop(0.4, `rgba(${incomingElectron.rgbStr}, 0.95)`);
+        headGlow.addColorStop(1, `rgba(${incomingElectron.rgbStr}, 0)`);
+        ctx.fillStyle = headGlow;
+        ctx.beginPath();
+        ctx.arc(hx, hy, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (incomingElectron.progress >= 1) {
+          nucleusPulse = 1.0;
+          shockwaves.push({
+            x: anchorProj.sx,
+            y: anchorProj.sy,
+            radius: 4,
+            maxRadius: Math.min(canvasW, canvasH) * 0.25,
+            alpha: 0.95,
+            rgbStr: incomingElectron.rgbStr
+          });
+          for (let s = 0; s < 18; s++) {
+            const a = (s / 18) * Math.PI * 2 + Math.random() * 0.25;
+            const spd = 48 + Math.random() * 95;
+            captureSparks.push({
+              x: anchorProj.sx,
+              y: anchorProj.sy,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd,
+              life: 1.0,
+              rgbStr: incomingElectron.rgbStr
+            });
+          }
+          incomingElectron = null;
+        }
+      }
+
+      // 2. Expanding Shockwave Rings
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.radius += dt * 195;
+        sw.alpha -= dt * 1.85;
+        if (sw.alpha <= 0 || sw.radius >= sw.maxRadius) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${sw.rgbStr}, ${Math.max(0, sw.alpha)})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // 3. Radial Capture Sparks
+      for (let i = captureSparks.length - 1; i >= 0; i--) {
+        const sp = captureSparks[i];
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.vx *= 0.94;
+        sp.vy *= 0.94;
+        sp.life -= dt * 2.1;
+        if (sp.life <= 0) {
+          captureSparks.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 1.8 * sp.life + 0.6, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${sp.rgbStr}, ${Math.max(0, sp.life)})`;
+        ctx.fill();
+      }
+    }
+
+    // Pointer Drag-to-Rotate on Canvas
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      prevPointerX = e.clientX;
+      prevPointerY = e.clientY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevPointerX;
+      const dy = e.clientY - prevPointerY;
+      rotY += dx * 0.0085;
+      rotX += dy * 0.0085;
+      rotX = Math.max(-1.35, Math.min(1.35, rotX));
+      prevPointerX = e.clientX;
+      prevPointerY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', () => { isDragging = false; });
+    window.addEventListener('pointercancel', () => { isDragging = false; });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) lastFrameTime = performance.now();
+    });
+
+    // Unified 60fps Animation & Sequential Playback Loop
+    function mainAnimationLoop(now) {
+      if (document.hidden) {
+        requestAnimationFrame(mainAnimationLoop);
+        return;
+      }
+
+      if (lastFrameTime === null) lastFrameTime = now;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+      lastFrameTime = now;
+
+      // Sequential Playback Timer (1.05s base step / playbackSpeed)
+      if (isPlaying) {
+        playAccumulatorSec += dt * playbackSpeed;
+        if (playAccumulatorSec >= 1.05) {
+          playAccumulatorSec = 0;
+          if (activeZ < 118) {
+            selectElement(activeZ + 1, true);
+          } else {
+            pausePlay();
+          }
+        }
+      }
+
+      // Smooth orbital rotation & decay pulses
+      if (!isDragging && !prefersReducedMotion) {
+        rotY += dt * 0.42;
+      }
+      shellPhase += dt * (prefersReducedMotion ? 0 : 1.1);
+      nucleusPulse = Math.max(0, nucleusPulse - dt * 2.1);
+
+      currentColor.r += (targetColor.r - currentColor.r) * 0.12;
+      currentColor.g += (targetColor.g - currentColor.g) * 0.12;
+      currentColor.b += (targetColor.b - currentColor.b) * 0.12;
+
+      ctx.clearRect(0, 0, canvasW, canvasH);
+
+      const cx = canvasW * 0.5;
+      const cy = canvasH * 0.5;
+      const fov = 340;
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      const item = ELEMENTS[activeZ - 1];
+      const sprite = GLOW_SPRITES[item.orbType] || GLOW_SPRITES.s;
+      const colorHex = BLOCK_COLORS[item.orbType].hex;
+      const rgbStr = `${Math.round(currentColor.r)}, ${Math.round(currentColor.g)}, ${Math.round(currentColor.b)}`;
+
+      // 1. Axes & Nucleus
+      draw3DAxesAndNucleus(cx, cy, cosY, sinY, cosX, sinX, fov, colorHex, rgbStr);
+
+      // 2. O(N) Two-Pass Depth Bucketing for 3D Orbital Particles
+      const backBucket = [];
+      const frontBucket = [];
+      const lerpRate = prefersReducedMotion ? 1 : 0.15;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += (p.tx - p.x) * lerpRate;
+        p.y += (p.ty - p.y) * lerpRate;
+        p.z += (p.tz - p.z) * lerpRate;
+
+        const proj = project3DPoint(p.x, p.y, p.z, cosY, sinY, cosX, sinX, cx, cy, fov);
+        const drawItem = {
+          sx: proj.sx,
+          sy: proj.sy,
+          r: Math.max(2.2, p.size * 3.1 * proj.persp),
+          a: Math.min(0.95, p.alpha * (0.55 + proj.persp * 0.55))
+        };
+
+        if (proj.z2 >= 0) backBucket.push(drawItem);
+        else frontBucket.push(drawItem);
+      }
+
+      for (let i = 0; i < backBucket.length; i++) {
+        const d = backBucket[i];
+        ctx.globalAlpha = d.a * 0.68;
+        ctx.drawImage(sprite, d.sx - d.r, d.sy - d.r, d.r * 2, d.r * 2);
+      }
+
+      // 3. Cumulative K–Q Quantum Shell Rings
+      drawCumulativeShellRings(cx, cy, item, colorHex, rgbStr);
+
+      for (let i = 0; i < frontBucket.length; i++) {
+        const d = frontBucket[i];
+        ctx.globalAlpha = d.a;
+        ctx.drawImage(sprite, d.sx - d.r, d.sy - d.r, d.r * 2, d.r * 2);
+      }
+      ctx.globalAlpha = 1;
+
+      // 4. Visual Electron Addition FX
+      updateAndDrawElectronAdditionFX(dt, cx, cy, cosY, sinY, cosX, sinX, fov);
+
+      requestAnimationFrame(mainAnimationLoop);
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    $('elementScrubber').addEventListener('input', (e) => {
+      pausePlay();
+      const nextZ = parseInt(e.target.value, 10);
+      selectElement(nextZ, nextZ > activeZ);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        stepElement(1);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        stepElement(-1);
+      } else if (e.code === 'Home') {
+        e.preventDefault();
+        resetPresentation();
+      } else if (e.key === 's' || e.key === 'S') {
+        e.preventDefault();
+        toggleShellOverlay();
+      } else if (e.key === 'i' || e.key === 'I') {
+        e.preventDefault();
+        toggleDrawer();
+      } else if (e.code === 'Escape' && isDrawerOpen) {
+        e.preventDefault();
+        closeDrawer();
+      } else if (['0', '1', '2', '3', '4', '5', '6', '7'].includes(e.key)) {
+        e.preventDefault();
+        const idx = parseInt(e.key, 10);
+        if (SUITE_ORDER[idx]) selectGeochemSuite(SUITE_ORDER[idx]);
+      }
+    });
+
+    // =========================================================================
+    // 10. INITIALIZE ON WINDOW LOAD (STARTS AT HYDROGEN Z=1)
+    // =========================================================================
+    window.onload = function () {
+      resizeCanvas();
+      buildSuiteFilterBar();
+      buildPeriodicTable();
+      switchDrawerTab('geochem');
+
+      // Start presentation directly at Hydrogen (Z=1) with 1s¹ capture FX
+      selectElement(1, true);
+      particles.forEach((p) => {
+        p.x = p.tx;
+        p.y = p.ty;
+        p.z = p.tz;
+      });
+
+      if (!prefersReducedMotion) {
+        startPlay(); // Auto-advance sequentially from Hydrogen (Z=1) through Oganesson (Z=118)
+      }
+      requestAnimationFrame(mainAnimationLoop);
+    };
+  </script>
+</body>
+</html>
