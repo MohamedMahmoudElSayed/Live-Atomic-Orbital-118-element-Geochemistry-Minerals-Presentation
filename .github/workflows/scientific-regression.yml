@@ -1,3 +1,4 @@
+# Scientific regression gate across the staged audit branches; also runs on branch pushes.
 name: Scientific regression checks
 
 on:
@@ -5,9 +6,16 @@ on:
     branches:
       - main
       - phase-1a/scientific-corrections
+      - phase-1b/reference-validation
+      - phase-1c/orbital-renderer-audit
+      - phase-1d/geochemical-content-audit
   pull_request:
     branches:
       - main
+      - phase-1a/scientific-corrections
+      - phase-1b/reference-validation
+      - phase-1c/orbital-renderer-audit
+      - phase-1d/geochemical-content-audit
 
 jobs:
   element-configuration-tests:
