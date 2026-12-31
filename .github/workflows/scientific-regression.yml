@@ -9,11 +9,13 @@ on:
       - phase-1b/reference-validation
       - phase-1c/orbital-renderer-audit
       - phase-1d/geochemical-content-audit
-      - phase-1d/geochemical-content-audit
   pull_request:
     branches:
       - main
       - phase-1a/scientific-corrections
+      - phase-1b/reference-validation
+      - phase-1c/orbital-renderer-audit
+      - phase-1d/geochemical-content-audit
 
 jobs:
   element-configuration-tests:
