@@ -155,3 +155,34 @@ test('inline application JavaScript parses without syntax errors', () => {
   const script = html.slice(openTag + 8, closeTag);
   assert.doesNotThrow(() => new Function(script));
 });
+
+
+test('geochemical guidance distinguishes near-total acid digestion from total decomposition', () => {
+  assert.ok(html.includes('near-total digestion for many silicates, not a universal total decomposition'));
+  assert.ok(html.includes('Refractory hosts may require fusion'));
+  assert.ok(!html.includes('Four-Acid (HF–HNO₃–HClO₄–HCl) for total lattice liberation'));
+});
+
+test('lithium-borate suitability warning avoids an unsupported universal sulphur threshold', () => {
+  assert.ok(html.includes('Sulfide-rich matrices can attack Pt/Au crucibles'));
+  assert.ok(html.includes('do not apply a universal sulfur cutoff'));
+  assert.ok(!html.includes('>1–2% S'));
+});
+
+test('mercury preparation guidance is method-specific rather than absolute', () => {
+  assert.ok(html.includes('Hg is volatile and can be lost during unsuitable heating'));
+  assert.ok(html.includes('validated Hg-specific preparation, preservation, holding time'));
+  assert.ok(!html.includes('Hg is completely lost'));
+});
+
+test('geochemical drawer states a general QA/QC validation baseline', () => {
+  assert.ok(html.includes('QA/QC baseline:'));
+  assert.ok(html.includes('certified reference materials'));
+  assert.ok(html.includes('preparation and analytical blanks, duplicates'));
+  assert.ok(html.includes('documented measurement uncertainty'));
+});
+
+test('ICP-MS oxide and polyatomic interference limits are method-validated', () => {
+  assert.ok(html.includes('against method-validated limits'));
+  assert.ok(!html.includes('Maintain CeO⁺/Ce⁺ < 1.5%'));
+});
