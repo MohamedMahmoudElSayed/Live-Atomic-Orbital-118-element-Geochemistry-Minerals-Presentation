@@ -1990,6 +1990,7 @@
         <div class="drawer-box" style="background: rgba(244, 63, 94, 0.08); border-color: rgba(251, 113, 133, 0.35);">
           <h4 class="section-label" style="margin: 0; font-size: 0.65rem; color: #fda4af;">Laboratory QA/QC Caveats &amp; Interferences</h4>
           <p id="drawerGeoPitfalls" style="margin: 0; font-size: 0.78rem; color: #ffe4e6; line-height: 1.55;"></p>
+          <p style="margin: 0.35rem 0 0; padding-top: 0.55rem; border-top: 1px solid rgba(251, 113, 133, 0.22); font-size: 0.72rem; color: #fecdd3; line-height: 1.5;"><strong>QA/QC baseline:</strong> Treat these suite descriptions as guidance, not laboratory acceptance criteria. Validate each method and matrix using suitable certified reference materials, preparation and analytical blanks, duplicates, spikes/recovery checks where appropriate, calibration verification, reporting limits, and documented measurement uncertainty. Apply method-specific QC frequency and acceptance limits.</p>
         </div>
       </div>
     </div>
@@ -2055,7 +2056,7 @@
         badgeBorder: 'rgba(251, 146, 60, 0.45)',
         badgeText: '#fed7aa',
         protocol: '11 Li-Borate Majors (Si, Al, Fe, Ca, Mg, Na, K, Mn, P, Sr, Ba) fused at 1000–1050 °C in Pt/Au crucibles into glass beads (WD-XRF) or HNO₃/HCl solutions (ICP-OES). 7 Dual Li-Borate & Na₂O₂ Refractories (Ti, V, Cr, Zr, Nb, Hf, Ta) use borate for silicates or Na₂O₂ for chromite, zircon, ilmenite, coltan. 5 Sodium Peroxide Fusion elements (Be, B, Mo, Sn, W) decompose at 480–650 °C in Zr/Ni crucibles.',
-        pitfall: 'Boron MUST use Na₂O₂/Na₂CO₃ fusion (never Li-borate flux). Sulfide-rich ores (>1–2% S) attack Pt/Au crucibles unless pre-oxidized prior to lithium borate fusion.',
+        pitfall: 'Boron MUST use Na₂O₂/Na₂CO₃ fusion (never Li-borate flux). Sulfide-rich matrices can attack Pt/Au crucibles and may not be adequately oxidized by lithium-borate fusion. Select pre-oxidation or an oxidizing fusion only after checking the sample matrix, analyte list, and validated laboratory method; do not apply a universal sulfur cutoff.',
         members: new Set([14, 13, 26, 20, 12, 11, 19, 25, 15, 38, 56, 22, 23, 24, 40, 41, 72, 73, 4, 5, 42, 50, 74])
       },
       '04': {
@@ -2083,7 +2084,7 @@
         badgeBorder: 'rgba(20, 184, 166, 0.45)',
         badgeText: '#99f6e4',
         protocol: 'LREE + Y/Sc (La, Ce, Pr, Nd, Pm, Sm, Eu, Y, Sc) host in bastnäsite/monazite; HREE (Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu) concentrate in xenotime and zircon—phases left refractory by four-acid digestion. Total whole-rock TREO + Actinides (Th, U) require Li-borate or Na₂O₂ fusion + ICP-MS; (NH₄)₂SO₄ or NaCl desorption isolates exchangeable Ion-Adsorption Clay (IAC) REE.',
-        pitfall: 'ICP-MS Polyatomic Oxide Control: ¹³⁵Ba¹⁶O⁺ overlaps ¹⁵¹Eu⁺ and LREE-O⁺ (CeO⁺, NdO⁺) overlaps Gd–Yb. Maintain CeO⁺/Ce⁺ < 1.5%, use O₂/NH₃ reaction cells, and spike with ¹¹⁵In, ¹⁸⁵Re, ²⁰⁹Bi.',
+        pitfall: 'ICP-MS Polyatomic Oxide Control: ¹³⁵Ba¹⁶O⁺ overlaps ¹⁵¹Eu⁺ and LREE-O⁺ (CeO⁺, NdO⁺) overlaps Gd–Yb. Monitor CeO⁺/Ce⁺ and other oxide/polyatomic indicators against method-validated limits; use suitable reaction-cell conditions and matrix-matched controls. Internal standards (for example ¹¹⁵In, ¹⁸⁵Re, ²⁰⁹Bi) do not replace certified reference materials or interference checks.',
         members: new Set([21, 39, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 90, 92])
       },
       '06': {
@@ -2295,7 +2296,7 @@
       80: {
         hosts: "Cinnabar (HgS), metacinnabar, livingstonite, and volatile epithermal/VMS pathfinder halos.",
         decomp: "Low-temperature Aqua Regia (85–95 °C) followed by SnCl₂ reduction to Hg⁰ vapor for 253.7 nm CV-AAS (0.5 ppb) or Au-trap CV-AFS (0.05 ppb).",
-        pitfalls: "Extreme volatility: Hg is completely lost in Four-Acid fuming, Fire Assay, or drying ovens above 60 °C; add Au/KMnO₄ preservative to prevent tube sorption."
+        pitfalls: "Hg is volatile and can be lost during unsuitable heating, open-vessel digestion, or storage. Use a validated Hg-specific preparation, preservation, holding time, and CV-AAS/CV-AFS finish; Au/KMnO₄ stabilization is method-dependent and must follow the laboratory procedure."
       },
       82: {
         hosts: "Galena (PbS), cerussite (PbCO₃), anglesite (PbSO₄), plumbojarosite, and radiogenic U-Th-Pb zircon/monazite.",
@@ -2523,7 +2524,7 @@
         pitfalls = "Refractory oxide/zircon phases require fusion rather than acid attack for quantitative totals.";
       } else if (suites.includes('04')) {
         hosts = "Hydrothermal sulfides, sulfosalts, oxides, and secondary supergene minerals.";
-        decomp = "Aqua Regia (3:1 HCl:HNO₃ at 85–95 °C) for labile sulfide/oxide vectoring; Four-Acid (HF–HNO₃–HClO₄–HCl) for total lattice liberation + ICP-MS/OES.";
+        decomp = "Aqua Regia (3:1 HCl:HNO₃ at 85–95 °C) for labile sulfide/oxide vectoring; Four-Acid (HF–HNO₃–HClO₄–HCl) is a near-total digestion for many silicates, not a universal total decomposition. Refractory hosts may require fusion; select the finish and digestion against the target minerals and analytes.";
         pitfalls = "Avoid high-temperature HClO₄ fuming if volatile chalcophile pathfinders are targeted alongside base metals.";
       } else if (suites.includes('07')) {
         hosts = "Halide salts, fluid inclusions, radiogenic geochronometers, or atmospheric/crustal noble gas traps.";
