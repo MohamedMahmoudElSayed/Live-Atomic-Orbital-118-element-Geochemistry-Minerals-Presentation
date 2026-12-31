@@ -72,6 +72,62 @@ test('visualization is explicitly described as illustrative, not quantitative pr
   assert.ok(html.includes('not a normalized quantum probability-density model'));
 });
 
-test('helium is described as a duet rather than an octet', () => {
+test('helium is described as a duet rather than an octet and its radius is not mislabeled', () => {
   assert.ok(html.includes('a duet for helium; an octet for neon through radon'));
+  assert.ok(html.includes('31 pm calculated SCF atomic radius in the Clementi series; not a covalent radius'));
+  assert.ok(!html.includes('31 pm predicted/covalent radius'));
+});
+
+test('NIST configuration evidence is separated from predicted superheavy configurations', () => {
+  assert.ok(html.includes('const configurationStatus = Z <= 108'));
+  assert.ok(html.includes('Predicted / not listed in consulted NIST ground-configuration tables'));
+  const rows = extractElementRows(html);
+  assert.equal(rows[113][2], '[290]', 'Flerovium mass number should match NIST SP 966');
+  assert.deepEqual(rows.slice(86).map(row => row[7]), Array(32).fill(true),
+    'all radius values beyond radon should be flagged as estimates');
+});
+
+test('group 12 elements are identified neutrally', () => {
+  const rows = extractElementRows(html);
+  for (const z of [30, 48, 80, 112]) {
+    assert.equal(rows[z - 1][8], 'Group 12 metal');
+  }
+  assert.ok(html.includes('"Group 12 metal"'));
+});
+
+test('Clementi calculated radii and estimated heavier-element radii have distinct status text', () => {
+  assert.ok(html.includes('Values match the Clementi SCF calculated-radius series'));
+  assert.ok(html.includes('Estimated radius; not validated against a single consistent reference series.'));
+  assert.ok(html.includes('Clementi-series value; not a covalent, metallic, or van der Waals radius'));
+});
+
+test('Aufbau explanations avoid simplistic universal half-filled/full-subshell claims', () => {
+  assert.ok(html.includes('Selected departures from a simplified Madelung filling sequence.'));
+  assert.ok(html.includes('Relativistic effects and spin–orbit splitting'));
+  assert.ok(!html.includes('maximizes parallel-spin exchange stabilization'));
+  assert.ok(!html.includes('minimizes inter-electronic pairing energy'));
+});
+
+test('machine-readable provenance register covers all 118 app records', () => {
+  const register = JSON.parse(readFileSync(resolve(root, 'data/element-reference-status.json'), 'utf8'));
+  const rows = extractElementRows(html);
+  assert.equal(register.elements.length, 118);
+  register.elements.forEach((entry, index) => {
+    assert.equal(entry.atomicNumber, index + 1);
+    assert.equal(entry.symbol, rows[index][0]);
+    assert.equal(entry.configuration, rows[index][15]);
+    assert.equal(entry.radiusPm, rows[index][6]);
+    assert.equal(entry.radiusIsEstimate, index + 1 >= 87);
+  });
+  assert.ok(register.elements.slice(0, 108).every(x => x.configurationEvidence.startsWith('NIST reference-listed')));
+  assert.ok(register.elements.slice(108).every(x => x.configurationEvidence.startsWith('Predicted/extrapolated')));
+});
+
+test('inline application JavaScript parses without syntax errors', () => {
+  const openTag = html.indexOf('<script>');
+  const closeTag = html.indexOf('</script>', openTag + 8);
+  assert.notEqual(openTag, -1, 'inline script opening tag must exist');
+  assert.ok(closeTag > openTag, 'inline script closing tag must exist');
+  const script = html.slice(openTag + 8, closeTag);
+  assert.doesNotThrow(() => new Function(script));
 });

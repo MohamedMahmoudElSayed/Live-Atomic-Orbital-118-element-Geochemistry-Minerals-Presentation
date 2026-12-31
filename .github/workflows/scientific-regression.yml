@@ -1,3 +1,4 @@
+# Phase 1B regression gate; this workflow also runs on branch pushes.
 name: Scientific regression checks
 
 on:
@@ -5,9 +6,11 @@ on:
     branches:
       - main
       - phase-1a/scientific-corrections
+      - phase-1b/reference-validation
   pull_request:
     branches:
       - main
+      - phase-1a/scientific-corrections
 
 jobs:
   element-configuration-tests:
